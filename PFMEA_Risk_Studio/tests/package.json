@@ -1,0 +1,12 @@
+{
+  "name": "pfmea-risk-studio-tests",
+  "private": true,
+  "type": "module",
+  "description": "Test-only dependencies. The app itself has no build step and loads JSZip from cdnjs.",
+  "scripts": {
+    "test": "node --test ./*.test.mjs"
+  },
+  "devDependencies": {
+    "jszip": "3.10.1"
+  }
+}
