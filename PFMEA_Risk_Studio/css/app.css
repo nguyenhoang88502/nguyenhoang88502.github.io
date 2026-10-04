@@ -371,6 +371,15 @@ table.reg td.rpn { font-weight: 900; }
 .pareto-bar { cursor: pointer; }
 .pareto-bar:hover, .pareto-bar.selected { opacity: 0.75; }
 
+.menu {
+  position: absolute; z-index: 50; width: 200px; padding: 4px;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.menu button { display: block; width: 100%; padding: 7px 10px; border: 0; border-radius: 6px; background: none; text-align: left; cursor: pointer; font-weight: 600; }
+.menu button:hover, .menu button:focus-visible { background: var(--surface-2); outline: none; }
+.menu button.danger { color: var(--danger); }
+
 /* ---------- dialogs & toasts ---------- */
 
 .dialog-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(8, 14, 24, 0.55); }

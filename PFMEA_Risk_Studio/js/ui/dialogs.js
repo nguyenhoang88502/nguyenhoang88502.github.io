@@ -1,7 +1,8 @@
 // Modal dialogs and toasts. Feature dialogs (scale table, privacy notice,
 // export preview) build on `openDialog`.
 
-import { t } from "../i18n.js";
+import { t, getLang } from "../i18n.js";
+import { scaleTable, dimName } from "../scales.js";
 import { esc, html } from "../util.js";
 
 // ---- toasts -------------------------------------------------------------------
@@ -130,5 +131,24 @@ export function promptDialog(title, { label = "", value = "", multiline = false,
         if (e.key === "Enter") { e.preventDefault(); el.querySelector("footer .btn-primary").click(); }
       });
     }
+  });
+}
+
+// ---- feature dialogs -------------------------------------------------------------
+
+/** Full 1–10 table for one dimension, current level highlighted ("?" button). */
+export function showScaleDialog(dim, current) {
+  const lang = getLang();
+  const rows = scaleTable(dim, lang).map((lv) => `
+    <tr class="${lv.n === current ? "current" : ""}">
+      <td>${lv.n}</td>
+      <td><strong>${esc(lv.short)}</strong> — ${esc(lv.long)}${lang === "vi" ? `<div class="small muted">${esc(lv.original)}</div>` : ""}</td>
+      <td class="small muted">${esc(lv.hint)}</td>
+    </tr>`).join("");
+  openDialog({
+    title: `${dimName(dim, lang)} (1–10) · WVN`,
+    wide: true,
+    body: `<table class="plain scale-table"><thead><tr><th>#</th><th>${esc(t("scaleLevel"))}</th><th>${esc(t("scaleOnLine"))}</th></tr></thead><tbody>${rows}</tbody></table>
+      ${dim === "D" ? `<p class="small muted" style="margin:10px 0 0">${esc(t("scaleDNote"))}</p>` : ""}`,
   });
 }
