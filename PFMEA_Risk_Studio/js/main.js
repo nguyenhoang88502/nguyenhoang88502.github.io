@@ -28,12 +28,19 @@ function scheduleRender(info) {
   // Merge info from every mutation in this frame; a full render wins over partial.
   pendingInfo = !pendingInfo ? info : (pendingInfo.kind === info.kind ? info : { kind: "full" });
   if (frame) return;
-  frame = requestAnimationFrame(() => {
+  // rAF keeps slider updates in the same frame; the timeout covers hidden tabs,
+  // where rAF does not fire at all.
+  const run = () => {
+    if (!frame) return;
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
     frame = 0;
     const i = pendingInfo || {};
     pendingInfo = null;
     renderNow(i);
-  });
+  };
+  frame = requestAnimationFrame(run);
+  const timer = setTimeout(run, 100);
 }
 
 function renderNow(info = {}) {
