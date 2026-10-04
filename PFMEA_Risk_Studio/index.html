@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PFMEA Risk Studio</title>
+  <meta name="description" content="Turn a Work Instruction or SOP into a scored Process FMEA, then export it into your PFMEA template." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <script>
+    // Apply the stored theme before first paint so dark mode never flashes white.
+    try { document.documentElement.dataset.theme = localStorage.getItem("pfmeaStudioTheme") === "dark" ? "dark" : "light"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="../NPI_tool/tool.html" data-i18n-title="back">
+        <span class="brand-mark">FMEA</span>
+        <span class="brand-name" data-i18n="appName">PFMEA Risk Studio</span>
+      </a>
+      <input id="projectName" class="project-name" type="text" data-i18n-placeholder="projectPlaceholder" placeholder="Project name" aria-label="Project name" />
+      <nav class="stepper" id="stepper" aria-label="Stages">
+        <button type="button" data-stage="1"><span class="num">1</span><span data-i18n="stage1">SOP</span></button>
+        <button type="button" data-stage="2"><span class="num">2</span><span data-i18n="stage2">Steps</span></button>
+        <button type="button" data-stage="3"><span class="num">3</span><span data-i18n="stage3">Failure modes</span></button>
+        <button type="button" data-stage="4"><span class="num">4</span><span data-i18n="stage4">Register</span></button>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="chip-toggle" id="aiToggle" data-i18n-title="aiToggleTitle"></button>
+        <div class="segmented" aria-label="Language">
+          <button type="button" class="lang-button" data-lang="en">EN</button>
+          <button type="button" class="lang-button" data-lang="vi">VI</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="themeToggle"></button>
+        <button type="button" class="btn btn-ghost" id="syncButton"><span class="sync-dot" id="syncDot"></span><span data-i18n="sync">Sync</span></button>
+        <button type="button" class="btn btn-primary" id="exportButton" data-i18n="export">Export</button>
+        <button type="button" class="btn btn-ghost btn-icon" id="settingsButton" data-i18n-title="settings" aria-label="Settings">⚙</button>
+      </div>
+    </div>
+    <div class="kpi-strip" id="kpiStrip" hidden></div>
+  </header>
+
+  <main class="app" id="app">
+    <section class="stage" id="stage1" data-stage-panel="1"></section>
+    <section class="stage" id="stage2" data-stage-panel="2" hidden></section>
+    <section class="stage" id="stage3" data-stage-panel="3" hidden></section>
+    <section class="stage" id="stage4" data-stage-panel="4" hidden></section>
+  </main>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+  <div id="dialogHost"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
