@@ -5,5 +5,9 @@
 *.synctex.gz
 tmp/
 
-# private originals (contain ID numbers) - do not publish
+# Private originals (contain ID numbers) - do not publish
 Cert*.pdf
+
+# Local tool folders
+Claude outputs/
+.claude/
