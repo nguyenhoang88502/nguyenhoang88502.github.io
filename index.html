@@ -193,6 +193,8 @@ section{padding:56px 0 8px}
 .grid3>div:first-child{border-left:0}
 .grid3 h3{margin:0 0 10px;font:500 12px var(--mono);letter-spacing:1.5px;color:var(--red);text-transform:uppercase}
 .grid3 p{margin:0;color:var(--ink-2)}
+.grid3 p strong{color:var(--ink);font-weight:600}
+.grid3 p.tpm{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .cred{list-style:none;margin:0;padding:0}
 .cred li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -325,9 +327,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
       <section id="about" aria-labelledby="about-h">
         <div class="sec-h"><span class="n">01</span><h2 id="about-h">Background</h2><span class="rule"></span><span class="tag">SECTION A–A</span></div>
         <div class="grid3">
-          <div><h3>Lean &amp; quality</h3><p><span data-mark="u">Lean Six Sigma</span>, DMAIC, <span data-mark="circle">PFMEA</span>, <span data-mark="u">Control Plan</span>, FAI, SPC, VSM, 5S, line balancing, time study</p></div>
-          <div><h3>Analysis &amp; simulation</h3><p>Excel, <span data-mark="u">Power BI</span>, SQL, <span data-mark="u">Python</span>, Minitab, Monte Carlo, Arena, metaheuristics</p></div>
-          <div><h3>Systems &amp; tools</h3><p><span data-mark="u">Dynamics 365</span>, SharePoint, ERD / system analysis, PowerShell, JavaScript, AutoCAD 2D</p></div>
+          <div><h3>Lean &amp; quality</h3><p><strong data-mark="u">Lean Six Sigma</strong>, <strong>DMAIC (Yellow Belt)</strong>, <strong data-mark="circle">PFMEA</strong>, Control Plan, <strong>VSM</strong>, <strong>PDCA</strong>, <strong>GSTD</strong> (Go See Think Do), FAI, SPC, 5S, line balancing, time study</p><p class="tpm"><strong data-mark="u">Nestlé NCE pillars:</strong> <strong>GA&amp;FI</strong> (Goal Alignment &amp; Focused Improvement, my pillar) · AM · PM · Quality · SHE · E&amp;T · LVS</p></div>
+          <div><h3>Analysis &amp; data</h3><p><strong data-mark="u">Power BI</strong>, <strong>Minitab</strong>, Excel, SQL, Python, <strong>ETL (Pentaho)</strong>, <strong>machine learning</strong> (XGBoost), Monte Carlo, Arena, metaheuristics</p></div>
+          <div><h3>Systems &amp; tools</h3><p><strong data-mark="u">Dynamics 365 F&amp;O</strong>, <strong>Power Apps</strong>, SharePoint, ERD / system analysis, PowerShell, JavaScript, AutoCAD 2D</p></div>
         </div>
         <div class="two" style="margin-top:28px">
           <div>
@@ -360,7 +362,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <h3><img class="co-logo" src="assets/logo-nestle.jpg" alt="" height="30">Nestlé Vietnam <span class="now">CURRENT</span></h3>
             <p class="role">Manufacturing Excellence Intern · Dong Nai Factory</p>
             <ul>
-              <li>Supporting the Manufacturing Excellence team by consolidating the site's key operating numbers, such as line capacity and SKUs per line, into one shared reference for decisions.</li>
+              <li>Building a <strong data-mark="u">Power BI</strong> reporting dashboard for the <strong>GA&amp;FI pillar</strong> (Goal Alignment &amp; Focused Improvement), tracking pillar measures against the 2026 implementation plan.</li>
+              <li>Consolidating line capacity and SKUs per line into a <strong>2027 capacity baseline</strong>, with a staging, mapping and validation log behind every number.</li>
+              <li>Mapping factory lines for a <strong>VSM</strong> from line master data and loss measures; trained in <strong>GSTD</strong> problem solving and <strong>DMAIC</strong>.</li>
             </ul>
           </div>
         </article>
@@ -483,10 +487,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <h3>Manufacturing failure analytics pipeline</h3>
             <dl class="spec">
               <dt>PROBLEM</dt><dd>Machine logs show that failures happen, but not which operating conditions drive them.</dd>
-              <dt>APPROACH</dt><dd>End-to-end BI pipeline on the AI4I 2020 predictive-maintenance data: cleaning, ETL into a <strong>PostgreSQL star schema</strong>, OLAP summaries, a Streamlit dashboard, and an optional XGBoost model with SHAP explanations.</dd>
+              <dt>APPROACH</dt><dd>End-to-end BI pipeline on the AI4I 2020 predictive-maintenance data: cleaning, <strong data-mark="u">ETL in Pentaho</strong> into a <strong>PostgreSQL star schema</strong>, OLAP summaries, a Streamlit dashboard, and <strong data-mark="circle">machine learning</strong> (XGBoost with SHAP explanations) to predict failures.</dd>
               <dt>OUTCOME</dt><dd>Across <strong>6,390</strong> cleaned records (3.76% failure rate), heat-dissipation is the top failure type, and worn tools (&gt;240 min) fail at <strong data-mark="circle">40%</strong>, roughly ten times the average.</dd>
             </dl>
-            <div class="stack">Python · PostgreSQL · ETL / OLAP · Streamlit · XGBoost</div>
+            <div class="stack">Pentaho ETL · PostgreSQL · OLAP · Streamlit · Python · ML (XGBoost, SHAP)</div>
             <div class="links"><a href="manufacturing-failure-analytics-pipeline/">Open project →</a></div>
           </div>
           <figure class="fig"><img src="assets/project-thumbnails/manufacturing-analytics.png" alt="Manufacturing failure analytics dashboard" loading="lazy"><figcaption>FIG. 7 · Streamlit dashboard on OLAP outputs</figcaption></figure>
