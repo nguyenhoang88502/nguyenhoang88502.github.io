@@ -1,0 +1,41 @@
+/* Andon — portfolio assistant, engineering-drawing theme (loads after chat-widget.css) */
+.portfolio-chat{font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#14202B}
+
+.portfolio-chat__launcher{min-height:48px;padding:0 16px 0 12px;gap:10px;border:1.5px solid #14202B;border-radius:0;
+  background:#14202B;color:#FAF9F5;box-shadow:4px 4px 0 rgba(20,32,43,.18);font:500 13px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase}
+.portfolio-chat__launcher:hover{background:#B5381A;border-color:#B5381A}
+.portfolio-chat__launcher:focus-visible{outline:2px solid #B5381A;outline-offset:3px}
+.portfolio-chat__launcher-icon,.portfolio-chat__mark{font-size:0;color:transparent;width:14px;height:14px;border-radius:50%;
+  background:#F2A93B;box-shadow:0 0 0 3px rgba(242,169,59,.25),0 0 12px rgba(242,169,59,.8);animation:andon-blink 2.4s ease-in-out infinite;border:0}
+@keyframes andon-blink{50%{box-shadow:0 0 0 3px rgba(242,169,59,.1),0 0 4px rgba(242,169,59,.3);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.portfolio-chat__launcher-icon,.portfolio-chat__mark{animation:none}}
+
+.portfolio-chat__panel{border:1.5px solid #14202B;border-radius:0;background:#FAF9F5;box-shadow:8px 8px 0 rgba(20,32,43,.15);backdrop-filter:none}
+.portfolio-chat__header{background:#14202B;border-bottom:0;padding:14px 16px;align-items:start}
+.portfolio-chat__mark{margin-top:6px}
+.portfolio-chat__kicker{color:#F2A93B;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:2px}
+.portfolio-chat__title{font:600 19px 'IBM Plex Sans',system-ui,sans-serif;color:#FAF9F5;letter-spacing:-.2px}
+.portfolio-chat__subtitle{color:#B8C2CB;font-size:13px}
+.portfolio-chat__close{border-radius:0;border:1px solid #3A4753;background:transparent;color:#FAF9F5}
+.portfolio-chat__close:hover{background:#B5381A;border-color:#B5381A}
+
+.portfolio-chat__messages{background-color:#FAF9F5;background-image:linear-gradient(#ECEDE6 1px,transparent 1px),linear-gradient(90deg,#ECEDE6 1px,transparent 1px);background-size:24px 24px}
+.portfolio-chat__intro{border:1px solid #C7CAC1;border-radius:0;background:#FFFFFF;color:#3A4753;font-size:14px}
+.portfolio-chat__prompt{border:1px solid #14202B;border-radius:0;background:#FAF9F5;color:#14202B;font:500 12.5px 'IBM Plex Mono',ui-monospace,monospace;line-height:1.4}
+.portfolio-chat__prompt:hover,.portfolio-chat__prompt:focus-visible{background:#14202B;color:#FAF9F5;border-color:#14202B}
+
+.portfolio-chat__message{border-radius:0;box-shadow:none;font-size:14.5px;color:#14202B;background:#FFFFFF;border:1px solid #C7CAC1}
+.portfolio-chat__message--user{background:#14202B;color:#FAF9F5;border-color:#14202B}
+.portfolio-chat__message--assistant strong{color:#14202B}
+.portfolio-chat__message--assistant a{color:#B5381A}
+.portfolio-chat__message--assistant h6,.portfolio-chat__message--assistant li::marker{color:#B5381A}
+.portfolio-chat__message--assistant code,.portfolio-chat__message--assistant pre{background:#F3F2EC;color:#14202B;border-radius:0}
+.portfolio-chat__message--status{color:#5E6A75;border-style:dashed;background:transparent}
+
+.portfolio-chat__form{background:#F3F2EC;border-top:1.5px solid #14202B}
+.portfolio-chat__input{border:1px solid #14202B;border-radius:0;background:#FFFFFF;color:#14202B}
+.portfolio-chat__input::placeholder{color:#5E6A75}
+.portfolio-chat__input:focus{border-color:#B5381A;box-shadow:0 0 0 2px rgba(181,56,26,.15)}
+.portfolio-chat__send{border-radius:0;background:#14202B;color:#FAF9F5}
+.portfolio-chat__send:hover,.portfolio-chat__send:focus-visible{background:#B5381A;transform:none}
+@media (max-width:560px){.portfolio-chat__launcher{width:auto;height:48px;padding:0 14px}.portfolio-chat__launcher span:last-child{display:inline}}

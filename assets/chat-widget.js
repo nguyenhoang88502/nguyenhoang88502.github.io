@@ -8,35 +8,35 @@ const chatState = {
 
 const CHAT_I18N = {
   en: {
-    launcher: "Ask Hoang AI",
-    headerKicker: "Portfolio Assistant",
-    headerTitle: "Ask about Hoang",
-    headerSub: "Manufacturing analytics, NPI tools, simulation, dashboards, and project fit.",
-    intro: "I can help visitors understand Hoang's portfolio, from production analytics and SPC to warehouse management, NPI workflow tools, Power BI dashboards, and assembly-line simulation.",
-    placeholder: "Ask about a project...",
+    launcher: "Andon · Ask",
+    headerKicker: "Andon · Portfolio assistant",
+    headerTitle: "Pull the cord, ask about Hoang",
+    headerSub: "Projects, results, and fit for IE, CI and quality roles.",
+    intro: "Ask anything about Hoang's work: the safety-stock tool, TroNest, PFMEA and Control Plan, the GA + Tabu Search study, his internships at Wahl and Nestlé, or whether he fits your role.",
+    placeholder: "Ask about a project or role...",
     thinking: "Thinking...",
-    offline: "Sorry, the AI is currently offline.",
+    offline: "Sorry, the assistant is offline right now.",
     suggested: [
-      "What are Hoang's core technical skills and areas of expertise?",
-      "Tell me about his work as an NPI Intern at Wahl Clipper Vietnam.",
-      "Can you explain the architecture behind his Warehouse Management System?",
-      "Summarize Hoang's portfolio in 3 sentences."
+      "What has Hoang delivered in quality and continuous improvement?",
+      "Walk me through the TroNest system design.",
+      "How did GA + Tabu Search compare with the original SPGA?",
+      "Is Hoang a fit for an IE / CI role? Answer in 3 sentences."
     ]
   },
   vi: {
-    launcher: "Hỏi Hoang AI",
-    headerKicker: "Trợ lý Portfolio",
-    headerTitle: "Hỏi về Hoàng",
-    headerSub: "Phân tích sản xuất, công cụ NPI, mô phỏng, dashboard, và dự án phù hợp.",
-    intro: "Tôi có thể giúp bạn hiểu về portfolio của Hoàng, từ phân tích sản xuất và SPC đến quản lý kho, công cụ quy trình NPI, dashboard Power BI, và mô phỏng dây chuyền lắp ráp.",
-    placeholder: "Hỏi về một dự án...",
+    launcher: "Andon · Hỏi",
+    headerKicker: "Andon · Trợ lý portfolio",
+    headerTitle: "Kéo dây andon, hỏi về Hoàng",
+    headerSub: "Dự án, kết quả và mức phù hợp cho vị trí IE, CI, chất lượng.",
+    intro: "Hỏi bất kỳ điều gì về công việc của Hoàng: công cụ tồn kho an toàn, TroNest, PFMEA và Control Plan, nghiên cứu GA + Tabu Search, kỳ thực tập tại Wahl và Nestlé.",
+    placeholder: "Hỏi về một dự án hoặc vị trí...",
     thinking: "Đang suy nghĩ...",
-    offline: "Xin lỗi, AI hiện đang ngoại tuyến.",
+    offline: "Xin lỗi, trợ lý hiện đang ngoại tuyến.",
     suggested: [
-      "Kỹ năng kỹ thuật và lĩnh vực chuyên môn cốt lõi của Hoàng là gì?",
-      "Kể về công việc thực tập NPI của Hoàng tại Wahl Clipper Vietnam.",
-      "Giải thích kiến trúc đằng sau Hệ thống Quản lý Kho của Hoàng.",
-      "Tóm tắt portfolio của Hoàng trong 3 câu."
+      "Hoàng đã làm được gì về chất lượng và cải tiến liên tục?",
+      "Giới thiệu thiết kế hệ thống TroNest.",
+      "GA + Tabu Search so với SPGA gốc thế nào?",
+      "Hoàng có phù hợp vị trí IE / CI không? Trả lời trong 3 câu."
     ]
   }
 };
@@ -81,7 +81,7 @@ function createChatElement() {
       </form>
     </div>
 
-    <button class="portfolio-chat__launcher" type="button" aria-label="Open portfolio assistant">
+    <button class="portfolio-chat__launcher" type="button" aria-label="Open Andon, the portfolio assistant">
       <span class="portfolio-chat__launcher-icon" aria-hidden="true">AI</span>
       <span data-chat-i18n="launcher">${t.launcher}</span>
     </button>

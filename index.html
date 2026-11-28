@@ -1,1990 +1,515 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyen Huy Hoang — Portfolio</title>
-  
-  <link rel="icon" type="image/png" href="favicon.png" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyen Huy Hoang · Industrial Engineering</title>
+<meta name="description" content="Nguyen Huy Hoang: Industrial & Systems Engineering student at HCMUT working on continuous improvement, quality systems and manufacturing tools.">
+<meta property="og:title" content="Nguyen Huy Hoang · Industrial Engineering">
+<meta property="og:description" content="Continuous improvement, quality systems and the tools behind them.">
+<meta property="og:image" content="https://nguyenhoang88502.github.io/assets/project-thumbnails/tronest.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/chat-widget.css">
+<link rel="stylesheet" href="assets/andon-chat.css">
+<style>
+:root{
+  --paper:#F3F2EC; --sheet:#FAF9F5; --ink:#14202B; --ink-2:#3A4753; --mute:#5E6A75;
+  --line:#C7CAC1; --line-2:#DEDFD8; --red:#B5381A; --red-soft:#F4E2DA;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace; --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --chat-navy:#14202B; --chat-navy-2:#1B2936; --chat-navy-3:#223241; --chat-gold:#E0713F; --chat-gold-soft:#F0A07E;
+  --chat-cream:#F3F2EC; --chat-muted:#A9B4BE; --chat-line:rgba(224,113,63,.25);
+}
+body .portfolio-chat{--chat-navy:#14202B;--chat-navy-2:#1B2936;--chat-navy-3:#223241;--chat-gold:#E0713F;--chat-gold-soft:#F0A07E;--chat-cream:#F3F2EC;--chat-muted:#A9B4BE;--chat-line:rgba(224,113,63,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+a:hover{color:var(--red)}
+::selection{background:var(--red);color:#fff}
+.mono{font-family:var(--mono)}
+.sheet{max-width:1160px;margin:20px auto 40px;background:var(--sheet);border:1.5px solid var(--ink);position:relative;
+  background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
+  background-size:32px 32px;background-position:-1px -1px}
+.sheet::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+.zones{display:flex;justify-content:space-between;padding:0 48px;font:11px var(--mono);color:var(--mute);height:0;position:relative;top:-18px}
+.wrap{position:relative;padding:14px clamp(20px,5vw,64px) 40px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;z-index:9}
 
-  <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
-  <!-- Google Fonts: Libre Baskerville (display) + Inter (body) — both support Vietnamese -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,300;1,14..32,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:var(--sheet);margin:0 -12px;padding-left:12px;padding-right:12px;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.brand{font:600 15px var(--mono);letter-spacing:.5px;text-decoration:none}
+.brand span{color:var(--red)}
+nav.top ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav.top ul a{font:500 13px var(--mono);text-decoration:none;text-transform:uppercase;letter-spacing:1px;padding:10px 0;display:inline-block}
 
-  <style>
-    /* ══ TOKENS ══ */
-    :root {
-      --navy:    #080f1a;
-      --navy2:   #0d1626;
-      --navy3:   #121e30;
-      --gold:    #c8922a;
-      --gold-lt: #e8b84b;
-      --gold-dk: #9b6d18;
-      --cream:   #f0ece4;
-      --muted:   #7a8fa6;
-      --card-bg: #101c2e;
-      --line:    rgba(200,146,42,.18);
-      --glow:    rgba(200,146,42,.08);
-    }
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:48px 0 28px;align-items:start}
+.eyebrow{font:500 12px var(--mono);letter-spacing:2.5px;color:var(--red);text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(40px,6.2vw,72px);line-height:1;letter-spacing:-2px;margin:0 0 22px;font-weight:700}
+.lede{font-size:clamp(19px,2.1vw,23px);line-height:1.45;margin:0 0 16px;max-width:30ch;font-weight:500}
+.sub{color:var(--ink-2);max-width:56ch;margin:0 0 26px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1.5px solid var(--ink);background:var(--sheet);
+  font:500 14px var(--mono);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--sheet)}
+.btn.primary{background:var(--ink);color:var(--sheet)}
+.btn.primary:hover{background:var(--red);border-color:var(--red)}
+.photo{border:1.5px solid var(--ink);background:var(--sheet);padding:10px}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.15) contrast(1.02)}
+.photo figcaption{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);padding-top:8px;letter-spacing:1px}
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+/* title block */
+.tblock{display:grid;grid-template-columns:auto 1fr;border:1.5px solid var(--ink);margin-top:14px;font:12px var(--mono);background:var(--sheet)}
+.tblock dt,.tblock dd{margin:0;padding:6px 10px;border-bottom:1px solid var(--line)}
+.tblock dt{color:var(--mute);border-right:1px solid var(--line);letter-spacing:1px}
+.tblock dt:nth-last-of-type(1),.tblock dd:last-of-type{border-bottom:0}
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--navy);
-      color: #ccd8e8;
-      overflow-x: hidden;
-      cursor: none;
-    }
+/* spc */
+.spc{border:1.5px solid var(--ink);background:var(--sheet);margin:8px 0 0}
+.spc svg{display:block;width:100%;height:auto}
+.spc figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 12px;font:11px var(--mono);color:var(--mute);letter-spacing:1px}
+.pchart{padding:34px 16px 4px 16px}
+.pplot{position:relative;height:250px;margin:0 34px 0 0;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.pcols{position:absolute;inset:0;display:flex;align-items:flex-end}
+.pc{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.pc i{display:block;width:58%;background:var(--ink-2);transform-origin:bottom;animation:rise .9s ease-out both}
+.pc.vital i{background:var(--red)}
+.pv{font:500 12px var(--mono);margin-bottom:4px;color:var(--ink)}
+.pc:nth-child(2) i{animation-delay:.08s}.pc:nth-child(3) i{animation-delay:.16s}.pc:nth-child(4) i{animation-delay:.24s}.pc:nth-child(5) i{animation-delay:.32s}.pc:nth-child(6) i{animation-delay:.4s}.pc:nth-child(7) i{animation-delay:.48s}
+@keyframes rise{from{transform:scaleY(0)}}
+.spc .pline{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pd{position:absolute;width:9px;height:9px;margin:0 0 -4.5px -4.5px;background:var(--sheet);border:2px solid var(--ink);border-radius:50%}
+.pd em{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font:normal 11px var(--mono);color:var(--ink);background:var(--sheet);padding:0 2px;white-space:nowrap}
+.p80{position:absolute;left:0;right:0;bottom:80%;border-top:1.5px dashed var(--red)}
+.p80 span{position:absolute;right:-34px;top:-8px;font:500 11px var(--mono);color:var(--red)}
+.plabs{display:flex;margin-right:34px;padding-top:8px}
+.pl{flex:1 1 0;min-width:0;text-align:center;padding:0 3px;line-height:1.25}
+.pl b{display:block;font-size:13px;font-weight:600}
+.pl span{display:block;font:11px var(--mono);color:var(--mute)}
+.pl.vital b{color:var(--red)}
+.plegend{list-style:none;margin:6px 16px 12px;padding:10px 0 0;border-top:1px solid var(--line-2);columns:2;column-gap:28px;font-size:13px;color:var(--ink-2)}
+.plegend li{break-inside:avoid;margin:3px 0}
+.plegend b{font-weight:600;color:var(--ink)}
+.plegend li.vital b{color:var(--red)}
+.plegend span{font:12px var(--mono);color:var(--mute)}
+@media (max-width:640px){.pplot{height:200px;margin-right:28px}.plabs{margin-right:28px}.pl b{font-size:10px;word-break:break-word}.pl span{display:none}.pv{font-size:10.5px}.pd em{font-size:9.5px}.plegend{columns:1}.p80 span{right:-28px}}
+@media (prefers-reduced-motion:reduce){.pc i{animation:none}}
+#work .pareto{margin-top:36px}
+.pareto .phead{margin:0;padding:14px 16px 6px;font-size:16px;color:var(--ink-2)}
+.pareto .phead .mono{font-size:12px;letter-spacing:2px;color:var(--red);margin-right:10px}
+.prows{padding:4px 16px 14px}
+.prow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr) 56px;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2)}
+.prow.ph{font:500 11px var(--mono);letter-spacing:1.5px;color:var(--mute);border-bottom:1px solid var(--ink);padding-top:4px}
+.prow.ph div:last-child,.pcum{text-align:right}
+.plab b{display:block;font-weight:600;line-height:1.3}
+.plab small{display:block;font:12px var(--mono);color:var(--mute);margin-top:2px}
+.pbar{display:flex;align-items:center;gap:10px}
+.pbar i{display:block;height:18px;width:var(--w);background:var(--ink-2);transform-origin:left;animation:grow 1s ease-out both}
+.prow.vital .pbar i{background:var(--red)}
+.pbar span{font:500 13px var(--mono)}
+.pcum{font:13px var(--mono);color:var(--ink-2)}
+.prow.vital .pcum{color:var(--red);font-weight:500}
+.prow:nth-child(3) .pbar i{animation-delay:.15s}.prow:nth-child(4) .pbar i{animation-delay:.3s}.prow:nth-child(5) .pbar i{animation-delay:.45s}.prow:nth-child(6) .pbar i{animation-delay:.6s}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (max-width:640px){.prow{grid-template-columns:1fr 48px;gap:6px 12px}.plab{grid-column:1/-1}.pbar{grid-column:1}.prow.ph div:nth-child(2){display:none}}
+@media (prefers-reduced-motion:reduce){.pbar i{animation:none}}
+.spc-steps{display:none;margin:0;padding:10px 12px 12px 34px;border-top:1px solid var(--line);font-size:14px}
+.spc-steps li{margin:4px 0}.spc-steps b{font:600 12px var(--mono);color:var(--red);letter-spacing:.5px}
+@media (max-width:860px){#spc .note{display:none}.spc-steps{display:block}}
+.spc .trace{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 3.2s ease-out .3s forwards}
+.spc .pt{opacity:0;animation:fade .3s ease-out forwards}
+.spc .live{animation:pulse 1.6s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.spc .trace{animation:none;stroke-dashoffset:0}.spc .pt{animation:none;opacity:1}.spc .live{animation:none}html{scroll-behavior:auto}}
 
-    /* ── Grain overlay ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      pointer-events: none;
-      opacity: .028;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 200px;
-    }
+/* sections */
+section{padding:56px 0 8px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+.sec-h .n{font:500 13px var(--mono);color:var(--red)}
+.sec-h h2{margin:0;font-size:28px;letter-spacing:-.5px;line-height:1.2}
+.sec-h .rule{flex:1;border-bottom:1px solid var(--ink);transform:translateY(-6px)}
+.sec-h .tag{font:11px var(--mono);color:var(--mute);letter-spacing:1.5px}
 
-    /* ── Custom cursor ── */
-    #cursor {
-      position: fixed;
-      width: 8px; height: 8px;
-      background: var(--gold);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: transform .1s, opacity .3s;
-      mix-blend-mode: screen;
-    }
-    #cursor-ring {
-      position: fixed;
-      width: 32px; height: 32px;
-      border: 1px solid rgba(200,146,42,.5);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9997;
-      transform: translate(-50%, -50%);
-      transition: transform .22s cubic-bezier(.25,.46,.45,.94), width .25s, height .25s, opacity .3s;
-    }
-    a:hover ~ #cursor-ring, button:hover ~ #cursor-ring { width: 48px; height: 48px; }
+/* experience */
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.job .when{font:13px var(--mono);color:var(--mute)}
+.job h3{margin:0;font-size:20px}
+.job .role{color:var(--ink-2);margin:2px 0 10px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin:6px 0;max-width:72ch}
+.job li::marker{color:var(--red)}
+.now{display:inline-block;font:500 11px var(--mono);letter-spacing:1px;color:var(--red);border:1px solid var(--red);padding:1px 6px;margin-left:8px;vertical-align:3px}
 
-    /* ── Scrollbar ── */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--navy2); }
-    ::-webkit-scrollbar-thumb { background: var(--gold-dk); border-radius: 2px; }
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;padding:30px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj:nth-of-type(even) .fig{order:-1}
+.proj .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font:12px var(--mono);color:var(--mute);margin-bottom:8px;letter-spacing:.5px}
+.proj .meta .id{color:var(--red);font-weight:500}
+.proj h3{margin:0 0 14px;font-size:23px;line-height:1.25;letter-spacing:-.3px}
+.spec{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px;margin:0 0 16px}
+.spec dt{font:500 11px var(--mono);letter-spacing:1.5px;color:var(--mute);padding-top:4px}
+.spec dd{margin:0;color:var(--ink-2)}
+.spec dd strong{color:var(--ink)}
+.stack{font:12px var(--mono);color:var(--ink-2);margin-bottom:14px}
+.links{display:flex;gap:16px;flex-wrap:wrap;font:500 14px var(--mono)}
+.links a{padding:8px 0}
+.fig{margin:0;border:1.5px solid var(--ink);background:var(--sheet);align-self:start}
+.fig img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.fig figcaption{border-top:1px solid var(--line);padding:6px 10px;font:11px var(--mono);color:var(--mute);letter-spacing:.5px}
+.fig .hatch{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:20px;
+  background:repeating-linear-gradient(45deg,transparent 0 9px,var(--line-2) 9px 10px)}
+.fig .hatch span{background:var(--sheet);border:1px solid var(--line);padding:8px 12px;font:12px var(--mono);color:var(--ink-2)}
+.status{font:500 11px var(--mono);letter-spacing:1px;padding:1px 6px;border:1px solid currentColor}
+.status.wip{color:var(--red)}
 
-    /* ── Scroll progress ── */
-    #progress-bar {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--gold-dk), var(--gold-lt));
-      z-index: 9996;
-      width: 0%;
-      transition: width .1s linear;
-    }
+/* archive */
+.archive{width:100%;border-collapse:collapse;font-size:15px}
+.archive th{font:500 11px var(--mono);letter-spacing:1.5px;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--ink)}
+.archive td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.archive td:first-child{font:12px var(--mono);color:var(--mute);white-space:nowrap}
+.archive td.k{font:12px var(--mono);color:var(--ink-2)}
+.archive td.l{text-align:right;white-space:nowrap;font:13px var(--mono)}
 
-    /* ── Typography ── */
-    .serif { font-family: 'Libre Baskerville', serif; }
-    .gold { color: var(--gold); }
-    .muted { color: var(--muted); }
+/* toolkit + edu */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--ink);background:var(--sheet)}
+.grid3>div{padding:18px 20px;border-left:1px solid var(--line)}
+.grid3>div:first-child{border-left:0}
+.grid3 h3{margin:0 0 10px;font:500 12px var(--mono);letter-spacing:1.5px;color:var(--red);text-transform:uppercase}
+.grid3 p{margin:0;color:var(--ink-2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.cred{list-style:none;margin:0;padding:0}
+.cred li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.cred li>div{flex:1;min-width:0}
+.cred b,.cred a{display:block;font-weight:500;color:var(--ink);line-height:1.35}
+.cred a{display:inline}
+.cred a{text-decoration:none;border-bottom:1px solid var(--red)}
+.cred a:hover{color:var(--red)}
+.cred a::after{content:"↗";display:inline-block;margin-left:6px;font:12px var(--mono);color:var(--red)}
+.cred small{display:block;font:12px var(--mono);color:var(--mute);margin-top:3px;letter-spacing:.3px}
+.cred em{font:normal 13px var(--mono);color:var(--ink-2);white-space:nowrap;text-align:right}
+.edu-logo{height:34px;width:auto;flex:none;mix-blend-mode:multiply}
+.lead{margin:0;padding-left:18px}.lead li{margin:8px 0}.lead li::marker{color:var(--red)}
 
-    strong {
-      font-weight: 600;
-      color: #e8dbbc;
-    }
+/* contact */
+.contact{border:1.5px solid var(--ink);background:var(--ink);color:var(--sheet);padding:clamp(24px,4vw,44px);margin-top:8px}
+.contact p{margin:0 0 10px;font:500 12px var(--mono);letter-spacing:2px;color:#F0A07E}
+.contact .mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:6px 0 22px}
+.contact .addr{font:500 clamp(20px,3.2vw,34px) var(--mono);color:var(--sheet);text-decoration:none;word-break:break-all}
+.contact .addr:hover{color:#F0A07E}
+.contact .btn{background:transparent;color:var(--sheet);border-color:var(--sheet)}
+.contact .btn:hover{background:var(--sheet);color:var(--ink)}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11px var(--mono);color:var(--mute);padding-top:26px;letter-spacing:1px}
 
-    /* ── Navbar ── */
-    #navbar {
-      background: transparent;
-      transition: background .5s, box-shadow .5s;
-      z-index: 1000;
-      padding: 1.2rem 0;
-    }
-    #navbar.scrolled {
-      background: rgba(8,15,26,.88) !important;
-      backdrop-filter: blur(16px) saturate(1.4);
-      -webkit-backdrop-filter: blur(16px) saturate(1.4);
-      box-shadow: 0 1px 0 var(--line);
-      padding: .75rem 0;
-    }
-    .nav-brand {
-      font-family: 'Libre Baskerville', serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: .04em;
-      color: var(--gold) !important;
-      text-decoration: none;
-    }
-    .nav-link {
-      color: var(--muted) !important;
-      font-size: .72rem;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      font-weight: 500;
-      padding: .4rem .8rem !important;
-      position: relative;
-      transition: color .2s;
-    }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 50%;
-      width: 0; height: 1px;
-      background: var(--gold);
-      transform: translateX(-50%);
-      transition: width .25s;
-    }
-    .nav-link:hover { color: var(--gold-lt) !important; }
-    .nav-link:hover::after { width: 60%; }
-    .nav-link.active-section { color: var(--gold) !important; }
-    .nav-link.active-section::after { width: 60%; }
-    .navbar-toggler { border: 1px solid var(--line); background: none; padding: .4rem .6rem; }
-    .navbar-toggler:focus { box-shadow: none; }
-
-    /* ── Mobile sidebar ── */
-    .nav-sidebar {
-      position: fixed;
-      top: 0; right: 0;
-      width: 280px;
-      max-width: 82vw;
-      height: 100dvh;
-      z-index: 1050;
-      background: var(--navy2);
-      border-left: 1px solid var(--line);
-      transform: translateX(100%);
-      transition: transform .32s cubic-bezier(.4,0,.2,1);
-      display: flex;
-      flex-direction: column;
-      padding: 1.5rem 1.8rem;
-      overflow-y: auto;
-    }
-    .nav-sidebar.is-open {
-      transform: translateX(0);
-    }
-    .nav-sidebar__header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-sidebar__brand {
-      font-family: 'Libre Baskerville', serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--gold);
-      text-decoration: none;
-    }
-    .nav-sidebar__close {
-      display: grid;
-      width: 34px; height: 34px;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      color: var(--muted);
-      background: transparent;
-      cursor: pointer;
-      font-size: 1.1rem;
-      transition: color .2s, border-color .2s;
-    }
-    .nav-sidebar__close:hover {
-      color: var(--gold);
-      border-color: var(--gold);
-    }
-    .nav-sidebar__links {
-      display: flex;
-      flex-direction: column;
-      gap: .3rem;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .nav-sidebar__links .nav-link {
-      font-size: .82rem;
-      padding: .7rem .6rem !important;
-      letter-spacing: .1em;
-      border-radius: 4px;
-      transition: background .2s, color .2s;
-    }
-    .nav-sidebar__links .nav-link:hover,
-    .nav-sidebar__links .nav-link.active-section {
-      background: rgba(200,146,42,.08);
-    }
-    .nav-sidebar__links .nav-link::after { display: none; }
-    .nav-sidebar__lang {
-      margin-top: 1.5rem;
-      padding-top: 1.2rem;
-      border-top: 1px solid var(--line);
-      display: flex;
-      gap: .5rem;
-    }
-    .nav-sidebar__lang .lang-toggle {
-      flex: 1;
-      text-align: center;
-      margin-left: 0;
-      padding: .4rem .6rem;
-      font-size: .65rem;
-    }
-
-    /* Backdrop */
-    .nav-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 1040;
-      background: rgba(0,0,0,.55);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .28s ease;
-    }
-    .nav-backdrop.is-visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    /* Hide sidebar on desktop */
-    @media (min-width: 992px) {
-      .nav-sidebar,
-      .nav-backdrop { display: none; }
-    }
-
-    /* Language toggle */
-    .lang-toggle {
-      background: transparent;
-      border: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .62rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      font-weight: 600;
-      padding: .32rem .7rem;
-      border-radius: 100px;
-      cursor: pointer;
-      transition: color .2s, border-color .2s, background .2s;
-      margin-left: .5rem;
-      font-family: 'Inter', sans-serif;
-    }
-    .lang-toggle:hover {
-      color: var(--gold);
-      border-color: var(--gold);
-      background: rgba(200,146,42,.06);
-    }
-    .lang-toggle.active-lang {
-      color: var(--navy);
-      background: var(--gold);
-      border-color: var(--gold);
-    }
-
-    /* ── Section scaffold ── */
-    section { padding: clamp(4rem, 7vw, 7rem) 0; }
-    .section-label {
-      font-size: .65rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      display: block;
-      margin-bottom: .6rem;
-    }
-    .section-title {
-      font-family: 'Libre Baskerville', serif;
-      font-size: clamp(2rem, 4.5vw, 3.8rem);
-      font-weight: 600;
-      color: var(--cream);
-      line-height: 1.05;
-    }
-    .divider {
-      width: 40px; height: 1px;
-      background: linear-gradient(90deg, var(--gold), transparent);
-      margin: clamp(1rem, 2vw, 1.4rem) 0 clamp(1.8rem, 4vw, 2.8rem);
-    }
-    .divider.mx-auto { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-
-    /* ══ HERO ══ */
-    #hero {
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      background: var(--navy);
-    }
-
-    /* Animated mesh background */
-    .hero-mesh {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background:
-        radial-gradient(ellipse 65% 55% at 75% 38%, rgba(200,146,42,.09) 0%, transparent 55%),
-        radial-gradient(ellipse 45% 45% at 15% 75%, rgba(20,80,180,.08) 0%, transparent 55%),
-        radial-gradient(ellipse 30% 30% at 85% 85%, rgba(200,146,42,.04) 0%, transparent 50%);
-    }
-
-    /* Floating geometric rings */
-    .ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(200,146,42,.1);
-      animation: spin-slow linear infinite;
-    }
-    .ring-1 { width: 600px; height: 600px; top: -180px; right: -180px; animation-duration: 60s; }
-    .ring-2 { width: 380px; height: 380px; top: -80px; right: -80px; animation-duration: 45s; animation-direction: reverse; border-color: rgba(200,146,42,.07); }
-    .ring-3 { width: 200px; height: 200px; bottom: 10%; left: 5%; animation-duration: 35s; border-color: rgba(20,80,180,.1); }
-    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    .hero-content { position: relative; z-index: 1; }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      font-size: clamp(0.58rem, 0.9vw, 0.68rem);
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid var(--line);
-      padding: .35rem .85rem;
-      border-radius: 2px;
-      margin-bottom: clamp(1.2rem, 2.5vw, 2rem);
-      background: rgba(200,146,42,.04);
-    }
-    .hero-eyebrow::before {
-      content: '';
-      width: 18px; height: 1px;
-      background: var(--gold);
-    }
-
-    .hero-name {
-      font-family: 'Libre Baskerville', serif;
-      font-size: clamp(2.6rem, 7vw, 7.5rem);
-      font-weight: 300;
-      line-height: .95;
-      letter-spacing: -.02em;
-      color: var(--cream);
-      margin-bottom: 1.6rem;
-    }
-    .hero-name em {
-      font-style: italic;
-      font-weight: 600;
-      color: var(--gold);
-      display: block;
-    }
-
-    .hero-desc {
-      font-size: clamp(0.88rem, 1.2vw, 1rem);
-      color: var(--muted);
-      max-width: 440px;
-      line-height: 1.8;
-      margin-bottom: 2.5rem;
-    }
-
-    .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      background: var(--gold);
-      color: var(--navy);
-      font-weight: 600;
-      font-size: .75rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      border: none;
-      padding: .85rem 2rem;
-      border-radius: 2px;
-      text-decoration: none;
-      transition: background .2s, transform .2s, box-shadow .2s;
-    }
-    .btn-gold:hover {
-      background: var(--gold-lt);
-      color: var(--navy);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 32px rgba(200,146,42,.2);
-    }
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      background: transparent;
-      color: var(--muted);
-      font-size: .75rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      border: 1px solid var(--line);
-      padding: .85rem 2rem;
-      border-radius: 2px;
-      text-decoration: none;
-      transition: border-color .2s, color .2s, transform .2s;
-    }
-    .btn-ghost:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      transform: translateY(-3px);
-    }
-
-    /* Hero photo */
-    .hero-photo-wrap {
-      position: relative;
-      display: inline-block;
-    }
-    .hero-photo-wrap::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 4px;
-      box-shadow: inset 0 0 0 1px rgba(200,146,42,.3);
-      z-index: 2;
-      pointer-events: none;
-    }
-    /* Offset decorative frame */
-    .hero-photo-wrap::after {
-      content: '';
-      position: absolute;
-      top: 20px; left: 20px;
-      right: -20px; bottom: -20px;
-      border: 1px solid rgba(200,146,42,.2);
-      border-radius: 4px;
-      z-index: 0;
-    }
-    .hero-photo {
-      width: 100%;
-      max-width: 360px;
-      aspect-ratio: 3/4;
-      object-fit: cover;
-      border-radius: 4px;
-      position: relative;
-      z-index: 1;
-      display: block;
-      filter: contrast(1.05) saturate(.9);
-    }
-
-    /* Corner accents */
-    .corner {
-      position: absolute;
-      width: 18px; height: 18px;
-      z-index: 3;
-    }
-    .corner::before, .corner::after {
-      content: '';
-      position: absolute;
-      background: var(--gold);
-    }
-    .corner::before { width: 100%; height: 1.5px; }
-    .corner::after { width: 1.5px; height: 100%; }
-    .corner-tl { top: -1px; left: -1px; }
-    .corner-tr { top: -1px; right: -1px; transform: scaleX(-1); }
-    .corner-bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
-    .corner-br { bottom: -1px; right: -1px; transform: scale(-1); }
-
-    /* ══ EDUCATION ══ */
-    #Education { background: var(--navy3); }
-    .edu-card {
-      background: var(--card-bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: clamp(1.5rem, 3vw, 2.4rem);
-      height: 100%;
-    }
-    .cert-bar-wrap {
-      height: 2px;
-      background: rgba(255,255,255,.06);
-      border-radius: 1px;
-      overflow: hidden;
-      margin: .5rem 0 .3rem;
-    }
-    .cert-bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--gold-dk), var(--gold-lt));
-      border-radius: 1px;
-    }
-    .credential-meta {
-      color: var(--muted);
-      font-size: .72rem;
-      line-height: 1.55;
-      margin-top: .35rem;
-    }
-
-    /* ══ SKILLS ══ */
-    #skills { background: var(--navy2); }
-    .skill-card {
-      background: var(--card-bg);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: clamp(1.4rem, 3vw, 2.2rem);
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-      transition: border-color .3s, transform .3s;
-    }
-    .skill-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(200,146,42,.04) 0%, transparent 50%);
-      opacity: 0;
-      transition: opacity .3s;
-    }
-    .skill-card:hover { border-color: rgba(200,146,42,.45); transform: translateY(-5px); }
-    .skill-card:hover::before { opacity: 1; }
-    /* Glow on hover */
-    .skill-card::after {
-      content: '';
-      position: absolute;
-      bottom: -40px; right: -40px;
-      width: 120px; height: 120px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(200,146,42,.12) 0%, transparent 70%);
-      opacity: 0;
-      transition: opacity .3s;
-    }
-    .skill-card:hover::after { opacity: 1; }
-
-    .skill-num {
-      font-family: 'Libre Baskerville', serif;
-      font-size: .75rem;
-      color: rgba(200,146,42,.35);
-      letter-spacing: .1em;
-      margin-bottom: 1.5rem;
-    }
-    .skill-icon {
-      width: 40px; height: 40px;
-      background: rgba(200,146,42,.1);
-      border: 1px solid rgba(200,146,42,.2);
-      border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; color: var(--gold);
-      margin-bottom: 1.2rem;
-      transition: background .3s;
-    }
-    .skill-card:hover .skill-icon { background: rgba(200,146,42,.2); }
-    .skill-card h5 { font-weight: 600; font-size: .9rem; color: var(--cream); margin-bottom: 1rem; letter-spacing: .02em; }
-    .skill-tag {
-      display: inline-block;
-      background: rgba(255,255,255,.03);
-      border: 1px solid rgba(200,146,42,.15);
-      color: #6a84a0;
-      font-size: .7rem;
-      padding: .22rem .7rem;
-      border-radius: 100px;
-      margin: .18rem .1rem;
-      transition: color .25s, border-color .25s, background .25s;
-    }
-    .skill-card:hover .skill-tag {
-      color: var(--muted);
-      border-color: rgba(200,146,42,.3);
-      background: rgba(200,146,42,.05);
-    }
-
-    /* ══ TIMELINE (Experience & Extra) ══ */
-    .timeline { position: relative; padding-left: clamp(2rem, 5vw, 2.8rem); }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 7px; top: 8px;
-      width: 1px;
-      height: calc(100% - 8px);
-      background: linear-gradient(to bottom, var(--gold), transparent);
-    }
-    .timeline-item {
-      position: relative;
-      padding-bottom: 3.5rem;
-    }
-    .timeline-item:last-child { padding-bottom: 0; }
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -2.8rem;
-      top: 6px;
-      width: 12px; height: 12px;
-      border-radius: 50%;
-      background: var(--navy);
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 0 4px rgba(200,146,42,.12), 0 0 12px rgba(200,146,42,.2);
-      z-index: 1;
-    }
-    .timeline-date {
-      font-size: .65rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: .5rem;
-    }
-    .timeline-title {
-      font-family: 'Libre Baskerville', serif;
-      font-size: 1.45rem;
-      font-weight: 600;
-      color: var(--cream);
-      line-height: 1.2;
-    }
-    .timeline-role {
-      color: var(--muted);
-      font-size: .82rem;
-      margin: .3rem 0 .9rem;
-    }
-    .timeline-body {
-      color: #6a84a0;
-      font-size: .88rem;
-      line-height: 1.75;
-    }
-    .timeline-body li { margin-bottom: .5rem; padding-left: .2rem; }
-    .timeline-body li::marker { color: var(--gold-dk); font-size: .7em; }
-
-    /* ══ PROJECTS ══ */
-    #projects { background: var(--navy); }
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 295px), 1fr));
-      gap: 1rem;
-    }
-    .project-card {
-      background: var(--card-bg);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-      transition: border-color .3s, transform .3s, box-shadow .3s;
-    }
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0;
-      transition: opacity .3s;
-    }
-    .project-card:hover {
-      border-color: rgba(200,146,42,.4);
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(0,0,0,.3);
-    }
-    .project-card:hover::before { opacity: 1; }
-
-    .proj-thumb {
-      display: block;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(200,146,42,.1);
-      background: var(--navy2);
-    }
-    .proj-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform .45s ease, filter .45s ease;
-    }
-    .project-card:hover .proj-thumb img {
-      transform: scale(1.035);
-      filter: saturate(1.08) contrast(1.04);
-    }
-    .proj-content {
-      padding: clamp(1.1rem, 2.4vw, 1.6rem);
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-    }
-    .proj-num {
-      font-family: 'Libre Baskerville', serif;
-      font-size: .75rem;
-      color: rgba(200,146,42,.25);
-      letter-spacing: .08em;
-      margin-bottom: .5rem;
-    }
-    .proj-cat {
-      font-size: .62rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: .6rem;
-    }
-    .proj-title {
-      font-family: 'Libre Baskerville', serif;
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--cream);
-      margin-bottom: .8rem;
-      line-height: 1.25;
-    }
-    .proj-title a {
-      color: inherit;
-      text-decoration: none;
-      transition: color .2s;
-    }
-    .proj-title a:hover { color: var(--gold); }
-    .proj-desc { color: var(--muted); font-size: .83rem; line-height: 1.7; flex: 1; }
-    .proj-footer {
-      margin-top: 1.4rem;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(200,146,42,.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .4rem;
-    }
-    .proj-badge {
-      font-size: .62rem;
-      border: 1px solid rgba(200,146,42,.2);
-      color: #5a7490;
-      padding: .2rem .6rem;
-      border-radius: 100px;
-    }
-    .proj-year { font-size: .68rem; color: rgba(138,155,174,.45); }
-    .proj-arrow {
-      font-size: .75rem;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color .2s, transform .2s;
-    }
-    .proj-arrow:hover { color: var(--gold); transform: translateX(3px) translateY(-3px); }
-    .more-projects { margin-top: 1rem; }
-    .projects-more-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 2.5rem;
-    }
-    .projects-more-btn { cursor: pointer; }
-    .projects-more-btn .bi { transition: transform .25s ease; }
-    .projects-more-btn[aria-expanded="true"] .bi { transform: rotate(180deg); }
-
-
-    /* ══ CONTACT ══ */
-    #contacts { background: var(--navy2); }
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-      padding: 1.5rem 1.8rem;
-      background: var(--card-bg);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: border-color .25s, color .25s, transform .25s, box-shadow .25s;
-    }
-    .contact-link:hover {
-      border-color: rgba(200,146,42,.5);
-      color: var(--cream);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 36px rgba(0,0,0,.25);
-    }
-    .contact-icon {
-      font-size: 1.3rem;
-      color: var(--gold);
-      flex-shrink: 0;
-    }
-    .contact-label {
-      font-size: .62rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: .15rem;
-    }
-    .contact-value { font-size: .9rem; color: #c0cfe0; }
-
-    /* ══ FADE-UP ANIMATION ══ */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity .7s cubic-bezier(.25,.46,.45,.94),
-                  transform .7s cubic-bezier(.25,.46,.45,.94);
-    }
-    .fade-up.delay-1 { transition-delay: .1s; }
-    .fade-up.delay-2 { transition-delay: .2s; }
-    .fade-up.delay-3 { transition-delay: .3s; }
-    .fade-up.delay-4 { transition-delay: .4s; }
-    .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-    /* ══ FOOTER ══ */
-    footer {
-      background: var(--navy);
-      border-top: 1px solid var(--line);
-      padding: 2.5rem 0;
-    }
-    .footer-name {
-      font-family: 'Libre Baskerville', serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--gold);
-    }
-
-    /* ══ RESPONSIVE ══ */
-    @media (max-width: 991px) {
-      #hero { padding-top: 6rem; padding-bottom: 3rem; }
-      .hero-photo { max-width: 260px; }
-      .hero-photo-wrap::after { top: 14px; left: 14px; right: -14px; bottom: -14px; }
-      .ring-1, .ring-2, .ring-3 { display: none; }
-    }
-    @media (max-width: 767px) {
-      .hero-photo { max-width: 220px; }
-      .hero-photo-wrap::after { top: 10px; left: 10px; right: -10px; bottom: -10px; }
-    }
-    @media (max-width: 575px) {
-      body { cursor: auto; }
-      #cursor, #cursor-ring { display: none; }
-    }
-  </style>
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:32px}
+  .hero .side{max-width:360px}
+  .job{grid-template-columns:1fr;gap:4px}
+  .proj{grid-template-columns:1fr}
+  .proj:nth-of-type(even) .fig{order:0}
+  .grid3{grid-template-columns:1fr}.grid3>div{border-left:0;border-top:1px solid var(--line)}.grid3>div:first-child{border-top:0}
+  .two{grid-template-columns:1fr}
+  .archive td.k{display:none}
+  .zones{display:none}
+  .sheet{margin:0;border-left:0;border-right:0}
+}
+@media (max-width:520px){nav.top ul{gap:0 16px}nav.top ul a{font-size:12px;padding:8px 0}.spec{grid-template-columns:1fr;gap:2px}.spec dd{margin-bottom:8px}.sec-h .tag{display:none}}
+</style>
 </head>
 <body>
-
-<!-- Cursor -->
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-
-<!-- Scroll progress -->
-<div id="progress-bar"></div>
-
-<!-- ══════════ NAVBAR ══════════ -->
-<nav id="navbar" class="navbar navbar-expand-lg fixed-top">
-  <div class="container">
-    <a class="nav-brand" href="#hero">About Me</a>
-    <!-- Desktop nav (hidden below lg) -->
-    <div class="d-none d-lg-flex justify-content-end flex-grow-1" id="navMenu">
-      <ul class="d-flex flex-row gap-1 align-items-center list-unstyled mb-0">
-        <li class="nav-item"><a class="nav-link" href="#hero" data-section="hero" data-i18n="nav.about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#Education" data-section="Education" data-i18n="nav.education">Education</a></li>
-        <li class="nav-item"><a class="nav-link" href="#skills" data-section="skills" data-i18n="nav.skills">Skills</a></li>
-        <li class="nav-item"><a class="nav-link" href="#experience" data-section="experience" data-i18n="nav.experience">Experience</a></li>
-        <li class="nav-item"><a class="nav-link" href="#extra" data-section="extra" data-i18n="nav.activities">Activities</a></li>
-        <li class="nav-item"><a class="nav-link" href="#projects" data-section="projects" data-i18n="nav.projects">Projects</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contacts" data-section="contacts" data-i18n="nav.contacts">Contacts</a></li>
-        <li class="nav-item d-flex align-items-center gap-1 ms-lg-2">
-          <button class="lang-toggle active-lang" data-lang="en" aria-label="Switch to Vietnamese">EN</button>
-          <button class="lang-toggle" data-lang="vi" aria-label="Switch to English">VI</button>
-        </li>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="wrap">
+    <nav class="top" aria-label="Main">
+      <a class="brand" href="#main">N.H.HOANG <span>/</span> IE</a>
+      <ul>
+        <li><a href="#about">Background</a></li>
+        <li><a href="#work">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
-    </div>
-    <!-- Mobile hamburger -->
-    <button class="navbar-toggler border-0 d-lg-none" type="button" id="sidebarToggle" aria-label="Toggle navigation">
-      <i class="bi bi-list fs-4" style="color:var(--gold);"></i>
-    </button>
-  </div>
-</nav>
+    </nav>
 
-<!-- Mobile sidebar overlay -->
-<div class="nav-backdrop" id="navBackdrop"></div>
-
-<!-- Mobile sidebar -->
-<aside class="nav-sidebar" id="navSidebar">
-  <div class="nav-sidebar__header">
-    <a class="nav-sidebar__brand" href="#hero">About Me</a>
-    <button class="nav-sidebar__close" id="sidebarClose" aria-label="Close navigation">&times;</button>
-  </div>
-  <ul class="nav-sidebar__links">
-    <li><a class="nav-link" href="#hero" data-section="hero" data-i18n="nav.about">About</a></li>
-    <li><a class="nav-link" href="#Education" data-section="Education" data-i18n="nav.education">Education</a></li>
-    <li><a class="nav-link" href="#skills" data-section="skills" data-i18n="nav.skills">Skills</a></li>
-    <li><a class="nav-link" href="#experience" data-section="experience" data-i18n="nav.experience">Experience</a></li>
-    <li><a class="nav-link" href="#extra" data-section="extra" data-i18n="nav.activities">Activities</a></li>
-    <li><a class="nav-link" href="#projects" data-section="projects" data-i18n="nav.projects">Projects</a></li>
-    <li><a class="nav-link" href="#contacts" data-section="contacts" data-i18n="nav.contacts">Contacts</a></li>
-  </ul>
-  <div class="nav-sidebar__lang">
-    <button class="lang-toggle active-lang" data-lang="en" aria-label="Switch to Vietnamese">EN</button>
-    <button class="lang-toggle" data-lang="vi" aria-label="Switch to English">VI</button>
-  </div>
-</aside>
-
-<!-- ══════════ HERO ══════════ -->
-<section id="hero">
-  <div class="hero-mesh"></div>
-  <div class="ring ring-1"></div>
-  <div class="ring ring-2"></div>
-  <div class="ring ring-3"></div>
-
-  <div class="container hero-content">
-    <div class="row align-items-center g-4 g-lg-0">
-      <div class="col-lg-7 order-2 order-lg-1">
-        <div class="hero-eyebrow" data-i18n="hero.eyebrow">Industrial Systems Engineering · Manufacturing Analytics · NPI</div>
-        <h1 class="hero-name">
-          Nguyen<br/>
-          <em>Huy Hoang</em>
-        </h1>
-        <p class="hero-desc" data-i18n-html="hero.desc">
-          Industrial Systems Engineering student at HCMUT bridging manufacturing domain expertise with pragmatic, data-driven solutions. I build smart tools—from Power BI dashboards and Monte Carlo simulations to scrappy warehouse systems and AI-assisted apps—to automate the boring stuff, optimize production, and turn messy operational data into clear, actionable insights. Currently, I apply this approach in NPI work, supporting manufacturing automation, quality engineering, BOM validation, and process improvement.
-        </p>
-        <div class="d-flex flex-wrap gap-3">
-          <a href="#contacts" class="btn-gold"><span data-i18n="hero.cta">Contact Me</span> <i class="bi bi-arrow-right"></i></a>
-          <a href="https://linkedin.com/in/nguyenhoang88502" target="_blank" class="btn-ghost">
-            <i class="bi bi-linkedin"></i> LinkedIn
-          </a>
-          <a href="Nguyen_Huy_Hoang_Resume.pdf" target="_blank" class="btn-ghost">
-            <i class="bi bi-file-earmark-person"></i> <span data-i18n="hero.resume">Résumé</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="col-lg-5 order-1 order-lg-2 d-flex justify-content-center">
-        <div class="hero-photo-wrap">
-            <span class="corner corner-tl"></span>
-            <span class="corner corner-tr"></span>
-            <span class="corner corner-bl"></span>
-            <span class="corner corner-br"></span>
-            <img src="DSC_4906a (1).jpg" alt="Nguyen Huy Hoang" class="hero-photo"
-                 onerror="this.src='https://placehold.co/360x480/0d1626/c8922a?text=N.H.H'" />
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ EDUCATION ══════════ -->
-<section id="Education">
-  <div class="container">
-    <div class="fade-up">
-      <span class="section-label" data-i18n="edu.label">Academic Background</span>
-      <h2 class="section-title" data-i18n="edu.title">Education &amp; Certifications</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="row g-4 fade-up">
-      <div class="col-lg-6">
-        <div class="edu-card">
-          <div class="d-flex align-items-start gap-3 mb-3">
-            <div class="skill-icon" style="flex-shrink:0;margin-top:2px;"><i class="bi bi-mortarboard-fill"></i></div>
-            <div>
-              <h5 style="color:var(--cream);font-family:'Libre Baskerville',serif;font-size:1.2rem;font-weight:600;line-height:1.2;margin-bottom:.2rem;">Ho Chi Minh City University of Technology</h5>
-              <div style="color:var(--muted);font-size:.8rem;">HCMUT · Bach Khoa</div>
-            </div>
-          </div>
-          <p style="color:#6a84a0;font-size:.88rem;margin-bottom:1.5rem;" data-i18n="edu.degree">Bachelor of Engineering — Industrial Systems Engineering</p>
-          <hr style="border-color:rgba(200,146,42,.12);margin:0 0 1.2rem;" />
-          <div class="d-flex justify-content-between mb-2" style="font-size:.85rem;">
-            <span style="color:var(--muted);" data-i18n="edu.grad">Expected Graduation</span>
-            <span style="color:var(--cream);font-weight:600;">2027</span>
-          </div>
-          <div class="d-flex justify-content-between" style="font-size:.85rem;">
-            <span style="color:var(--muted);" data-i18n="edu.gpa">Recent academic-year GPA</span>
-            <span style="color:var(--gold);font-weight:600;">3.3 / 4.0</span>
+    <main id="main">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Industrial Engineering · Continuous Improvement · Quality</p>
+          <h1>Nguyen Huy Hoang</h1>
+          <p class="lede">I find where a process loses time, quality or money, then build the system that stops it coming back.</p>
+          <p class="sub">Final-year Industrial &amp; Systems Engineering student at HCMUT. Manufacturing Excellence intern at <strong>Nestlé Vietnam</strong>, after an NPI internship at <strong>Wahl Clipper Vietnam</strong>. My goal is to lead Operational Excellence in manufacturing.</p>
+          <div class="actions">
+            <a class="btn primary" href="#contact">Get in touch</a>
+            <a class="btn" href="Nguyen_Huy_Hoang_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+            <a class="btn" href="https://linkedin.com/in/nguyenhoang88502" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
-      </div>
-      <div class="col-lg-6">
-        <div class="edu-card">
-          <div class="d-flex align-items-start gap-3 mb-3">
-            <div class="skill-icon" style="flex-shrink:0;margin-top:2px;"><i class="bi bi-patch-check-fill"></i></div>
-            <div>
-              <h5 style="color:var(--cream);font-family:'Libre Baskerville',serif;font-size:1.2rem;font-weight:600;" data-i18n="edu.certs">Certifications</h5>
-            </div>
-          </div>
-          <div class="mb-4">
-            <div class="d-flex justify-content-between mb-1" style="font-size:.85rem;">
-              <span style="color:var(--cream);">TOEIC Listening &amp; Reading</span>
-              <span style="color:var(--gold);font-weight:600;">935 / 990</span>
-            </div>
-            <div class="cert-bar-wrap"><div class="cert-bar" style="width:95%;"></div></div>
-            <div class="credential-meta" data-i18n-html="edu.toeicMeta">Accredited by <strong>IIG Vietnam</strong> · Professional working proficiency</div>
-          </div>
-          <div class="mb-4">
-            <div class="d-flex justify-content-between mb-1" style="font-size:.85rem;">
-              <span style="color:var(--cream);" data-i18n="edu.lssyb">Lean Six Sigma Yellow Belt</span>
-              <span style="color:var(--gold);font-weight:600;">22 Jul 2026</span>
-            </div>
-            <div class="credential-meta" data-i18n-html="edu.lssybMeta">Course provider: <strong>LSSI Learn</strong> · ASQ-aligned curriculum<br />Accredited by <strong>The Council for Six Sigma Certification (CSSC)</strong> · Certificate No. 189475716</div>
-          </div>
+        <div class="side">
+          <figure class="photo">
+            <img src="DSC_4906a (1).jpg" alt="Portrait of Nguyen Huy Hoang" width="360" height="450">
+            <figcaption><span>DETAIL A</span><span>SCALE 1:1</span></figcaption>
+          </figure>
+          <dl class="tblock">
+            <dt>DISCIPLINE</dt><dd>Industrial &amp; Systems Eng.</dd>
+            <dt>FOCUS</dt><dd>Lean Six Sigma · Quality</dd>
+            <dt>STATUS</dt><dd>Open to IE / CI / Quality roles</dd>
+            <dt>REV</dt><dd>2026-11 · SHEET 1 OF 1</dd>
+          </dl>
+        </div>
+      </header>
+
+      
+
+      <section id="about" aria-labelledby="about-h">
+        <div class="sec-h"><span class="n">01</span><h2 id="about-h">Background</h2><span class="rule"></span><span class="tag">SECTION A–A</span></div>
+        <div class="grid3">
+          <div><h3>Lean &amp; quality</h3><p>Lean Six Sigma, DMAIC, PFMEA, Control Plan, FAI, SPC, VSM, 5S, line balancing, time study</p></div>
+          <div><h3>Analysis &amp; simulation</h3><p>Excel, Power BI, SQL, Python, Minitab, Monte Carlo, Arena, metaheuristics</p></div>
+          <div><h3>Systems &amp; tools</h3><p>Dynamics 365, SharePoint, ERD / system analysis, PowerShell, JavaScript, AutoCAD 2D</p></div>
+        </div>
+        <div class="two" style="margin-top:28px">
           <div>
-            <div class="d-flex justify-content-between mb-1" style="font-size:.85rem;">
-              <span style="color:var(--cream);" data-i18n="edu.mos">Microsoft Office Specialist (MOS) Associate</span>
-            </div>
-            <div class="credential-meta" data-i18n-html="edu.mosMeta">Accredited by <strong>IIG Vietnam</strong> · Microsoft Office 365 &amp; Office 2019</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ SKILLS ══════════ -->
-<section id="skills">
-  <div class="container">
-    <div class="fade-up">
-      <span class="section-label" data-i18n="skills.label">Technical Competencies</span>
-      <h2 class="section-title" data-i18n="skills.title">Skills &amp; Tools</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="row g-4">
-      <div class="col-md-6 col-lg-3 fade-up delay-1">
-        <div class="skill-card">
-          <div class="skill-num">01</div>
-          <div class="skill-icon"><i class="bi bi-bar-chart-fill"></i></div>
-          <h5 data-i18n="skills.data">Manufacturing Analytics</h5>
-          <div>
-            <span class="skill-tag">Excel</span>
-            <span class="skill-tag">Power BI</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">Python / pandas</span>
-            <span class="skill-tag">Minitab / SPC</span>
-            <span class="skill-tag">Monte Carlo</span>
-            <span class="skill-tag">Time Study</span>
-            <span class="skill-tag">Line Balancing / Yamazumi</span>
-            <span class="skill-tag">Capacity Analysis</span>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3 fade-up delay-2">
-        <div class="skill-card">
-          <div class="skill-num">02</div>
-          <div class="skill-icon"><i class="bi bi-gear-fill"></i></div>
-          <h5 data-i18n="skills.opt">Process &amp; Quality</h5>
-          <div>
-            <span class="skill-tag">Lean Six Sigma</span>
-            <span class="skill-tag">DMAIC / 5S</span>
-            <span class="skill-tag">PFMEA / DFMEA Support</span>
-            <span class="skill-tag">Control Plan / FAI</span>
-            <span class="skill-tag">ECN</span>
-            <span class="skill-tag">BOM Reconciliation</span>
-            <span class="skill-tag">SOP / WI Development</span>
-            <span class="skill-tag">NPI Stage-Gate Support</span>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3 fade-up delay-3">
-        <div class="skill-card">
-          <div class="skill-num">03</div>
-          <div class="skill-icon"><i class="bi bi-cpu-fill"></i></div>
-          <h5 data-i18n="skills.tools">Automation &amp; Applications</h5>
-          <div>
-            <span class="skill-tag">HTML / CSS / JavaScript</span>
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">D3.js</span>
-            <span class="skill-tag">SheetJS / JSZip</span>
-            <span class="skill-tag">PowerShell 5.1</span>
-            <span class="skill-tag">Python / openpyxl</span>
-            <span class="skill-tag">Google Apps Script</span>
-            <span class="skill-tag">Offline-first Browser Apps</span>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3 fade-up delay-4">
-        <div class="skill-card">
-          <div class="skill-num">04</div>
-          <div class="skill-icon"><i class="bi bi-code-slash"></i></div>
-          <h5 data-i18n="skills.dev">Enterprise &amp; Engineering Tools</h5>
-          <div>
-            <span class="skill-tag">Microsoft Dynamics 365</span>
-            <span class="skill-tag">SharePoint / OneDrive</span>
-            <span class="skill-tag">Git / GitHub</span>
-            <span class="skill-tag">AutoCAD 2D</span>
-            <span class="skill-tag">Arena</span>
-            <span class="skill-tag">Crystal Ball</span>
-            <span class="skill-tag">MS Project</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ EXPERIENCE ══════════ -->
-<section id="experience" style="background:var(--navy3);">
-  <div class="container">
-    <div class="fade-up">
-      <span class="section-label" data-i18n="exp.label">Professional History</span>
-      <h2 class="section-title" data-i18n="exp.title">Work Experience</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="row">
-      <div class="col-lg-9">
-        <div class="timeline">
-          <div class="timeline-item fade-up delay-1">
-            <div class="timeline-date" data-i18n="exp.wahl.date">Mar 2026 — Present</div>
-            <div class="timeline-title" data-i18n="exp.wahl.company">Wahl Clipper Vietnam</div>
-            <div class="timeline-role" data-i18n="exp.wahl.role">New Product Introduction (NPI) Intern · Cần Giuộc, Long An</div>
-            <ul class="timeline-body">
-              <li data-i18n-html="exp.wahl.b1">Engineered an <strong>offline React/PowerShell inspection-standard application</strong> that searched a <strong>52,929-row BOM</strong> and connected images, PDF scans, and Excel templates, cutting preparation from approximately <strong>40 to 10 minutes (75%)</strong> while supporting a portfolio of <strong>420+ finished-good standards</strong>.</li>
-              <li data-i18n-html="exp.wahl.b2">Developed a <strong>carton-fit decision tool</strong> evaluating <strong>6 packing orientations and 125 ratio combinations</strong>; avoided <strong>71 operator-hours of trial-production downtime (4.26M VND)</strong> and saved technicians <strong>14 minutes per audit</strong>—equivalent to <strong>35–42 hours / 2.8–3.36M VND</strong> across 150–180 new finished-good audits.</li>
-              <li data-i18n-html="exp.wahl.b3">Built <strong>OPF Sim</strong> for mobile multi-cycle time studies and Monte Carlo line balancing, running up to <strong>100,000 scenarios</strong> with Yamazumi, VA/NVA, and takt-probability outputs and preserving an existing <strong>14-sheet Excel</strong> reporting template.</li>
-              <li data-i18n-html="exp.wahl.b4">Executed <strong>FAI, PFMEA, Control Plan, ECN, quality-batch, and D365 BOM/route</strong> work across <strong>30+ product platforms and 100+ SKU variants</strong>, including <strong>9+ localization drawing packages</strong> and documentation for <strong>30+ carton designs</strong>.</li>
-              <li data-i18n-html="exp.wahl.b5">Automated monthly <strong>CAPEX reporting for 18 projects</strong> with Python/openpyxl and built Power BI OPEX and downtime views for plan-versus-actual, variance, utilization, Pareto, and production-loss analysis.</li>
-              <li data-i18n-html="exp.wahl.b6">Implemented <strong>Digital 5S</strong> through a portable web app with a <strong>14-day cache</strong>, targeting <strong>under one minute for whole-drive searches</strong> with no server, internet connection, or administrator rights required.</li>
+            <h3 style="margin:0 0 6px;font-size:18px">Education &amp; credentials</h3>
+            <ul class="cred">
+              <li class="school"><img class="edu-logo" src="assets/logo-hcmut-ise.png" alt="HCMUT (Bach Khoa) and ISE faculty logos" height="34"><div><b>B.Eng. Industrial Systems Engineering</b><small>HCMUT · Bach Khoa</small></div><em>exp. 2027</em></li>
+              <li><div><b>GPA</b><small>2025–2026 academic year</small></div><em>3.3 / 4.0</em></li>
+              <li><div><a href="https://www.credential.net/18ff9857-c582-4061-b500-c74bb30592dd" target="_blank" rel="noopener">Lean Six Sigma Yellow Belt</a><small>CSSC · LSSI Learn</small></div><em>Jul 2026</em></li>
+              <li><div><a href="assets/toeic-certificate.jpg" target="_blank" rel="noopener">TOEIC Listening &amp; Reading</a><small>L 495 · R 440 · Aug 2025</small></div><em>935 / 990</em></li>
+              <li><div><a href="assets/mos-associate-certificate.jpg" target="_blank" rel="noopener">Microsoft Office Specialist Associate</a><small>Word · Excel · PowerPoint 2019</small></div><em>Mar 2026</em></li>
             </ul>
           </div>
-          <div class="timeline-item fade-up delay-2">
-            <div class="timeline-date" data-i18n="exp.seven.date">Jul 2024 — Nov 2024</div>
-            <div class="timeline-title">7-Eleven Vietnam</div>
-            <div class="timeline-role" data-i18n="exp.seven.role">Store Assistant</div>
-            <ul class="timeline-body">
-              <li data-i18n="exp.seven.b1">Managed daily retail operations, inventory replenishment, and transaction accuracy in a high-footfall convenience setting.</li>
+          <div>
+            <h3 style="margin:0 0 6px;font-size:18px">Leadership</h3>
+            <ul class="lead">
+              <li><strong>Bach Khoa Ambassador Club</strong>, project lead: 6,347 views, 89.3% of reach from non-followers after moving the campaign to short-form video.</li>
+              <li><strong>Mechanical Engineering Youth Union</strong>: MC and coordinator for a 90-participant traditional camp.</li>
+              <li><strong>Play &amp; Learn English Club</strong>: set up task tracking and ownership for a 15-member team.</li>
             </ul>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
 
-<!-- ══════════ EXTRACURRICULAR ══════════ -->
-<section id="extra" style="background:var(--navy);">
-  <div class="container">
-    <div class="fade-up">
-      <span class="section-label" data-i18n="extra.label">Beyond the Classroom</span>
-      <h2 class="section-title" data-i18n="extra.title">Extracurricular Activities</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="row">
-      <div class="col-lg-9">
-        <div class="timeline">
-          <div class="timeline-item fade-up delay-1">
-            <div class="timeline-date" data-i18n="extra.bkfc.date">Nov 2025 — Present</div>
-            <div class="timeline-title" data-i18n="extra.bkfc.title">Bach Khoa Ambassador Club</div>
-            <div class="timeline-role" data-i18n="extra.bkfc.role">Project Leader — BKFC @ Nguyen Huu Canh High School</div>
-            <ul class="timeline-body">
-              <li data-i18n-html="extra.bkfc.b1">Redesigned a <strong>6-month</strong> university orientation strategy using <strong>content performance analytics</strong>, achieving <strong>6,347 total views</strong> and acquiring <strong>89.3% of reach from non-followers</strong>.</li>
-              <li data-i18n-html="extra.bkfc.b2">Pivoted campaign to <strong>short-form video</strong> after diagnosing engagement data, driving <strong>73.5% of total views</strong> while reducing production time per unit of reach.</li>
+      <section id="work" aria-labelledby="work-h">
+        <div class="sec-h"><span class="n">02</span><h2 id="work-h">Experience</h2><span class="rule"></span><span class="tag">SECTION B–B</span></div>
+
+        <article class="job">
+          <div class="when">Nov 2026 — now</div>
+          <div>
+            <h3><img class="co-logo" src="assets/logo-nestle.jpg" alt="" height="30">Nestlé Vietnam <span class="now">CURRENT</span></h3>
+            <p class="role">Manufacturing Excellence Intern · Dong Nai Factory</p>
+            <ul>
+              <li>Supporting the Manufacturing Excellence team by consolidating the site's key operating numbers, such as line capacity and SKUs per line, into one shared reference for decisions.</li>
             </ul>
           </div>
-          <div class="timeline-item fade-up delay-2">
-            <div class="timeline-date" data-i18n="extra.plec.date">Sep 2024 — Present</div>
-            <div class="timeline-title" data-i18n="extra.plec.title">Play &amp; Learn English Club</div>
-            <div class="timeline-role" data-i18n="extra.plec.role">HR Member</div>
-            <ul class="timeline-body">
-              <li data-i18n-html="extra.plec.b1">Standardized tracking and task ownership for a <strong>15-member team</strong>, improving deadline visibility and reducing missed handoffs.</li>
+        </article>
+
+        <article class="job">
+          <div class="when">Mar — Nov 2026</div>
+          <div>
+            <h3><img class="co-logo" src="assets/logo-wahl.jpg" alt="" height="30">Wahl Clipper Vietnam</h3>
+            <p class="role">New Product Introduction (NPI) Intern</p>
+            <ul>
+              <li>Ran <strong>FAI, PFMEA, Control Plan, ECN</strong> and D365 BOM/route work across <strong>30+ product platforms</strong> and <strong>100+ SKU variants</strong>, including 9+ localization drawing packages.</li>
+              <li>Built an offline inspection-standard tool over a <strong>52,929-row BOM</strong>: preparation dropped from about <strong>40 to 10 minutes</strong> across 420+ finished-good standards.</li>
+              <li>Built a carton-fit decision tool that avoided <strong>71 operator-hours</strong> of trial-production downtime and saves technicians <strong>14 minutes per audit</strong>.</li>
+              <li>Automated monthly CAPEX reporting for 18 projects (Python/openpyxl) and built Power BI OPEX and downtime views.</li>
             </ul>
           </div>
-          <div class="timeline-item fade-up delay-3">
-            <div class="timeline-date" data-i18n="extra.ymu.date">Jun 2025 — Nov 2025</div>
-            <div class="timeline-title" data-i18n="extra.ymu.title">Mechanical Engineering Faculty Youth Union, HCMUT</div>
-            <div class="timeline-role" data-i18n="extra.ymu.role">Event MC &amp; Coordinator (Traditional Camp) · STEM Team Member (Green Summer)</div>
-            <ul class="timeline-body">
-              <li data-i18n-html="extra.ymu.b1">Developed MC runbooks and logistics frameworks for a <strong>90-participant</strong> traditional camp, executing award ceremonies with <strong>zero scheduling disruptions</strong>.</li>
-              <li data-i18n-html="extra.ymu.b2">Structured STEM project milestones with defined owners and checkpoints, delivering <strong>100% on-time completion</strong> and finishing ahead of schedule.</li>
-            </ul>
+        </article>
+        <figure class="spc pareto">
+        <p class="phead"><span class="mono">OFF THE CLOCK</span> I run, I play volleyball, and my headphones are always on. So I ran a Pareto on what's in them.</p>
+        <div class="pchart" role="img" aria-label="Pareto chart of 197 plays in my YouTube watch history, 5 to 28 November 2026. Drain Gang and underground rap 47 plays, 24 percent cumulative; 2000s rock and pop-punk 44, 46 percent; hip-hop and R and B 36, 65 percent; grunge and alt rock 26, 78 percent; Twenty One Pilots 21, 88 percent; electronic and ambient 13, 95 percent; other 10, 100 percent.">
+          <div class="pplot">
+            <div class="p80"><span>80%</span></div>
+            <div class="pcols"><div class="pc vital"><span class="pv">47</span><i style="height:94.0%"></i></div><div class="pc vital"><span class="pv">44</span><i style="height:88.0%"></i></div><div class="pc vital"><span class="pv">36</span><i style="height:72.0%"></i></div><div class="pc vital"><span class="pv">26</span><i style="height:52.0%"></i></div><div class="pc"><span class="pv">21</span><i style="height:42.0%"></i></div><div class="pc"><span class="pv">13</span><i style="height:26.0%"></i></div><div class="pc"><span class="pv">10</span><i style="height:20.0%"></i></div></div>
+            <svg class="pline" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="71.4,76.1 214.3,53.8 357.1,35.5 500.0,22.3 642.9,11.7 785.7,5.1 928.6,0.0" fill="none" stroke="#14202B" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+            <span class="pd" style="left:7.14%;bottom:23.9%"><em>24%</em></span><span class="pd" style="left:21.43%;bottom:46.2%"><em>46%</em></span><span class="pd" style="left:35.71%;bottom:64.5%"><em>64%</em></span><span class="pd" style="left:50.00%;bottom:77.7%"><em>78%</em></span><span class="pd" style="left:64.29%;bottom:88.3%"><em>88%</em></span><span class="pd" style="left:78.57%;bottom:94.9%"><em>95%</em></span><span class="pd" style="left:92.86%;bottom:100.0%"><em>100%</em></span>
           </div>
+          <div class="plabs"><div class="pl vital"><b>Drain Gang</b><span>&amp; underground rap</span></div><div class="pl vital"><b>2000s rock</b><span>&amp; pop-punk</span></div><div class="pl vital"><b>Hip-hop</b><span>&amp; R&amp;B</span></div><div class="pl vital"><b>Grunge</b><span>&amp; alt rock</span></div><div class="pl"><b>Twenty One</b><span>Pilots</span></div><div class="pl"><b>Electronic</b><span>&amp; ambient</span></div><div class="pl"><b>Other</b><span></span></div></div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+        <ul class="plegend"><li class="vital"><b>Drain Gang &amp; underground rap</b> · 47 plays · <span>Ecco2k · fakemink · 2hollis · Yung Lean</span></li><li class="vital"><b>2000s rock &amp; pop-punk</b> · 44 plays · <span>Green Day · Three Days Grace · blink-182 · Nickelback</span></li><li class="vital"><b>Hip-hop &amp; R&amp;B</b> · 36 plays · <span>Childish Gambino · Kanye West · Steve Lacy</span></li><li class="vital"><b>Grunge &amp; alt rock</b> · 26 plays · <span>Dexter and The Moonrocks · Weezer · Nirvana · Deftones</span></li><li class=""><b>Twenty One Pilots</b> · 21 plays · <span>a genre of its own</span></li><li class=""><b>Electronic &amp; ambient</b> · 13 plays · <span>Aphex Twin · Snow Strippers · drum &amp; bass</span></li><li class=""><b>Other </b> · 10 plays · <span>Aviram · Bôa · a Cyberpunk OST</span></li></ul>
+        <figcaption><span>FIG. 1 · Pareto of my YouTube watch history · 197 plays · 5–28 Nov 2026</span><span>Vital few: 4 genres = 78% · Twenty One Pilots alone beats all my electronic</span></figcaption>
+      </figure>
+      </section>
 
-<!-- ══════════ PROJECTS ══════════ -->
-<section id="projects">
-  <div class="container">
-    <div class="fade-up">
-      <span class="section-label" data-i18n="projects.label">Portfolio</span>
-      <h2 class="section-title" data-i18n="projects.title">Projects</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="project-grid">
-      <article class="project-card fade-up delay-1">
-        <a href="manufacturing-failure-analytics-pipeline/" class="proj-thumb" aria-label="Open Manufacturing Failure Analytics Pipeline"><img src="assets/project-thumbnails/manufacturing-analytics.png" alt="Manufacturing failure analytics dashboard preview" /></a>
-        <div class="proj-content">
-          <div class="proj-num">01</div>
-          <div class="proj-cat" data-i18n="proj.08.cat">Academic Manufacturing Analytics</div>
-          <div class="proj-title"><a href="manufacturing-failure-analytics-pipeline/" data-i18n="proj.08.title">Manufacturing Failure Analytics Pipeline</a></div>
-          <p class="proj-desc" data-i18n-html="proj.08.desc">An academic end-to-end analytics project using the AI4I dataset: <strong>Python preprocessing, PostgreSQL star schema, ETL, OLAP, Streamlit dashboards, and optional XGBoost/SHAP modeling</strong> for failure-pattern exploration and manufacturing decision support.</p>
-          <div class="proj-footer"><span class="proj-badge" data-i18n="status.academic">Academic Project</span><span class="proj-badge">Python · SQL · BI</span><span class="proj-year">2026</span><a href="manufacturing-failure-analytics-pipeline/" class="proj-arrow" aria-label="Open analytics project"><i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-      </article>
+      <section id="projects" aria-labelledby="proj-h">
+        <div class="sec-h"><span class="n">03</span><h2 id="proj-h">Selected projects</h2><span class="rule"></span><span class="tag">SECTION C–C</span></div>
 
-      <article class="project-card fade-up delay-2">
-        <a href="master_carton_fit_tool/" class="proj-thumb" aria-label="Open Master Carton Fit Tool live demo"><img src="assets/project-thumbnails/master-carton-fit-ui.png" alt="Privacy-safe Master Carton Fit Tool interface" /></a>
-        <div class="proj-content">
-          <div class="proj-num">02</div>
-          <div class="proj-cat" data-i18n="proj.02.cat">Internal Tool · Packaging Engineering</div>
-          <div class="proj-title"><a href="master_carton_fit_tool/" data-i18n="proj.02.title">Master Carton Fit Tool</a></div>
-          <p class="proj-desc" data-i18n-html="proj.02.desc">Trial-production fit issues needed earlier NPI decisions. I built an <strong>offline browser application</strong> with Excel/CSV preprocessing, six-orientation packing, new-product checks, FG lookup, current-versus-suggested carton audits, ranked alternatives, synchronized 3D comparison, CSV/PDF exports, and <strong>batch set-cover analysis</strong> for shared-carton opportunities. Recommendations remain advisory until physical sample validation.</p>
-          <div class="proj-footer"><span class="proj-badge" data-i18n="status.internal">Internal Tool</span><span class="proj-badge">JavaScript · PowerShell</span><span class="proj-year">2026</span><a href="master_carton_fit_tool/" class="proj-arrow" aria-label="Open Master Carton Fit Tool live demo"><i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-      </article>
-
-      <article class="project-card fade-up delay-2">
-        <div class="proj-thumb"><img src="assets/project-thumbnails/npi-opex-dashboard-ui.png" alt="Sanitized NPI OPEX Power BI dashboard interface" /></div>
-        <div class="proj-content">
-          <div class="proj-num">03</div>
-          <div class="proj-cat" data-i18n="proj.05.cat">Internal Reporting · CAPEX / OPEX</div>
-          <div class="proj-title" data-i18n="proj.05.title">NPI CAPEX &amp; OPEX Reporting</div>
-          <p class="proj-desc" data-i18n-html="proj.05.desc">I built a <strong>Python/openpyxl Excel workflow</strong> for monthly IR Plan versus PO Actual, KPI cards, PO status, and category analysis, alongside a Power BI OPEX overview for actual-versus-approved spend, utilization, variance, monthly trends, and category Pareto analysis. All public visuals and operational values are intentionally sanitized.</p>
-          <div class="proj-footer"><span class="proj-badge" data-i18n="status.internal">Internal Tool</span><span class="proj-badge">Python · openpyxl</span><span class="proj-year">2026</span></div>
-        </div>
-      </article>
-
-      <article class="project-card fade-up delay-2">
-        <a href="inspection_standard_tool/" class="proj-thumb" aria-label="Open Inspection Standard Tool case study"><img src="assets/project-thumbnails/inspection-standard-ui.png" alt="Inspection Standard Image Inserter app interface" /></a>
-        <div class="proj-content">
-          <div class="proj-num">04</div>
-          <div class="proj-cat" data-i18n="proj.01.cat">Internal Tool · Inspection Automation</div>
-          <div class="proj-title"><a href="inspection_standard_tool/" data-i18n="proj.01.title">Inspection Standard Tool</a></div>
-          <p class="proj-desc" data-i18n-html="proj.01.desc">QC document preparation required manual BOM matching, image handling, and Excel formatting. I built a <strong>React and PowerShell offline-first application</strong> with drag-and-drop images, PDF cropping, latest-weekly-BOM lookup across <strong>52,929 rows</strong>, caching, and template-based Excel generation. It reduced preparation time from approximately <strong>40 to 10 minutes</strong>.</p>
-          <div class="proj-footer"><span class="proj-badge" data-i18n="status.internal">Internal Tool</span><span class="proj-badge">React · SheetJS</span><span class="proj-year">2026</span><a href="inspection_standard_tool/" class="proj-arrow" aria-label="Open Inspection Standard Tool case study"><i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-      </article>
-
-      <article class="project-card fade-up delay-2">
-        <div class="proj-thumb"><img src="assets/project-thumbnails/engineering-file-search-ui.png" alt="Privacy-safe engineering file search interface" /></div>
-        <div class="proj-content">
-          <div class="proj-num">05</div>
-          <div class="proj-cat" data-i18n="proj.04.cat">Internal Tool · Digital 5S</div>
-          <div class="proj-title" data-i18n="proj.04.title">Engineering File Search Tool / Digital 5S</div>
-          <p class="proj-desc" data-i18n-html="proj.04.desc">I implemented <strong>Digital 5S through a portable web app</strong> with a <strong>14-day cache</strong>, targeting whole-drive searches in under one minute without requiring a server, internet connection, or administrator rights. The broader work also introduced a product-centric folder structure, searchable English drawing names, and a migration inventory.</p>
-          <div class="proj-footer"><span class="proj-badge" data-i18n="status.internal">Internal Tool</span><span class="proj-badge">PowerShell · HTML</span><span class="proj-year">2026</span></div>
-        </div>
-      </article>
-
-      <article class="project-card fade-up delay-2">
-        <a href="dashboard/" class="proj-thumb" aria-label="Open Data Visualization and Dashboarding Projects"><img src="assets/project-thumbnails/power-bi-dashboard.png" alt="Power BI manufacturing dashboard preview" /></a>
-        <div class="proj-content">
-          <div class="proj-num">06</div>
-          <div class="proj-cat" data-i18n="more.dashboard.cat">Data Analysis</div>
-          <div class="proj-title"><a href="dashboard/" data-i18n="more.dashboard.title">Data Visualization &amp; Dashboarding Projects</a></div>
-          <p class="proj-desc" data-i18n-html="more.dashboard.desc">Manufacturing performance and downtime dashboard showcase in <strong>Power BI</strong>, focused on key metrics, trends, and operational performance indicators.</p>
-          <div class="proj-footer"><span class="proj-badge">Dashboard Design</span><span class="proj-year">2025–2026</span><a href="dashboard/" class="proj-arrow" aria-label="Open dashboards"><i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-      </article>
-
-      <article class="project-card fade-up delay-2">
-        <a href="autocad2d/" class="proj-thumb" aria-label="Open AutoCAD 2D Engineering Graphics">
-          <img src="assets/project-thumbnails/autocad-2d.png" alt="AutoCAD 2D engineering drawing preview" />
-        </a>
-        <div class="proj-content">
-          <div class="proj-num">07</div>
-          <div class="proj-cat" data-i18n="more.autocad.cat">Technical Design</div>
-          <div class="proj-title"><a href="autocad2d/" data-i18n="more.autocad.title">AutoCAD 2D Engineering Graphics</a></div>
-          <p class="proj-desc" data-i18n-html="more.autocad.desc">AutoCAD 2D engineering graphics showcase with <strong>orthographic projections</strong>, <strong>section views</strong>, exported drawing sheets, and technical drawing previews.</p>
-          <div class="proj-footer"><span class="proj-badge">Technical Skill</span><span class="proj-year">2024</span><a href="autocad2d/" class="proj-arrow" aria-label="Open AutoCAD project"><i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-      </article>
-
-      <article class="project-card fade-up delay-3">
-        <div class="proj-thumb"><img src="assets/project-thumbnails/npi-onboarding-ui.png" alt="Privacy-safe NPI onboarding package interface" /></div>
-        <div class="proj-content">
-          <div class="proj-num">08</div>
-          <div class="proj-cat" data-i18n="proj.06.cat">Knowledge Transfer · NPI</div>
-          <div class="proj-title" data-i18n="proj.06.title">NPI Intern Onboarding Package</div>
-          <p class="proj-desc" data-i18n-html="proj.06.desc">New interns needed a structured path through NPI concepts and working practices. I created a <strong>searchable, print-ready HTML package</strong> covering NPI and EPM overviews, documentation guidance, risk and problem solving, project tracking, a 30/60/90-day plan, quick-reference cards, and a training checklist, with A4 print support.</p>
-          <div class="proj-footer"><span class="proj-badge" data-i18n="status.internal">Internal Tool</span><span class="proj-badge">HTML · A4 Print</span><span class="proj-year">2026</span></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="project-grid more-projects" id="moreProjects" hidden aria-hidden="true">
-      <article class="project-card fade-up delay-1">
-        <a href="https://nguyenhoang88502.github.io/OPF_sim" class="proj-thumb" aria-label="Open Trimmer Assembly Line Simulator">
-          <img src="assets/project-thumbnails/opf-simulator.png" alt="Trimmer assembly line simulator preview" />
-        </a>
-        <div class="proj-content">
-          <div class="proj-num">09</div>
-          <div class="proj-cat" data-i18n="more.trimmer.cat">Simulation</div>
-          <div class="proj-title"><a href="https://nguyenhoang88502.github.io/OPF_sim" data-i18n="more.trimmer.title">Trimmer Assembly Line Simulator</a></div>
-          <p class="proj-desc" data-i18n-html="more.trimmer.desc">Trimmer assembly line simulation project with <strong>time-study</strong> collection, <strong>Monte Carlo</strong>, <strong>Discrete Event Simulation (DES)</strong>, <strong>Yamazumi charts</strong>, <strong>VA/NVA ratio</strong> analysis, and shift capacity review.</p>
-          <div class="proj-footer"><span class="proj-badge">Monte Carlo</span><span class="proj-badge">Time Study</span><span class="proj-year">2026</span><a href="https://nguyenhoang88502.github.io/OPF_sim" class="proj-arrow" aria-label="Open simulator"><i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-      </article>
-
-      <article class="project-card fade-up delay-2">
-        <a href="WMS/" class="proj-thumb" aria-label="Open WMS Warehouse Management System"><img src="assets/project-thumbnails/wms.png" alt="Warehouse management system preview" /></a>
-        <div class="proj-content">
-          <div class="proj-num">10</div>
-          <div class="proj-cat" data-i18n="more.wms.cat">Warehouse &amp; Operations</div>
-          <div class="proj-title"><a href="WMS/" data-i18n="more.wms.title">WMS — Warehouse Management System</a></div>
-          <p class="proj-desc" data-i18n-html="more.wms.desc">A portfolio-friendly warehouse management system with <strong>inventory tracking</strong>, warehouse layout visualization, XLSX inbound/outbound processing, and cycle-count management.</p>
-          <div class="proj-footer"><span class="proj-badge">Inventory</span><span class="proj-badge">Dashboard</span><span class="proj-year">2026</span><a href="WMS/" class="proj-arrow" aria-label="Open WMS"><i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-      </article>
-
-      <article class="project-card fade-up delay-2">
-        <a href="decisionanalysis/" class="proj-thumb" aria-label="Open AHP Customer Segmentation Analysis"><img src="assets/project-thumbnails/ahp-analysis.png" alt="AHP decision analysis preview" /></a>
-        <div class="proj-content">
-          <div class="proj-num">11</div>
-          <div class="proj-cat" data-i18n="more.ahp.cat">Decision Analysis</div>
-          <div class="proj-title"><a href="decisionanalysis/" data-i18n="more.ahp.title">AHP Customer Segmentation Analysis</a></div>
-          <p class="proj-desc" data-i18n-html="more.ahp.desc">A strategic AHP model ranking market segment, outreach channel, supplier, and flagship vehicle choices across weighted criteria.</p>
-          <div class="proj-footer"><span class="proj-badge">Analytical Model</span><span class="proj-year">2025</span><a href="decisionanalysis/" class="proj-arrow" aria-label="Open AHP analysis"><i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-      </article>
-
-      <article class="project-card fade-up delay-3">
-        <a href="ergonomic/" class="proj-thumb" aria-label="Open Ergonomic Kitchen Workspace Design">
-          <img src="assets/project-thumbnails/ergonomic-kitchen.png" alt="Ergonomic kitchen workspace project preview" />
-        </a>
-        <div class="proj-content">
-          <div class="proj-num">12</div>
-          <div class="proj-cat" data-i18n="more.ergonomic.cat">Human Factors</div>
-          <div class="proj-title"><a href="ergonomic/" data-i18n="more.ergonomic.title">Ergonomic Kitchen Workspace Design</a></div>
-          <p class="proj-desc" data-i18n-html="more.ergonomic.desc">Human factors design study applying <strong>anthropometry</strong>, workflow sequencing, and <strong>5S storage logic</strong> to reduce strain in a kitchen workspace.</p>
-          <div class="proj-footer"><span class="proj-badge">Group Project</span><span class="proj-year">2025</span><a href="ergonomic/" class="proj-arrow" aria-label="Open ergonomics project"><i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-      </article>
-
-      <article class="project-card fade-up delay-1">
-        <a href="systemdesign/" class="proj-thumb" aria-label="Open Co-working Space Cafe System Design">
-          <img src="assets/project-thumbnails/system-design.png" alt="Co-working cafe system design preview" />
-        </a>
-        <div class="proj-content">
-          <div class="proj-num">13</div>
-          <div class="proj-cat" data-i18n="more.system.cat">Systems Engineering</div>
-          <div class="proj-title"><a href="systemdesign/" data-i18n="more.system.title">Co-working Space Cafe System Design</a></div>
-          <p class="proj-desc" data-i18n-html="more.system.desc">Systems engineering concept for a <strong>24/7 co-working cafe</strong>, covering service targets, floor layouts, operating subsystems, pricing assumptions, and ROI planning.</p>
-          <div class="proj-footer"><span class="proj-badge">Detail Design</span><span class="proj-year">2025</span><a href="systemdesign/" class="proj-arrow" aria-label="Open system design"><i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-      </article>
-
-      <article class="project-card fade-up delay-2">
-        <a href="BKFC/" class="proj-thumb" aria-label="Open BK FC Career Orientation Project">
-          <img src="assets/project-thumbnails/bkfc.png" alt="BK FC career orientation project preview" />
-        </a>
-        <div class="proj-content">
-          <div class="proj-num">14</div>
-          <div class="proj-cat" data-i18n="more.bkfc.cat">Leadership Campaign</div>
-          <div class="proj-title"><a href="BKFC/" data-i18n="more.bkfc.title">BK FC Career Orientation Project</a></div>
-          <p class="proj-desc" data-i18n-html="more.bkfc.desc"><strong>Project Leader</strong> for a Bach Khoa career-orientation campaign combining direct consultation, content analytics, short-form video, and a small admission-support tool.</p>
-          <div class="proj-footer"><span class="proj-badge">Project Leader</span><span class="proj-year">2025–2026</span><a href="BKFC/" class="proj-arrow" aria-label="Open BK FC project"><i class="bi bi-arrow-up-right"></i></a></div>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="projects-more-wrap">
-      <button class="btn-gold projects-more-btn" id="projectsMoreToggle" type="button" aria-expanded="false" aria-controls="moreProjects">
-        <span data-more-label>Show more projects</span>
-        <i class="bi bi-chevron-down" aria-hidden="true"></i>
-      </button>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════ CONTACT ══════════ -->
-<section id="contacts">
-  <div class="container">
-    <div class="fade-up text-center mb-5">
-      <span class="section-label" data-i18n="contact.label">Let's Connect</span>
-      <h2 class="section-title" data-i18n="contact.title">Get In Touch</h2>
-      <div class="divider mx-auto"></div>
-    </div>
-    <div class="row g-3 justify-content-center">
-      <div class="col-sm-6 col-lg-4 fade-up delay-1">
-        <a href="mailto:nguyenhoang88502@gmail.com" class="contact-link">
-          <i class="bi bi-envelope-fill contact-icon"></i>
+        <article class="proj">
           <div>
-            <div class="contact-label" data-i18n="contact.email">Email</div>
-            <div class="contact-value">nguyenhoang88502@gmail.com</div>
+            <div class="meta"><span class="id">P-01</span><span>Graduation design project · Wahl</span><span class="status wip">IN PROGRESS</span></div>
+            <h3>Safety-stock decision tool for the 5640 trimmer family</h3>
+            <dl class="spec">
+              <dt>PROBLEM</dt><dd>Long, variable supplier lead times make fixed reorder rules either too lean (line stoppages) or too heavy (excess stock).</dd>
+              <dt>APPROACH</dt><dd>A <strong>Power BI</strong> decision-support tool on supply-chain data modelled on <strong>Dynamics 365 F&amp;O</strong>. It recommends safety stock and order quantities from historical demand and lead-time variation, on a normalised data model.</dd>
+              <dt>OUTCOME</dt><dd>Being benchmarked on the 5640 pen nose trimmer family. No results are claimed until the benefit is measured.</dd>
+            </dl>
+            <div class="stack">Power BI · SQL · D365 F&amp;O data model · Inventory theory</div>
           </div>
-        </a>
-      </div>
-      <div class="col-sm-6 col-lg-4 fade-up delay-2">
-        <a href="tel:+84369412005" class="contact-link">
-          <i class="bi bi-telephone-fill contact-icon"></i>
-          <div>
-            <div class="contact-label" data-i18n="contact.phone">Phone</div>
-            <div class="contact-value">+84 369 412 005</div>
-          </div>
-        </a>
-      </div>
-      <div class="col-sm-6 col-lg-4 fade-up delay-3">
-        <a href="https://linkedin.com/in/nguyenhoang88502" target="_blank" class="contact-link">
-          <i class="bi bi-linkedin contact-icon"></i>
-          <div>
-            <div class="contact-label">LinkedIn</div>
-            <div class="contact-value">nguyenhoang88502</div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+          <figure class="fig"><img src="assets/project-thumbnails/safety-stock-dashboard.jpg" alt="Inventory overview dashboard: stock value, items below safety stock, items reaching safety stock by week, and an action list of items to order urgently" loading="lazy"><figcaption>FIG. 2 · Inventory overview page of the dashboard (prototype)</figcaption></figure>
+        </article>
 
-<!-- ══════════ FOOTER ══════════ -->
-<footer>
-  <div class="container">
-    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
-      <div class="footer-name">Nguyen Huy Hoang</div>
-      <div style="color:var(--muted);font-size:.75rem;letter-spacing:.05em;">© 2026 · Built with Bootstrap 5</div>
-      <div class="d-flex gap-3">
-        <a href="mailto:nguyenhoang88502@gmail.com" style="color:var(--muted);font-size:1.1rem;transition:color .2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'"><i class="bi bi-envelope-fill"></i></a>
-        <a href="https://linkedin.com/in/nguyenhoang88502" target="_blank" style="color:var(--muted);font-size:1.1rem;transition:color .2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'"><i class="bi bi-linkedin"></i></a>
-        <a href="Nguyen_Huy_Hoang_Resume.pdf" target="_blank" aria-label="Open résumé" style="color:var(--muted);font-size:1.1rem;transition:color .2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'"><i class="bi bi-file-earmark-person"></i></a>
-      </div>
-    </div>
-  </div>
-</footer>
+        <article class="proj">
+          <div>
+            <div class="meta"><span class="id">P-02</span><span>Course project · ME4607 MIS · team of 5</span><span>2026</span></div>
+            <h3>TroNest: management system for a chain of rental buildings</h3>
+            <dl class="spec">
+              <dt>PROBLEM</dt><dd>Running several rental buildings on spreadsheets and chat apps loses track of contracts, meter readings, unpaid invoices and repair requests.</dd>
+              <dt>APPROACH</dt><dd>The team analysed and designed the information system: a <strong>17-table data model</strong>, 10 business rules, and role-based access for 6 roles from board to tenant. My part was the <strong>ERD and database design</strong> and the working web demo on a Google Sheets back end.</dd>
+              <dt>OUTCOME</dt><dd>7 end-to-end flows run in the live demo, from signing a contract to blocking a rule violation. <strong>26 automated tests</strong> cover the business rules.</dd>
+            </dl>
+            <div class="stack">ERD / system analysis · Vanilla JS · Google Apps Script · Google Sheets</div>
+            <div class="links"><a href="tronest/?mock=1" target="_blank" rel="noopener">Open live demo →</a></div>
+          </div>
+          <figure class="fig"><a href="tronest/?mock=1" target="_blank" rel="noopener"><img src="assets/project-thumbnails/tronest-contract.gif" alt="Screen recording of TroNest: logging in, then a sales user signing a new rental contract for a room" loading="lazy"></a><figcaption>FIG. 3 · Flow F1, signing a contract · demo data · log in as <span class="mono">bgd</span> / <span class="mono">123456</span></figcaption></figure>
+        </article>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <article class="proj">
+          <div>
+            <div class="meta"><span class="id">P-03</span><span>Internship · Wahl</span><span>2026</span></div>
+            <h3>PFMEA update and linked Control Plan for a shaver assembly line</h3>
+            <dl class="spec">
+              <dt>PROBLEM</dt><dd>The PFMEA for a dry-battery shaver line needed updating to match the current process, and the Control Plan had to follow from it.</dd>
+              <dt>APPROACH</dt><dd>Observed the running line at gemba, then updated failure modes and severity, occurrence and detection ratings in the company PFMEA template. Built the <strong>Control Plan directly from the PFMEA</strong>: each control method comes from a recommended action, and each owner from the PFMEA's responsibility column.</dd>
+              <dt>OUTCOME</dt><dd>A PFMEA and Control Plan that trace to each other line by line, with unknowns left blank instead of guessed.</dd>
+            </dl>
+            <div class="stack">PFMEA · Control Plan · Gemba · Risk prioritisation</div>
+          </div>
+          <figure class="fig"><img src="assets/project-thumbnails/pfmea-npi-flow.svg" alt="Diagram: the PFMEA is first built at EPM step 3 and updated through process set-up and trial production, in a loop of gemba observation, re-rating severity, occurrence and detection, assigning actions and owners, updating the Control Plan, and reviewing trial results" loading="lazy" style="object-fit:contain;background:#FAF9F5"><figcaption>FIG. 4 · Where the PFMEA is updated during NPI · actual documents are confidential</figcaption></figure>
+        </article>
+
+        <article class="proj">
+          <div>
+            <div class="meta"><span class="id">P-04</span><span>Internal tool · Wahl NPI</span><span>2026</span></div>
+            <h3>Master Carton Fit Tool</h3>
+            <dl class="spec">
+              <dt>PROBLEM</dt><dd>Carton fit problems were only found at trial production, which is the most expensive point to find them.</dd>
+              <dt>APPROACH</dt><dd>An offline browser tool that checks <strong>6 packing orientations</strong> and <strong>125 ratio combinations</strong>, audits current vs. suggested cartons, and finds shared-carton opportunities with batch set-cover analysis.</dd>
+              <dt>OUTCOME</dt><dd>Avoided <strong>71 operator-hours</strong> of trial-production downtime (4.26M VND). Saves <strong>14 minutes per audit</strong>, or 35–42 technician-hours across 150–180 new FG audits.</dd>
+            </dl>
+            <div class="stack">JavaScript · PowerShell · Excel/CSV · 3D packing</div>
+            <div class="links"><a href="master_carton_fit_tool/">Open demo →</a></div>
+          </div>
+          <figure class="fig"><img src="assets/project-thumbnails/master-carton-fit.gif" alt="Screen recording: entering a new product's dimensions and target quantity, checking existing cartons, and viewing the 3D packing result" loading="lazy"><figcaption>FIG. 5 · New-product carton check, sped up</figcaption></figure>
+        </article>
+
+
+        
+        <article class="proj">
+          <div>
+            <div class="meta"><span class="id">P-05</span><span>Course research · team of 5</span><span>2026</span></div>
+            <h3>Hybrid GA + Tabu Search for resource portfolio planning</h3>
+            <dl class="spec">
+              <dt>PROBLEM</dt><dd>Planning resource capacity under uncertain demand, as in the SPGA model of Wang, Wang &amp; Chen (2008): sampling-based stochastic programming solved with a genetic algorithm.</dd>
+              <dt>APPROACH</dt><dd>Extended the paper by hybridising the GA with local search. My part was the implementation and experiments, comparing the <strong>original SPGA, GA + Tabu Search and GA + Simulated Annealing</strong>.</dd>
+              <dt>OUTCOME</dt><dd>Over <strong>100 seeds</strong>, both hybrids beat the original SPGA on mean objective (<strong>47.82</strong> and <strong>47.85</strong> vs <strong>47.53</strong> million VND; Friedman p &lt; 0.001), winning 75–76% of runs. They remain about <strong>5.2%</strong> below the MILP optimum of 50.36.</dd>
+            </dl>
+            <div class="stack">Stochastic programming · Genetic algorithm · Tabu Search · Simulated annealing</div>
+          </div>
+          <figure class="fig"><img src="assets/project-thumbnails/spga-tabu.gif" alt="Experiment app running 100 seeds for three algorithms: convergence curves, per-run comparison bars, then the statistics table" loading="lazy"><figcaption>FIG. 6 · 100 seeds × 3 algorithms · real run took 29 min, sped up here</figcaption></figure>
+        </article>
+
+        <article class="proj">
+          <div>
+            <div class="meta"><span class="id">P-06</span><span>Course project · CO4031 data warehouse</span><span>2026</span></div>
+            <h3>Manufacturing failure analytics pipeline</h3>
+            <dl class="spec">
+              <dt>PROBLEM</dt><dd>Machine logs show that failures happen, but not which operating conditions drive them.</dd>
+              <dt>APPROACH</dt><dd>End-to-end BI pipeline on the AI4I 2020 predictive-maintenance data: cleaning, ETL into a <strong>PostgreSQL star schema</strong>, OLAP summaries, a Streamlit dashboard, and an optional XGBoost model with SHAP explanations.</dd>
+              <dt>OUTCOME</dt><dd>Across <strong>6,390</strong> cleaned records (3.76% failure rate), heat-dissipation is the top failure type, and worn tools (&gt;240 min) fail at <strong>40%</strong>, roughly ten times the average.</dd>
+            </dl>
+            <div class="stack">Python · PostgreSQL · ETL / OLAP · Streamlit · XGBoost</div>
+            <div class="links"><a href="manufacturing-failure-analytics-pipeline/">Open project →</a></div>
+          </div>
+          <figure class="fig"><img src="assets/project-thumbnails/manufacturing-analytics.png" alt="Manufacturing failure analytics dashboard" loading="lazy"><figcaption>FIG. 7 · Streamlit dashboard on OLAP outputs</figcaption></figure>
+        </article>
+
+        <article class="proj">
+          <div>
+            <div class="meta"><span class="id">P-07</span><span>Power BI case study</span></div>
+            <h3>Manufacturing performance &amp; downtime dashboard</h3>
+            <dl class="spec">
+              <dt>PROBLEM</dt><dd>Supervisors need to see which few causes create most of the lost minutes, without reading raw logs.</dd>
+              <dt>APPROACH</dt><dd>Power Query cleaning into a <strong>star schema</strong>, DAX measures for efficiency (standard ÷ actual batch time), and a <strong>Pareto</strong> of downtime factors with a stable tie-break.</dd>
+              <dt>OUTCOME</dt><dd>A daily review page that ranks the vital few downtime causes by operator, product and process step. Built on a synthetic dataset; the PBIX can be downloaded.</dd>
+            </dl>
+            <div class="stack">Power BI · Power Query · DAX · Pareto</div>
+            <div class="links"><a href="dashboard/">Open case study →</a></div>
+          </div>
+          <figure class="fig"><img src="assets/project-thumbnails/downtime-dashboard.jpg" alt="Power BI production report: efficiency 64.02%, batch downtime, efficiency by date, Pareto chart of downtime factors, efficiency by operator and product" loading="lazy"><figcaption>FIG. 8 · Production report page · synthetic data</figcaption></figure>
+        </article>
+
+        <article class="proj">
+          <div>
+            <div class="meta"><span class="id">P-08</span><span>Engineering graphics coursework</span></div>
+            <h3>AutoCAD 2D engineering drawings</h3>
+            <dl class="spec">
+              <dt>PROBLEM</dt><dd>A part is only manufacturable if the drawing leaves nothing open to interpretation.</dd>
+              <dt>APPROACH</dt><dd><strong>12</strong> fully dimensioned drawings to ISO / TCVN conventions: multi-view orthographic projection, section views, hatching, line weights and layer structure, including a cable suspension roller assembly.</dd>
+              <dt>OUTCOME</dt><dd>A drawing set that can be read on the shop floor and checked against ECN and localization drawing packages.</dd>
+            </dl>
+            <div class="stack">AutoCAD 2D · Orthographic projection · Sections · TCVN / ISO</div>
+            <div class="links"><a href="autocad2d/">Open drawings →</a></div>
+          </div>
+          <figure class="fig"><img src="assets/project-thumbnails/autocad-2d.png" alt="AutoCAD 2D drawing sheets" loading="lazy"><figcaption>FIG. 9 · Selected drawing sheets</figcaption></figure>
+        </article>
+      </section>
+
+      <section id="archive" aria-labelledby="arch-h">
+        <div class="sec-h"><span class="n">04</span><h2 id="arch-h">Archive</h2><span class="rule"></span><span class="tag">SMALLER WORK</span></div>
+        <table class="archive">
+          <thead><tr><th scope="col">REF</th><th scope="col">PROJECT</th><th scope="col">KIND</th><th scope="col"><span class="skip">Link</span></th></tr></thead>
+          <tbody>
+                        <tr><td>A-01</td><td>Engineering file search / Digital 5S</td><td class="k">PowerShell · HTML</td><td class="l">Internal</td></tr>
+            <tr><td>A-02</td><td>NPI intern onboarding package</td><td class="k">HTML · A4 print</td><td class="l">Internal</td></tr>
+                        <tr><td>A-03</td><td>Warehouse management system</td><td class="k">JavaScript · Apps Script</td><td class="l"><a href="WMS/">Open →</a></td></tr>
+            <tr><td>A-04</td><td>AHP decision analysis</td><td class="k">Multi-criteria decision</td><td class="l"><a href="decisionanalysis/">Open →</a></td></tr>
+            <tr><td>A-05</td><td>Ergonomic kitchen workspace</td><td class="k">Human factors · 5S</td><td class="l"><a href="ergonomic/">Open →</a></td></tr>
+            <tr><td>A-06</td><td>24/7 co-working café system design</td><td class="k">Systems design · ROI</td><td class="l"><a href="systemdesign/">Open →</a></td></tr>
+                        <tr><td>A-07</td><td>BK FC career-orientation campaign</td><td class="k">Project lead · analytics</td><td class="l"><a href="BKFC/">Open →</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+
+      <section id="contact" aria-labelledby="contact-h">
+        <div class="contact">
+          <p id="contact-h">CONTACT</p>
+          <div class="mail">
+            <a class="addr" href="mailto:nguyenhoang88502@gmail.com">nguyenhoang88502@gmail.com</a>
+            <button class="btn" type="button" id="copy" data-email="nguyenhoang88502@gmail.com">Copy email</button>
+          </div>
+          <div class="row">
+            <a class="btn" href="https://linkedin.com/in/nguyenhoang88502" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/nguyenhoang88502" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="Nguyen_Huy_Hoang_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+          </div>
+        </div>
+        <footer><span>DRAWN BY N.H. HOANG · HO CHI MINH CITY</span><span>REV 2026-11 · SHEET 1 OF 1</span></footer>
+      </section>
+    </main>
+  </div>
+</div>
+
 <script>
-  /* ── Cursor ── */
-  const cursor = document.getElementById('cursor');
-  const ring   = document.getElementById('cursor-ring');
-  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  let mx = -100, my = -100, rx = -100, ry = -100;
-
-  if (hasFinePointer) document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  function animateCursor() {
-    if (!hasFinePointer) return;
-    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
-    rx += (mx - rx) * .12; ry += (my - ry) * .12;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-    requestAnimationFrame(animateCursor);
-  }
-  animateCursor();
-
-  /* Scale ring on interactive elements */
-  if (hasFinePointer) document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      ring.style.width = '52px'; ring.style.height = '52px';
-      ring.style.borderColor = 'rgba(200,146,42,.7)';
-    });
-    el.addEventListener('mouseleave', () => {
-      ring.style.width = '32px'; ring.style.height = '32px';
-      ring.style.borderColor = 'rgba(200,146,42,.5)';
-    });
+(function () {
+  // copy email
+  var b = document.getElementById('copy');
+  if (b) b.addEventListener('click', function () {
+    var v = b.getAttribute('data-email');
+    function done(ok) { b.textContent = ok ? 'Copied ✓' : v; setTimeout(function () { b.textContent = 'Copy email'; }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText(v).then(function () { done(true); }, function () { done(false); });
+    else done(false);
   });
-
-  /* ── Scroll progress ── */
-  const progressBar = document.getElementById('progress-bar');
-  function updateProgress() {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    progressBar.style.width = (window.scrollY / docHeight * 100) + '%';
-  }
-
-  /* ── Navbar scroll ── */
-  const navbar = document.getElementById('navbar');
-  function onScroll() {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-    updateProgress();
-    highlightNav();
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  /* ── Active nav link ── */
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link[data-section]');
-  function highlightNav() {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 200) current = s.id;
-    });
-    navLinks.forEach(l => {
-      l.classList.toggle('active-section', l.dataset.section === current);
-    });
-  }
-
-  /* ── Intersection observer (fade-up) ── */
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-  /* ── Mobile sidebar ── */
-  const sidebar = document.getElementById('navSidebar');
-  const backdrop = document.getElementById('navBackdrop');
-  const sidebarToggle = document.getElementById('sidebarToggle');
-  const sidebarClose = document.getElementById('sidebarClose');
-
-  function openSidebar() {
-    if (!sidebar) return;
-    sidebar.classList.add('is-open');
-    backdrop.classList.add('is-visible');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeSidebar() {
-    if (!sidebar) return;
-    sidebar.classList.remove('is-open');
-    backdrop.classList.remove('is-visible');
-    document.body.style.overflow = '';
-  }
-
-  if (sidebarToggle) sidebarToggle.addEventListener('click', openSidebar);
-  if (sidebarClose) sidebarClose.addEventListener('click', closeSidebar);
-  if (backdrop) backdrop.addEventListener('click', closeSidebar);
-
-  // Close sidebar when a nav link is clicked
-  if (sidebar) {
-    sidebar.querySelectorAll('.nav-link').forEach(function (link) {
-      link.addEventListener('click', function () {
-        closeSidebar();
-      });
-    });
-  }
-
-  // Close sidebar on Escape key
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && sidebar && sidebar.classList.contains('is-open')) {
-      closeSidebar();
-    }
-  });
+})();
 </script>
-<link rel="stylesheet" href="assets/chat-widget.css" />
 <script src="assets/chat-widget.js" defer></script>
-<script>
-/* ══ LANGUAGE TOGGLE ══ */
-const I18N = {
-  en: {
-    "nav.about": "About",
-    "nav.education": "Education",
-    "nav.skills": "Skills",
-    "nav.experience": "Experience",
-    "nav.activities": "Activities",
-    "nav.projects": "Projects",
-    "nav.contacts": "Contacts",
-    "hero.eyebrow": "Industrial Systems Engineering Student",
-    "hero.desc": `Industrial Systems Engineering student targeting a <strong>Data Analytics in Manufacturing</strong> role. My work focuses on
-          <strong>quantitative modeling</strong>, <strong>process automation</strong>, <strong>QC framework implementation</strong>,
-          and <strong>workflow efficiency improvements</strong> across manufacturing and operations projects.`,
-    "hero.cta": "Contact Me",
-    "hero.resume": "Résumé",
-    "edu.label": "Academic Background",
-    "edu.title": "Education & Certifications",
-    "edu.degree": "Bachelor of Engineering — Industrial Systems Engineering",
-    "edu.grad": "Expected Graduation",
-    "edu.gpa": "GPA (2025–2026)",
-    "edu.certs": "Certifications",
-    "edu.english": "Full Professional Proficiency",
-    "skills.label": "Technical Competencies",
-    "skills.title": "Skills & Tools",
-    "skills.data": "Data & Visualization",
-    "skills.opt": "Quality & Manufacturing",
-    "skills.tools": "Tools & Automation",
-    "skills.dev": "Software & App Development",
-    "exp.label": "Professional History",
-    "exp.title": "Work Experience",
-    "exp.wahl.date": "Mar 2026 — Present",
-    "exp.wahl.company": "Wahl Clipper Vietnam",
-    "exp.wahl.role": "New Product Introduction (NPI) Intern · Cần Giuộc, Long An",
-    "exp.wahl.b1": `Modeled trimmer assembly line capacity using <strong>Arena</strong> and <strong>Crystal Ball</strong> to run <strong>Monte Carlo simulations (5,000 trials)</strong> to forecast daily output and eliminate bottleneck cycle times, directly optimizing production flow.`,
-    "exp.wahl.b2": `Designed and deployed a <strong>warehouse management system (WMS)</strong> for the NPI warehouse with <strong>real-time inventory tracking</strong>, warehouse layout visualization, and <strong>XLSX inbound/outbound batch processing</strong> powered by a Google Apps Script webhook.`,
-    "exp.wahl.b3": `Architected a <strong>data warehouse</strong> and <strong>decision support dashboard</strong> for NPI material staging, enabling <strong>SKU location tracking</strong> and optimizing floor-level storage allocations using data mining and ML-driven insights.`,
-    "exp.seven.date": "Jul 2024 — Nov 2024",
-    "exp.seven.role": "Store Assistant",
-    "exp.seven.b1": "Managed daily retail operations, inventory replenishment, and transaction accuracy in a high-footfall convenience setting.",
-    "extra.label": "Beyond the Classroom",
-    "extra.title": "Extracurricular Activities",
-    "extra.bkfc.date": "Nov 2025 — Present",
-    "extra.bkfc.title": "Bach Khoa Ambassador Club",
-    "extra.bkfc.role": "Project Leader — BKFC @ Nguyen Huu Canh High School",
-    "extra.bkfc.b1": `Redesigned a <strong>6-month</strong> university orientation strategy using <strong>content performance analytics</strong>, achieving <strong>6,347 total views</strong> and acquiring <strong>89.3% of reach from non-followers</strong>.`,
-    "extra.bkfc.b2": `Pivoted campaign to <strong>short-form video</strong> after diagnosing engagement data, driving <strong>73.5% of total views</strong> while reducing production time per unit of reach.`,
-    "extra.plec.date": "Sep 2024 — Present",
-    "extra.plec.title": "Play & Learn English Club",
-    "extra.plec.role": "HR Member",
-    "extra.plec.b1": `Redesigned workflow bottlenecks for a <strong>15-member team</strong> using standardized tracking templates, delivering a <strong>150% improvement</strong> in administrative efficiency and eliminating missed project deadlines.`,
-    "extra.ymu.date": "Jun 2025 — Nov 2025",
-    "extra.ymu.title": "Mechanical Engineering Faculty Youth Union, HCMUT",
-    "extra.ymu.role": "Event MC & Coordinator (Traditional Camp) · STEM Team Member (Green Summer)",
-    "extra.ymu.b1": `Developed MC runbooks and logistics frameworks for a <strong>90-participant</strong> traditional camp, executing award ceremonies with <strong>zero scheduling disruptions</strong>.`,
-    "extra.ymu.b2": `Structured STEM project milestones with defined owners and checkpoints, delivering <strong>100% on-time completion</strong> and finishing ahead of schedule.`,
-    "projects.label": "Portfolio",
-    "projects.title": "Projects",
-    "proj.01.cat": "Data Warehouse & BI",
-    "proj.01.title": "Manufacturing Failure Analytics Pipeline",
-    "proj.01.desc": "Manufacturing failure analytics project using <strong>AI4I</strong> machine failure data, combining <strong>preprocessing</strong>, <strong>PostgreSQL star schema</strong>, <strong>ETL</strong>, <strong>OLAP</strong> outputs, <strong>Streamlit dashboard</strong>, and an optional <strong>XGBoost prediction model</strong>.",
-    "proj.02.cat": "Data Analysis",
-    "proj.02.title": "Data Visualization & Dashboarding Projects",
-    "proj.02.desc": "Manufacturing performance and downtime dashboard showcase in <strong>Power BI</strong>, focused on <strong>key metrics</strong>, <strong>trends</strong>, and operational performance indicators.",
-    "proj.03.cat": "Warehouse & Operations",
-    "proj.03.title": "WMS — Warehouse Management System",
-    "proj.03.desc": `Portfolio-friendly public copy of the <strong>warehouse management system</strong>, including <strong>real-time inventory tracking</strong>, <strong>warehouse layout visualization</strong>, <strong>XLSX inbound/outbound processing</strong>, and <strong>cycle count management</strong>.`,
-    "proj.04.cat": "Simulation",
-    "proj.04.title": "Trimmer Assembly Line Simulator",
-    "proj.04.desc": "Trimmer assembly line simulation project with <strong>time-study</strong> collection, <strong>Monte Carlo</strong>, <strong>Discrete Event Simulation (DES)</strong>, <strong>Yamazumi charts</strong>, <strong>VA/NVA ratio</strong> analysis, and shift capacity review.",
-    "proj.05.cat": "Decision Analysis",
-    "proj.05.title": "AHP Customer Segmentation Analysis",
-    "proj.05.desc": "AHP strategic decision analysis for EVLotus, ranking market segment, outreach channel, supplier, and flagship vehicle choices across weighted criteria.",
-    "proj.06.cat": "Technical Design",
-    "proj.06.title": "AutoCAD 2D Engineering Graphics",
-    "proj.06.desc": "AutoCAD 2D engineering graphics showcase with <strong>orthographic projections</strong>, <strong>section views</strong>, exported drawing sheets, and technical drawing previews.",
-    "proj.07.cat": "Human Factors",
-    "proj.07.title": "Ergonomic Kitchen Workspace Design",
-    "proj.07.desc": "Human factors design study applying <strong>anthropometry</strong>, workflow sequencing, and <strong>5S storage logic</strong> to reduce strain in a kitchen workspace.",
-    "proj.08.cat": "Systems Engineering",
-    "proj.08.title": "Co-working Space Cafe System Design",
-    "proj.08.desc": `Systems engineering concept for a <strong>24/7 co-working cafe</strong>, covering service targets, floor layouts, operating subsystems, pricing assumptions, and ROI planning.`,
-    "proj.09.cat": "Leadership Campaign",
-    "proj.09.title": "BK FC Career Orientation Project",
-    "proj.09.desc": `<strong>Project Leader</strong> for a Bach Khoa career orientation campaign at Nguyen Huu Canh High School, combining direct consultation, content analytics, short-form video, and a small admission-support tool.`,
-    "contact.label": "Let's Connect",
-    "contact.title": "Get In Touch",
-    "contact.email": "Email",
-    "contact.phone": "Phone",
-    "contact.location": "Location",
-    "footer.tagline": "© 2026 · Built with Bootstrap 5"
-  },
-  vi: {
-    "nav.about": "Giới thiệu",
-    "nav.education": "Học vấn",
-    "nav.skills": "Kỹ năng",
-    "nav.experience": "Kinh nghiệm",
-    "nav.activities": "Hoạt động",
-    "nav.projects": "Dự án",
-    "nav.contacts": "Liên hệ",
-    "hero.eyebrow": "Sinh viên Kỹ thuật Hệ thống Công nghiệp",
-    "hero.desc": `Sinh viên Kỹ thuật Hệ thống Công nghiệp, định hướng vai trò <strong>Data Analytics trong sản xuất</strong>. Công việc của tôi tập trung vào <strong>mô hình định lượng</strong>, <strong>tự động hóa quy trình</strong>, <strong>triển khai framework QC</strong>, và <strong>cải thiện hiệu suất workflow</strong> trong các dự án sản xuất và vận hành.`,
-    "hero.cta": "Liên hệ",
-    "hero.resume": "Hồ sơ",
-    "edu.label": "Học vấn",
-    "edu.title": "Học vấn & Chứng chỉ",
-    "edu.degree": "Kỹ sư — Kỹ thuật Hệ thống Công nghiệp",
-    "edu.grad": "Dự kiến tốt nghiệp",
-    "edu.gpa": "GPA (2025–2026)",
-    "edu.certs": "Chứng chỉ",
-    "edu.english": "Thành thạo chuyên nghiệp",
-    "skills.label": "Năng lực kỹ thuật",
-    "skills.title": "Kỹ năng & Công cụ",
-    "skills.data": "Dữ liệu & Trực quan hóa",
-    "skills.opt": "Chất lượng & Sản xuất",
-    "skills.tools": "Công cụ & Tự động hóa",
-    "skills.dev": "Phát triển Phần mềm & Ứng dụng",
-    "exp.label": "Lịch sử chuyên môn",
-    "exp.title": "Kinh nghiệm làm việc",
-    "exp.wahl.date": "Thg 3 2026 — Nay",
-    "exp.wahl.company": "Wahl Clipper Vietnam",
-    "exp.wahl.role": "Thực tập sinh NPI · Cần Giuộc, Long An",
-    "exp.wahl.b1": `Mô hình hóa năng lực dây chuyền lắp ráp tông-đơ bằng <strong>Arena</strong> và <strong>Crystal Ball</strong> để chạy <strong>mô phỏng Monte Carlo (5.000 lần thử)</strong>, dự báo sản lượng hằng ngày và loại bỏ thời gian chu kỳ gây nghẽn, trực tiếp tối ưu hóa dòng sản xuất.`,
-    "exp.wahl.b2": `Thiết kế và triển khai <strong>hệ thống quản lý kho (WMS)</strong> cho kho NPI với <strong>theo dõi tồn kho thời gian thực</strong>, trực quan hóa sơ đồ kho, và <strong>xử lý hàng loạt XLSX nhập/xuất</strong> thông qua Google Apps Script webhook.`,
-    "exp.wahl.b3": `Kiến trúc <strong>data warehouse</strong> và <strong>dashboard hỗ trợ quyết định</strong> cho khu vực NPI, cho phép <strong>theo dõi vị trí SKU</strong> và tối ưu hóa phân bổ lưu trữ cấp sàn bằng data mining và ML-driven insights.`,
-    "exp.seven.date": "Thg 7 2024 — Thg 11 2024",
-    "exp.seven.role": "Nhân viên cửa hàng",
-    "exp.seven.b1": "Quản lý vận hành bán lẻ hàng ngày, bổ sung tồn kho, và đảm bảo độ chính xác giao dịch tại cửa hàng tiện lợi có lưu lượng khách cao.",
-    "extra.label": "Ngoại khóa",
-    "extra.title": "Hoạt động ngoại khóa",
-    "extra.bkfc.date": "Thg 11 2025 — Nay",
-    "extra.bkfc.title": "CLB Đại sứ Bách Khoa",
-    "extra.bkfc.role": "Trưởng nhóm Dự án — BKFC @ THPT Nguyễn Hữu Cảnh",
-    "extra.bkfc.b1": `Thiết kế lại chiến lược hướng nghiệp đại học <strong>6 tháng</strong> sử dụng <strong>phân tích hiệu suất nội dung</strong>, đạt <strong>6.347 tổng lượt xem</strong> và <strong>89,3% tiếp cận từ người không theo dõi</strong>.`,
-    "extra.bkfc.b2": `Chuyển hướng chiến dịch sang <strong>video ngắn</strong> sau khi phân tích dữ liệu tương tác, tạo ra <strong>73,5% tổng lượt xem</strong> đồng thời giảm thời gian sản xuất trên mỗi đơn vị tiếp cận.`,
-    "extra.plec.date": "Thg 9 2024 — Nay",
-    "extra.plec.title": "CLB Play & Learn English",
-    "extra.plec.role": "Thành viên HR",
-    "extra.plec.b1": `Thiết kế lại các điểm nghẽn quy trình cho <strong>nhóm 15 thành viên</strong> bằng mẫu theo dõi chuẩn hóa, tạo ra <strong>cải thiện 150%</strong> về hiệu suất hành chính và loại bỏ trễ hạn dự án.`,
-    "extra.ymu.date": "Thg 6 2025 — Thg 11 2025",
-    "extra.ymu.title": "Đoàn Khoa Cơ Khí, HCMUT",
-    "extra.ymu.role": "MC & Điều phối sự kiện (Trại Truyền thống) · Thành viên STEM (Mùa hè Xanh)",
-    "extra.ymu.b1": `Phát triển kịch bản MC và khung hậu cần cho trại truyền thống <strong>90 người tham gia</strong>, điều phối lễ trao giải với <strong>không gián đoạn lịch trình</strong>.`,
-    "extra.ymu.b2": `Cấu trúc các mốc dự án STEM với người phụ trách và điểm kiểm tra rõ ràng, đạt <strong>100% hoàn thành đúng hạn</strong> và kết thúc trước thời hạn.`,
-    "projects.label": "Danh mục",
-    "projects.title": "Dự án",
-    "proj.01.cat": "Data Warehouse & BI",
-    "proj.01.title": "Hệ thống Phân tích Lỗi Sản xuất",
-    "proj.01.desc": "Dự án phân tích lỗi sản xuất sử dụng dữ liệu lỗi máy <strong>AI4I</strong>, kết hợp <strong>tiền xử lý</strong>, <strong>star schema PostgreSQL</strong>, <strong>ETL</strong>, đầu ra <strong>OLAP</strong>, <strong>dashboard Streamlit</strong>, và mô hình dự đoán <strong>XGBoost</strong>.",
-    "proj.02.cat": "Phân tích Dữ liệu",
-    "proj.02.title": "Dự án Trực quan hóa Dữ liệu & Dashboard",
-    "proj.02.desc": "Showcase dashboard hiệu suất và downtime sản xuất bằng <strong>Power BI</strong>, tập trung vào <strong>chỉ số</strong>, <strong>xu hướng</strong>, và các chỉ báo hiệu suất vận hành.",
-    "proj.03.cat": "Kho vận & Vận hành",
-    "proj.03.title": "WMS — Hệ thống Quản lý Kho",
-    "proj.03.desc": `Bản public portfolio của <strong>hệ thống quản lý kho</strong>, gồm <strong>theo dõi tồn kho thời gian thực</strong>, <strong>trực quan hóa sơ đồ kho</strong>, <strong>xử lý XLSX nhập/xuất</strong>, và <strong>quản lý kiểm kê chu kỳ</strong>.`,
-    "proj.04.cat": "Mô phỏng",
-    "proj.04.title": "Trình Mô phỏng Dây chuyền Lắp ráp Tông-đơ",
-    "proj.04.desc": "Dự án mô phỏng dây chuyền lắp ráp tông-đơ với thu thập <strong>time-study</strong>, <strong>Monte Carlo</strong>, <strong>Mô phỏng Sự kiện Rời rạc (DES)</strong>, <strong>biểu đồ Yamazumi</strong>, phân tích <strong>tỷ lệ VA/NVA</strong>, và rà soát năng lực ca làm việc.",
-    "proj.05.cat": "Phân tích Quyết định",
-    "proj.05.title": "Phân tích Phân khúc Khách hàng AHP",
-    "proj.05.desc": "Phân tích quyết định chiến lược bằng AHP cho EVLotus, xếp hạng phân khúc thị trường, kênh tiếp cận, nhà cung cấp, và mẫu xe chủ lực theo các tiêu chí có trọng số.",
-    "proj.06.cat": "Thiết kế Kỹ thuật",
-    "proj.06.title": "Đồ họa Kỹ thuật AutoCAD 2D",
-    "proj.06.desc": "Showcase đồ họa kỹ thuật AutoCAD 2D với <strong>hình chiếu trực giao</strong>, <strong>mặt cắt</strong>, bản vẽ xuất file, và preview kỹ thuật.",
-    "proj.07.cat": "Yếu tố Con người",
-    "proj.07.title": "Thiết kế Không gian Bếp Công thái học",
-    "proj.07.desc": "Nghiên cứu thiết kế human factors áp dụng <strong>nhân trắc học</strong>, trình tự workflow, và logic lưu trữ <strong>5S</strong> để giảm strain trong không gian bếp.",
-    "proj.08.cat": "Kỹ thuật Hệ thống",
-    "proj.08.title": "Thiết kế Hệ thống Cafe Co-working Space",
-    "proj.08.desc": `Ý tưởng kỹ thuật hệ thống cho <strong>co-working cafe 24/7</strong>, bao gồm mục tiêu dịch vụ, layout mặt bằng, subsystem vận hành, giả định giá, và kế hoạch ROI.`,
-    "proj.09.cat": "Chiến dịch Lãnh đạo",
-    "proj.09.title": "Dự án Hướng nghiệp BK FC",
-    "proj.09.desc": `<strong>Project Leader</strong> cho chiến dịch hướng nghiệp Bách Khoa tại THPT Nguyễn Hữu Cảnh, kết hợp tư vấn trực tiếp, phân tích nội dung, video ngắn, và tool hỗ trợ tuyển sinh.`,
-    "contact.label": "Kết nối",
-    "contact.title": "Liên hệ",
-    "contact.email": "Email",
-    "contact.phone": "Điện thoại",
-    "contact.location": "Địa điểm",
-    "footer.tagline": "© 2026 · Xây dựng với Bootstrap 5"
-  }
-};
-
-Object.assign(I18N.en, {
-  "nav.about": "About",
-  "nav.education": "Education",
-  "nav.skills": "Skills",
-  "nav.experience": "Experience",
-  "nav.activities": "Activities",
-  "nav.projects": "Projects",
-  "nav.contacts": "Contacts",
-  "hero.eyebrow": "Industrial Systems Engineering · Manufacturing Analytics · NPI",
-  "hero.desc": `Industrial Systems Engineering student at HCMUT bridging manufacturing domain expertise with pragmatic, data-driven solutions. I build smart tools—from Power BI dashboards and Monte Carlo simulations to scrappy warehouse systems and AI-assisted apps—to automate the boring stuff, optimize production, and turn messy operational data into clear, actionable insights. Currently, I apply this approach in NPI work, supporting manufacturing automation, quality engineering, BOM validation, and process improvement.`,
-  "hero.cta": "Contact Me",
-  "hero.resume": "Résumé",
-  "edu.label": "Academic Background",
-  "edu.title": "Education & Certifications",
-  "edu.degree": "Bachelor of Engineering — Industrial Systems Engineering",
-  "edu.grad": "Expected Graduation",
-  "edu.gpa": "Recent academic-year GPA",
-  "edu.certs": "Certifications & Credentials",
-  "edu.lssyb": "Lean Six Sigma Yellow Belt",
-  "edu.lssybNo": "Certificate No. 189475716",
-  "edu.lssybMeta": `Course provider: <strong>LSSI Learn</strong> · ASQ-aligned curriculum<br />Accredited by <strong>The Council for Six Sigma Certification (CSSC)</strong> · Certificate No. 189475716`,
-  "edu.mos": "Microsoft Office Specialist (MOS) Associate",
-  "edu.mosMeta": `Accredited by <strong>IIG Vietnam</strong> · Microsoft Office 365 & Office 2019`,
-  "edu.toeicMeta": `Accredited by <strong>IIG Vietnam</strong> · Professional working proficiency`,
-  "edu.english": "Professional working proficiency",
-  "skills.label": "Technical Competencies",
-  "skills.title": "Skills & Tools",
-  "skills.data": "Manufacturing Analytics",
-  "skills.opt": "Process & Quality",
-  "skills.tools": "Automation & Applications",
-  "skills.dev": "Enterprise & Engineering Tools",
-  "exp.label": "Professional History",
-  "exp.title": "Work Experience",
-  "exp.wahl.date": "Mar 2026 — Present",
-  "exp.wahl.company": "Wahl Clipper Vietnam",
-  "exp.wahl.role": "New Product Introduction (NPI) Intern · Cần Giuộc, Long An",
-  "exp.wahl.b1": `Engineered an <strong>offline React/PowerShell inspection-standard application</strong> that searched a <strong>52,929-row BOM</strong> and connected images, PDF scans, and Excel templates, cutting preparation from approximately <strong>40 to 10 minutes (75%)</strong> while supporting a portfolio of <strong>420+ finished-good standards</strong>.`,
-  "exp.wahl.b2": `Developed a <strong>carton-fit decision tool</strong> evaluating <strong>6 packing orientations and 125 ratio combinations</strong>; avoided <strong>71 operator-hours of trial-production downtime (4.26M VND)</strong> and saved technicians <strong>14 minutes per audit</strong>—equivalent to <strong>35–42 hours / 2.8–3.36M VND</strong> across 150–180 new finished-good audits.`,
-  "exp.wahl.b3": `Built <strong>OPF Sim</strong> for mobile multi-cycle time studies and Monte Carlo line balancing, running up to <strong>100,000 scenarios</strong> with Yamazumi, VA/NVA, and takt-probability outputs and preserving an existing <strong>14-sheet Excel</strong> reporting template.`,
-  "exp.wahl.b4": `Executed <strong>FAI, PFMEA, Control Plan, ECN, quality-batch, and D365 BOM/route</strong> work across <strong>30+ product platforms and 100+ SKU variants</strong>, including <strong>9+ localization drawing packages</strong> and documentation for <strong>30+ carton designs</strong>.`,
-  "exp.wahl.b5": `Automated monthly <strong>CAPEX reporting for 18 projects</strong> with Python/openpyxl and built Power BI OPEX and downtime views for plan-versus-actual, variance, utilization, Pareto, and production-loss analysis.`,
-  "exp.wahl.b6": `Implemented <strong>Digital 5S</strong> through a portable web app with a <strong>14-day cache</strong>, targeting <strong>under one minute for whole-drive searches</strong> with no server, internet connection, or administrator rights required.`,
-  "extra.plec.b1": `Standardized tracking and task ownership for a <strong>15-member team</strong>, improving deadline visibility and reducing missed handoffs.`,
-  "projects.label": "Manufacturing Portfolio",
-  "projects.title": "Selected Projects",
-  "proj.01.cat": "Internal Tool · Inspection Automation",
-  "proj.01.title": "Inspection Standard Tool",
-  "proj.01.desc": `QC document preparation required manual BOM matching, image handling, and Excel formatting. I built a <strong>React and PowerShell offline-first application</strong> with drag-and-drop images, PDF cropping, latest-weekly-BOM lookup across <strong>52,929 rows</strong>, caching, and template-based Excel generation. It reduced preparation time from approximately <strong>40 to 10 minutes</strong>.`,
-  "proj.02.cat": "Internal Tool · Packaging Engineering",
-  "proj.02.title": "Master Carton Fit Tool",
-  "proj.02.desc": `Trial-production fit issues needed earlier NPI decisions. I built an <strong>offline browser application</strong> with Excel/CSV preprocessing, six-orientation packing, new-product checks, FG lookup, current-versus-suggested carton audits, ranked alternatives, synchronized 3D comparison, CSV/PDF exports, and <strong>batch set-cover analysis</strong> for shared-carton opportunities. Recommendations remain advisory until physical sample validation.`,
-  "proj.03.cat": "Industrial Engineering Simulation",
-  "proj.03.title": "OPF Sim — IE Time Study & Line Balancing",
-  "proj.03.desc": `Static averages hid operator variability and required repeated data entry. I built a mobile multi-cycle stopwatch and browser simulator using <strong>localStorage, triangular Monte Carlo up to 100,000 scenarios, D3.js Yamazumi analysis, VA/semi-VA/NVA breakdown, takt probability, and before/after balancing</strong>. JSZip exports into an existing 14-sheet Excel template while preserving charts and formatting.`,
-  "proj.04.cat": "Internal Tool · Digital 5S",
-  "proj.04.title": "Engineering File Search Tool / Digital 5S",
-  "proj.04.desc": `I implemented <strong>Digital 5S through a portable web app</strong> with a <strong>14-day cache</strong>, targeting whole-drive searches in under one minute without requiring a server, internet connection, or administrator rights. The broader work also introduced a product-centric folder structure, searchable English drawing names, and a migration inventory.`,
-  "proj.05.cat": "Internal Reporting · CAPEX / OPEX",
-  "proj.05.title": "NPI CAPEX & OPEX Reporting",
-  "proj.05.desc": `I built a <strong>Python/openpyxl Excel workflow</strong> for monthly IR Plan versus PO Actual, KPI cards, PO status, and category analysis, alongside a Power BI OPEX overview for actual-versus-approved spend, utilization, variance, monthly trends, and category Pareto analysis. All public visuals and operational values are intentionally sanitized.`,
-  "proj.06.cat": "Knowledge Transfer · NPI",
-  "proj.06.title": "NPI Intern Onboarding Package",
-  "proj.06.desc": `New interns needed a structured path through NPI concepts and working practices. I created a <strong>searchable, print-ready HTML package</strong> covering NPI and EPM overviews, documentation guidance, risk and problem solving, project tracking, a 30/60/90-day plan, quick-reference cards, and a training checklist, with A4 print support.`,
-  "proj.07.cat": "Research and Thesis Framework in Development",
-  "proj.07.title": "EPM / EEM Thesis Working Package",
-  "proj.07.desc": `I am developing a connected ME4101–ME4367 thesis package around <strong>Early Product Management and Early Equipment Management</strong>: an evidence-based NPI gate framework, risk-based quality-batch validation, Green/Yellow/Red release logic, source mapping, and company-context analysis. This is an implementation-ready research draft; no pre/post result is claimed yet.`,
-  "proj.08.cat": "Academic Manufacturing Analytics",
-  "proj.08.title": "Manufacturing Failure Analytics Pipeline",
-  "proj.08.desc": `An academic end-to-end analytics project using the AI4I dataset: <strong>Python preprocessing, PostgreSQL star schema, ETL, OLAP, Streamlit dashboards, and optional XGBoost/SHAP modeling</strong> for failure-pattern exploration and manufacturing decision support.`,
-  "projects.more": "Show more projects",
-  "projects.less": "Show fewer projects",
-  "more.trimmer.cat": "Simulation",
-  "more.trimmer.title": "Trimmer Assembly Line Simulator",
-  "more.trimmer.desc": `Trimmer assembly line simulation project with <strong>time-study</strong> collection, <strong>Monte Carlo</strong>, <strong>Discrete Event Simulation (DES)</strong>, <strong>Yamazumi charts</strong>, <strong>VA/NVA ratio</strong> analysis, and shift capacity review.`,
-  "more.dashboard.cat": "Data Analysis",
-  "more.dashboard.title": "Data Visualization & Dashboarding Projects",
-  "more.dashboard.desc": `Manufacturing performance and downtime dashboard showcase in <strong>Power BI</strong>, focused on key metrics, trends, and operational performance indicators.`,
-  "more.wms.cat": "Warehouse & Operations",
-  "more.wms.title": "WMS — Warehouse Management System",
-  "more.wms.desc": `A portfolio-friendly warehouse management system with <strong>inventory tracking</strong>, warehouse layout visualization, XLSX inbound/outbound processing, and cycle-count management.`,
-  "more.ahp.cat": "Decision Analysis",
-  "more.ahp.title": "AHP Customer Segmentation Analysis",
-  "more.ahp.desc": `A strategic AHP model ranking market segment, outreach channel, supplier, and flagship vehicle choices across weighted criteria.`,
-  "more.ergonomic.cat": "Human Factors",
-  "more.ergonomic.title": "Ergonomic Kitchen Workspace Design",
-  "more.ergonomic.desc": `Human factors design study applying <strong>anthropometry</strong>, workflow sequencing, and <strong>5S storage logic</strong> to reduce strain in a kitchen workspace.`,
-  "more.system.cat": "Systems Engineering",
-  "more.system.title": "Co-working Space Cafe System Design",
-  "more.system.desc": `Systems engineering concept for a <strong>24/7 co-working cafe</strong>, covering service targets, floor layouts, operating subsystems, pricing assumptions, and ROI planning.`,
-  "more.bkfc.cat": "Leadership Campaign",
-  "more.bkfc.title": "BK FC Career Orientation Project",
-  "more.bkfc.desc": `<strong>Project Leader</strong> for a Bach Khoa career-orientation campaign combining direct consultation, content analytics, short-form video, and a small admission-support tool.`,
-  "more.autocad.cat": "Technical Design",
-  "more.autocad.title": "AutoCAD 2D Engineering Graphics",
-  "more.autocad.desc": `AutoCAD 2D engineering graphics showcase with <strong>orthographic projections</strong>, <strong>section views</strong>, exported drawing sheets, and technical drawing previews.`,
-  "status.internal": "Internal Tool",
-  "status.deployed": "Deployed",
-  "status.research": "Research in Progress",
-  "status.academic": "Academic Project",
-  "contact.label": "Let's Connect",
-  "contact.title": "Get In Touch",
-  "contact.email": "Email",
-  "contact.phone": "Phone",
-  "contact.location": "Location"
-});
-
-Object.assign(I18N.vi, {
-  "nav.about": "Giới thiệu",
-  "nav.education": "Học vấn",
-  "nav.skills": "Kỹ năng",
-  "nav.experience": "Kinh nghiệm",
-  "nav.activities": "Hoạt động",
-  "nav.projects": "Dự án",
-  "nav.contacts": "Liên hệ",
-  "hero.eyebrow": "Kỹ thuật Hệ thống Công nghiệp · Phân tích Sản xuất · NPI",
-  "hero.desc": `Sinh viên Kỹ thuật Hệ thống Công nghiệp tại HCMUT, kết nối kiến thức chuyên môn sản xuất với các giải pháp thực tiễn dựa trên dữ liệu. Tôi xây dựng các công cụ thông minh—từ dashboard Power BI và mô phỏng Monte Carlo đến hệ thống kho tinh gọn và ứng dụng hỗ trợ bởi AI—để tự động hóa công việc lặp lại, tối ưu sản xuất và chuyển dữ liệu vận hành lộn xộn thành insight rõ ràng, có thể hành động. Hiện tại, tôi áp dụng cách tiếp cận này trong công việc NPI, hỗ trợ tự động hóa sản xuất, kỹ thuật chất lượng, xác nhận BOM và cải tiến quy trình.`,
-  "hero.cta": "Liên hệ",
-  "hero.resume": "Hồ sơ",
-  "edu.label": "Nền tảng học thuật",
-  "edu.title": "Học vấn & Chứng chỉ",
-  "edu.degree": "Kỹ sư — Kỹ thuật Hệ thống Công nghiệp",
-  "edu.grad": "Dự kiến tốt nghiệp",
-  "edu.gpa": "GPA năm học gần nhất",
-  "edu.certs": "Chứng chỉ & Năng lực",
-  "edu.lssyb": "Lean Six Sigma Yellow Belt",
-  "edu.lssybNo": "Số chứng chỉ 189475716",
-  "edu.lssybMeta": `Đơn vị đào tạo: <strong>LSSI Learn</strong> · Chương trình theo định hướng ASQ<br />Được công nhận bởi <strong>The Council for Six Sigma Certification (CSSC)</strong> · Số chứng chỉ 189475716`,
-  "edu.mos": "Microsoft Office Specialist (MOS) Associate",
-  "edu.mosMeta": `Được công nhận bởi <strong>IIG Vietnam</strong> · Microsoft Office 365 & Office 2019`,
-  "edu.toeicMeta": `Được công nhận bởi <strong>IIG Vietnam</strong> · Năng lực làm việc chuyên nghiệp`,
-  "edu.english": "Năng lực làm việc chuyên nghiệp",
-  "skills.label": "Năng lực kỹ thuật",
-  "skills.title": "Kỹ năng & Công cụ",
-  "skills.data": "Phân tích Sản xuất",
-  "skills.opt": "Quy trình & Chất lượng",
-  "skills.tools": "Tự động hóa & Ứng dụng",
-  "skills.dev": "Công cụ Doanh nghiệp & Kỹ thuật",
-  "exp.label": "Hành trình chuyên môn",
-  "exp.title": "Kinh nghiệm làm việc",
-  "exp.wahl.date": "Tháng 3/2026 — Hiện tại",
-  "exp.wahl.company": "Wahl Clipper Vietnam",
-  "exp.wahl.role": "Thực tập sinh New Product Introduction (NPI) · Cần Giuộc, Long An",
-  "exp.wahl.b1": `Thiết kế <strong>ứng dụng React/PowerShell offline tạo tiêu chuẩn kiểm tra</strong>, tra cứu <strong>BOM 52.929 dòng</strong> và kết nối hình ảnh, bản quét PDF với mẫu Excel, giảm thời gian chuẩn bị từ khoảng <strong>40 xuống 10 phút (75%)</strong> trong khi hỗ trợ danh mục <strong>hơn 420 tiêu chuẩn thành phẩm</strong>.`,
-  "exp.wahl.b2": `Phát triển <strong>công cụ hỗ trợ quyết định độ vừa carton</strong>, đánh giá <strong>6 hướng xếp và 125 tổ hợp tỷ lệ</strong>; tránh <strong>71 giờ dừng chuyền của công nhân (4,26 triệu VND)</strong> và tiết kiệm cho kỹ thuật viên <strong>14 phút mỗi lần audit</strong>—tương đương <strong>35–42 giờ / 2,8–3,36 triệu VND</strong> cho 150–180 lượt audit thành phẩm mới.`,
-  "exp.wahl.b3": `Xây dựng <strong>OPF Sim</strong> cho time study nhiều chu kỳ trên điện thoại và cân bằng chuyền bằng Monte Carlo, chạy tới <strong>100.000 kịch bản</strong> với Yamazumi, VA/NVA, xác suất đạt takt và giữ nguyên mẫu báo cáo Excel <strong>14 sheet</strong>.`,
-  "exp.wahl.b4": `Thực hiện <strong>FAI, PFMEA, Control Plan, ECN, quality batch và kiểm tra BOM/route trên D365</strong> cho <strong>hơn 30 nền tảng và hơn 100 biến thể SKU</strong>, bao gồm <strong>hơn 9 bộ bản vẽ localization</strong> và tài liệu cho <strong>hơn 30 thiết kế carton</strong>.`,
-  "exp.wahl.b5": `Tự động hóa <strong>báo cáo CAPEX hàng tháng cho 18 dự án</strong> bằng Python/openpyxl và xây dựng dashboard Power BI OPEX/downtime cho kế hoạch so với thực tế, sai lệch, mức sử dụng, Pareto và phân tích tổn thất sản xuất.`,
-  "exp.wahl.b6": `Triển khai <strong>Digital 5S</strong> bằng ứng dụng web di động với <strong>cache 14 ngày</strong>, đặt mục tiêu <strong>tìm kiếm toàn ổ đĩa dưới một phút</strong> mà không cần máy chủ, kết nối internet hay quyền quản trị viên.`,
-  "extra.plec.b1": `Chuẩn hóa theo dõi và phân công trách nhiệm cho <strong>nhóm 15 thành viên</strong>, cải thiện khả năng theo dõi hạn và giảm bỏ sót bàn giao.`,
-  "projects.label": "Danh mục Sản xuất",
-  "projects.title": "Dự án Tiêu biểu",
-  "proj.01.cat": "Công cụ Nội bộ · Tự động hóa Kiểm tra",
-  "proj.01.title": "Công cụ Tạo Tiêu chuẩn Kiểm tra",
-  "proj.01.desc": `Việc chuẩn bị tài liệu QC cần đối chiếu BOM, xử lý ảnh và định dạng Excel thủ công. Tôi xây dựng <strong>ứng dụng React và PowerShell offline-first</strong> với kéo-thả ảnh, cắt PDF, đọc BOM tuần mới nhất gồm <strong>52.929 dòng</strong>, bộ nhớ đệm và xuất Excel theo mẫu. Công cụ giảm thời gian chuẩn bị từ khoảng <strong>40 xuống 10 phút</strong>.`,
-  "proj.02.cat": "Công cụ Nội bộ · Kỹ thuật Bao bì",
-  "proj.02.title": "Công cụ Kiểm tra Độ vừa Thùng Carton",
-  "proj.02.desc": `Các vấn đề độ vừa trong sản xuất thử cần được hỗ trợ quyết định NPI sớm hơn. Tôi xây dựng <strong>ứng dụng trình duyệt offline</strong> với tiền xử lý Excel/CSV, sáu hướng xếp, kiểm tra sản phẩm mới, tra cứu FG, audit carton hiện tại so với phương án đề xuất, xếp hạng lựa chọn, so sánh 3D đồng bộ, xuất CSV/PDF và <strong>phân tích set-cover hàng loạt</strong> để tìm cơ hội dùng chung carton. Khuyến nghị chỉ mang tính tư vấn cho đến khi được xác nhận bằng mẫu vật lý.`,
-  "proj.03.cat": "Mô phỏng Kỹ thuật Công nghiệp",
-  "proj.03.title": "OPF Sim — Time Study & Cân bằng Chuyền IE",
-  "proj.03.desc": `Giá trị trung bình tĩnh che khuất biến động người vận hành và yêu cầu nhập lại dữ liệu. Tôi xây dựng stopwatch nhiều chu kỳ trên điện thoại và trình mô phỏng dùng <strong>localStorage, Monte Carlo tam giác tới 100.000 kịch bản, Yamazumi bằng D3.js, phân tích VA/semi-VA/NVA, xác suất đạt takt và so sánh trước/sau cân bằng</strong>. JSZip xuất vào mẫu Excel 14 sheet và giữ nguyên biểu đồ, định dạng.`,
-  "proj.04.cat": "Công cụ Nội bộ · Digital 5S",
-  "proj.04.title": "Công cụ Tìm kiếm Tài liệu Kỹ thuật / Digital 5S",
-  "proj.04.desc": `Tôi triển khai <strong>Digital 5S bằng ứng dụng web di động</strong> với <strong>cache 14 ngày</strong>, đặt mục tiêu tìm kiếm toàn ổ đĩa dưới một phút mà không cần máy chủ, kết nối internet hay quyền quản trị viên. Công việc còn bao gồm cấu trúc thư mục theo sản phẩm, tên bản vẽ tiếng Anh có thể tìm kiếm và danh mục phục vụ di chuyển dữ liệu.`,
-  "proj.05.cat": "Báo cáo Nội bộ · CAPEX / OPEX",
-  "proj.05.title": "Báo cáo NPI CAPEX & OPEX",
-  "proj.05.desc": `Tôi xây dựng <strong>quy trình Excel bằng Python/openpyxl</strong> để theo dõi IR Plan so với PO Actual hàng tháng, thẻ KPI, trạng thái PO và phân loại; đồng thời phát triển dashboard Power BI OPEX cho chi phí thực tế so với phê duyệt, mức sử dụng, sai lệch, xu hướng tháng và phân tích Pareto theo nhóm. Toàn bộ hình ảnh công khai và số liệu vận hành đều được ẩn thông tin nhạy cảm.`,
-  "proj.06.cat": "Chuyển giao Tri thức · NPI",
-  "proj.06.title": "Bộ tài liệu Onboarding Thực tập sinh NPI",
-  "proj.06.desc": `Thực tập sinh mới cần lộ trình có cấu trúc để hiểu NPI và cách làm việc. Tôi tạo <strong>bộ HTML có thể tìm kiếm và in</strong>, gồm tổng quan NPI/EPM, hướng dẫn tài liệu, quản trị rủi ro và giải quyết vấn đề, theo dõi dự án, kế hoạch 30/60/90 ngày, thẻ tham khảo nhanh và checklist đào tạo, hỗ trợ in A4.`,
-  "proj.07.cat": "Khung Nghiên cứu và Luận văn đang Phát triển",
-  "proj.07.title": "Bộ khung Luận văn EPM / EEM",
-  "proj.07.desc": `Tôi đang phát triển bộ luận văn liên kết ME4101–ME4367 về <strong>Early Product Management và Early Equipment Management</strong>: khung gate NPI dựa trên bằng chứng, xác nhận quality batch theo rủi ro, logic phát hành Xanh/Vàng/Đỏ, bản đồ nguồn và phân tích bối cảnh doanh nghiệp. Đây là bản thảo nghiên cứu sẵn sàng triển khai; chưa tuyên bố kết quả trước/sau.`,
-  "proj.08.cat": "Phân tích Sản xuất · Dự án Học thuật",
-  "proj.08.title": "Pipeline Phân tích Lỗi Sản xuất",
-  "proj.08.desc": `Dự án phân tích đầu-cuối dùng bộ dữ liệu AI4I: <strong>tiền xử lý Python, star schema PostgreSQL, ETL, OLAP, dashboard Streamlit và mô hình XGBoost/SHAP tùy chọn</strong> để khám phá mẫu lỗi và hỗ trợ quyết định sản xuất.`,
-  "projects.more": "Xem thêm dự án",
-  "projects.less": "Thu gọn dự án",
-  "more.trimmer.cat": "Mô phỏng",
-  "more.trimmer.title": "Trình mô phỏng Dây chuyền Lắp ráp Tông-đơ",
-  "more.trimmer.desc": `Dự án mô phỏng dây chuyền lắp ráp tông-đơ với thu thập <strong>time study</strong>, <strong>Monte Carlo</strong>, <strong>mô phỏng sự kiện rời rạc (DES)</strong>, biểu đồ <strong>Yamazumi</strong>, phân tích tỷ lệ <strong>VA/NVA</strong> và năng lực theo ca.`,
-  "more.dashboard.cat": "Phân tích Dữ liệu",
-  "more.dashboard.title": "Dự án Trực quan hóa Dữ liệu & Dashboard",
-  "more.dashboard.desc": `Showcase dashboard hiệu suất và downtime sản xuất bằng <strong>Power BI</strong>, tập trung vào chỉ số chính, xu hướng và các chỉ báo hiệu suất vận hành.`,
-  "more.wms.cat": "Kho vận & Vận hành",
-  "more.wms.title": "WMS — Hệ thống Quản lý Kho",
-  "more.wms.desc": `Hệ thống quản lý kho dành cho portfolio với <strong>theo dõi tồn kho</strong>, trực quan hóa sơ đồ kho, xử lý XLSX nhập/xuất và quản lý kiểm kê chu kỳ.`,
-  "more.ahp.cat": "Phân tích Quyết định",
-  "more.ahp.title": "Phân tích Phân khúc Khách hàng bằng AHP",
-  "more.ahp.desc": `Mô hình AHP chiến lược xếp hạng phân khúc thị trường, kênh tiếp cận, nhà cung cấp và lựa chọn sản phẩm chủ lực theo các tiêu chí có trọng số.`,
-  "more.ergonomic.cat": "Nhân trắc học",
-  "more.ergonomic.title": "Thiết kế Không gian Bếp Công thái học",
-  "more.ergonomic.desc": `Nghiên cứu thiết kế yếu tố con người, áp dụng <strong>nhân trắc học</strong>, trình tự công việc và <strong>logic lưu trữ 5S</strong> để giảm căng thẳng trong không gian bếp.`,
-  "more.system.cat": "Kỹ thuật Hệ thống",
-  "more.system.title": "Thiết kế Hệ thống Quán Cà phê Co-working",
-  "more.system.desc": `Khái niệm kỹ thuật hệ thống cho <strong>quán cà phê co-working 24/7</strong>, bao gồm mục tiêu dịch vụ, mặt bằng, phân hệ vận hành, giả định giá và kế hoạch ROI.`,
-  "more.bkfc.cat": "Chiến dịch Lãnh đạo",
-  "more.bkfc.title": "Dự án Hướng nghiệp BK FC",
-  "more.bkfc.desc": `<strong>Trưởng dự án</strong> cho chiến dịch hướng nghiệp Bách Khoa kết hợp tư vấn trực tiếp, phân tích nội dung, video ngắn và công cụ hỗ trợ tuyển sinh nhỏ.`,
-  "more.autocad.cat": "Thiết kế Kỹ thuật",
-  "more.autocad.title": "Bản vẽ Kỹ thuật AutoCAD 2D",
-  "more.autocad.desc": `Showcase bản vẽ kỹ thuật AutoCAD 2D với <strong>hình chiếu vuông góc</strong>, <strong>hình cắt</strong>, bản vẽ xuất và preview kỹ thuật.`,
-  "status.internal": "Công cụ Nội bộ",
-  "status.deployed": "Đã triển khai",
-  "status.research": "Đang nghiên cứu",
-  "status.academic": "Dự án Học thuật",
-  "contact.label": "Kết nối",
-  "contact.title": "Liên hệ",
-  "contact.email": "Email",
-  "contact.phone": "Điện thoại",
-  "contact.location": "Địa điểm"
-});
-
-let currentLang = localStorage.getItem("lang") || "en";
-window.__siteLang = currentLang;
-
-function updateProjectsToggleLabel() {
-  var button = document.getElementById("projectsMoreToggle");
-  if (!button) return;
-  var label = button.querySelector("[data-more-label]");
-  var expanded = button.getAttribute("aria-expanded") === "true";
-  var key = expanded ? "projects.less" : "projects.more";
-  var dict = I18N[currentLang];
-  if (label) label.textContent = dict && dict[key] ? dict[key] : (expanded ? "Show fewer projects" : "Show more projects");
-}
-
-function applyLang(lang) {
-  window.__siteLang = lang;
-  document.documentElement.lang = lang;
-
-  // Text nodes
-  document.querySelectorAll("[data-i18n]").forEach(function (el) {
-    var key = el.getAttribute("data-i18n");
-    var dict = I18N[lang];
-    if (dict && dict[key] !== undefined) {
-      el.textContent = dict[key];
-    }
-  });
-
-  // HTML content (with <strong> tags etc.)
-  document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
-    var key = el.getAttribute("data-i18n-html");
-    var dict = I18N[lang];
-    if (dict && dict[key] !== undefined) {
-      el.innerHTML = dict[key];
-    }
-  });
-
-  // Toggle buttons
-  document.querySelectorAll(".lang-toggle").forEach(function (btn) {
-    btn.classList.toggle("active-lang", btn.getAttribute("data-lang") === lang);
-  });
-  updateProjectsToggleLabel();
-
-  // Chat widget suggested questions — re-render if widget is loaded
-  if (window.__setChatLang) {
-    window.__setChatLang(lang);
-  }
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  applyLang(currentLang);
-
-  var projectsMoreToggle = document.getElementById("projectsMoreToggle");
-  var moreProjects = document.getElementById("moreProjects");
-  if (projectsMoreToggle && moreProjects) {
-    projectsMoreToggle.addEventListener("click", function () {
-      var expanded = projectsMoreToggle.getAttribute("aria-expanded") === "true";
-      projectsMoreToggle.setAttribute("aria-expanded", String(!expanded));
-      moreProjects.hidden = expanded;
-      moreProjects.setAttribute("aria-hidden", String(expanded));
-      updateProjectsToggleLabel();
-    });
-  }
-
-  document.querySelectorAll(".lang-toggle").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var lang = btn.getAttribute("data-lang");
-      if (lang && lang !== currentLang) {
-        currentLang = lang;
-        localStorage.setItem("lang", lang);
-        applyLang(lang);
-      }
-    });
-  });
-});
-</script>
 </body>
 </html>

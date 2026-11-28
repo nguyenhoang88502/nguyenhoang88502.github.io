@@ -4,3 +4,6 @@
 *.out
 *.synctex.gz
 tmp/
+
+# private originals (contain ID numbers) - do not publish
+Cert*.pdf

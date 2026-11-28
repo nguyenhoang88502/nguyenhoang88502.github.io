@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#013c75">
+  <meta name="description" content="TroNest – hệ thống quản lý chuỗi phòng trọ / căn hộ dịch vụ (đồ án ME4607)">
+  <title>TroNest – Quản lý chuỗi phòng trọ</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/inter/files/inter-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/inter/inter.css">
+  <link rel="stylesheet" href="vendor/tabler/css/tabler.min.css">
+  <link rel="stylesheet" href="vendor/tabler-icons/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div id="route-progress"></div>
+  <div id="app">
+    <!-- khung chờ trước khi JS khởi động -->
+    <div class="d-flex align-items-center justify-content-center" style="min-height:100vh">
+      <div class="text-center text-secondary">
+        <span class="tn-logo bg-navy text-white mb-2"><i class="ti ti-building-community"></i></span>
+        <div class="placeholder-glow mt-2"><span class="placeholder col-12" style="width:160px"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container position-fixed top-0 end-0 p-3" id="toasts" style="z-index:2500"></div>
+  <noscript>TroNest cần bật JavaScript.</noscript>
+  <script src="vendor/tabler/js/tabler.min.js" defer></script>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
