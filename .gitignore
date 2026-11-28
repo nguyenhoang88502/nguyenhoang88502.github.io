@@ -11,3 +11,6 @@ Cert*.pdf
 # Local tool folders
 Claude outputs/
 .claude/
+
+# clasp project file (holds script + Sheet IDs)
+.clasp.json

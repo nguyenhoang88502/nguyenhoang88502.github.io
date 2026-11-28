@@ -217,6 +217,28 @@ section{padding:56px 0 8px}
 .contact .btn{background:transparent;color:var(--sheet);border-color:var(--sheet)}
 .contact .btn:hover{background:var(--sheet);color:var(--ink)}
 .contact .row{display:flex;flex-wrap:wrap;gap:10px}
+/* contact form */
+.cform{margin-top:28px;padding-top:24px;border-top:1.5px dashed rgba(250,249,245,.45)}
+.cform .cf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:18px}
+.cform .cf-head p{margin:0}
+.cform .cf-hw{color:#F2A93B;transform:rotate(-2deg);display:inline-block;font-size:24px}
+.cf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.cf-grid .full{grid-column:1/-1}
+.cf-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cf-f label{font:500 11px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--sheet)}
+.cf-f label span{color:#F0A07E}
+.cf-f input,.cf-f textarea{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1.5px solid var(--sheet);border-radius:0;
+  background:var(--sheet);color:var(--ink);font:15px/1.4 var(--sans);-webkit-appearance:none;appearance:none}
+.cf-f textarea{min-height:120px;resize:vertical}
+.cf-f input:focus,.cf-f textarea:focus{outline:3px solid #F2A93B;outline-offset:1px}
+.cf-f [aria-invalid="true"]{border-color:#F0A07E;box-shadow:0 0 0 2px #F0A07E}
+.contact .cf-note{margin:12px 0 0;font:13px/1.5 var(--sans);letter-spacing:0;color:rgba(250,249,245,.75)}
+.cf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
+.cf-actions .btn[disabled]{opacity:.6;cursor:progress}
+.cf-status{font:13px var(--mono);color:var(--sheet);min-height:1.4em}
+.cf-status.ok{color:#8FD19E}.cf-status.err{color:#F0A07E}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:640px){.cf-grid{grid-template-columns:1fr}}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11px var(--mono);color:var(--mute);padding-top:26px;letter-spacing:1px}
 
 @media (max-width:860px){
@@ -616,6 +638,30 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <a class="btn" href="https://github.com/nguyenhoang88502" target="_blank" rel="noopener">GitHub</a>
             <a class="btn" href="Nguyen_Huy_Hoang_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
           </div>
+          <form class="cform" id="cform" novalidate aria-labelledby="cf-h">
+            <div class="cf-head">
+              <p id="cf-h">OR LEAVE YOUR DETAILS</p>
+              <span class="hw cf-hw" aria-hidden="true">I read every one ↓</span>
+            </div>
+            <div class="cf-grid">
+              <div class="cf-f"><label for="cf-name">Name <span aria-hidden="true">*</span></label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+              <div class="cf-f"><label for="cf-org">Company / role</label>
+                <input id="cf-org" name="org" type="text" autocomplete="organization" maxlength="120"></div>
+              <div class="cf-f"><label for="cf-email">Email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="cf-note"></div>
+              <div class="cf-f"><label for="cf-phone">Phone</label>
+                <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" aria-describedby="cf-note"></div>
+              <div class="cf-f full"><label for="cf-msg">Message <span aria-hidden="true">*</span></label>
+                <textarea id="cf-msg" name="message" rows="5" maxlength="2000" required></textarea></div>
+            </div>
+            <div class="cf-hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <p class="cf-note" id="cf-note">Email or phone, at least one. Your details go only to me, stored in my private Google Sheet.</p>
+            <div class="cf-actions">
+              <button class="btn" type="submit" id="cf-send">Send</button>
+              <span class="cf-status" id="cf-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
         </div>
         <footer><span>DRAWN BY N.H. HOANG · HO CHI MINH CITY</span><span>REV 2026-11 · SHEET 1 OF 1</span></footer>
       </section>
@@ -624,6 +670,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
 </div>
 
 <script>
+// contact form: paste the Apps Script web-app /exec URL here (empty = mailto fallback)
+const CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzi4bmjCyUeFX3PExHIrOt0xxPm3jgDyiZaN51vtwVwXTZA-MFV0vLZvclXcKhVYdLb/exec";
 (function () {
   // red-pencil marks on keywords: each one slightly different, like a real hand
   var mkSeed = 3; function mr() { mkSeed = (mkSeed * 16807) % 2147483647; return mkSeed / 2147483647; }
@@ -714,6 +762,57 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
     if (navigator.clipboard) navigator.clipboard.writeText(v).then(function () { done(true); }, function () { done(false); });
     else done(false);
   });
+
+  // contact form
+  var cf = document.getElementById('cform');
+  if (cf) {
+    var cfSend = document.getElementById('cf-send'), cfStatus = document.getElementById('cf-status');
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function fld(n) { return cf.elements[n]; }
+    function say(msg, kind) { cfStatus.textContent = msg; cfStatus.className = 'cf-status' + (kind ? ' ' + kind : ''); }
+    ['name', 'email', 'phone', 'message'].forEach(function (n) {
+      fld(n).addEventListener('input', function () { fld(n).removeAttribute('aria-invalid'); if (n === 'email' || n === 'phone') { fld('email').removeAttribute('aria-invalid'); fld('phone').removeAttribute('aria-invalid'); } });
+    });
+    cf.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var data = {
+        name: fld('name').value.trim(), org: fld('org').value.trim(), email: fld('email').value.trim(),
+        phone: fld('phone').value.trim(), message: fld('message').value.trim(), website: fld('website').value, page: location.href
+      };
+      var bad = [];
+      if (!data.name) bad.push('name');
+      if (data.email && !EMAIL_RE.test(data.email)) bad.push('email');
+      if (!data.email && !data.phone) bad.push('email', 'phone');
+      if (!data.message) bad.push('message');
+      ['name', 'email', 'phone', 'message'].forEach(function (n) {
+        if (bad.indexOf(n) > -1) fld(n).setAttribute('aria-invalid', 'true'); else fld(n).removeAttribute('aria-invalid');
+      });
+      if (bad.length) {
+        var order = ['name', 'email', 'phone', 'message'].filter(function (n) { return bad.indexOf(n) > -1; });
+        fld(order[0]).focus();
+        say('Name, a message, and an email or phone, please.', 'err');
+        return;
+      }
+      if (!CONTACT_ENDPOINT) {
+        var body = data.message + '\n\n' + data.name + (data.org ? ' · ' + data.org : '') +
+          (data.email ? '\n' + data.email : '') + (data.phone ? '\n' + data.phone : '');
+        location.href = 'mailto:nguyenhoang88502@gmail.com?subject=' + encodeURIComponent('Portfolio: message from ' + data.name) +
+          '&body=' + encodeURIComponent(body);
+        say('Opening your email app…');
+        return;
+      }
+      cfSend.disabled = true; cfSend.textContent = 'Sending…'; say('');
+      fetch(CONTACT_ENDPOINT, { method: 'POST', body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok) { cf.reset(); say("Got it, thank you. I'll get back to you soon.", 'ok'); }
+          else if (res && res.error === 'slow_down') say('Already received, give it a minute.', 'err');
+          else say("That didn't go through. Email me instead?", 'err');
+        })
+        .catch(function () { say("That didn't go through. Email me instead?", 'err'); })
+        .then(function () { cfSend.disabled = false; cfSend.textContent = 'Send'; });
+    });
+  }
 })();
 </script>
 <script src="assets/chat-widget.js" defer></script>
