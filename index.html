@@ -9,9 +9,10 @@
 <meta property="og:description" content="Continuous improvement, quality systems and the tools behind them.">
 <meta property="og:image" content="https://nguyenhoang88502.github.io/assets/project-thumbnails/tronest.jpg">
 <link rel="icon" href="favicon.png">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/chat-widget.css">
 <link rel="stylesheet" href="assets/andon-chat.css">
 <style>
@@ -33,7 +34,10 @@ a:hover{color:var(--red)}
 .sheet{max-width:1160px;margin:20px auto 40px;background:var(--sheet);border:1.5px solid var(--ink);position:relative;
   background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
   background-size:32px 32px;background-position:-1px -1px}
-.sheet::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+.frame{position:absolute;inset:8px;pointer-events:none}
+.frame i{position:absolute;background:var(--line)}
+.frame .ft{left:0;right:0;top:0;height:1px;transform-origin:left}.frame .fb{left:0;right:0;bottom:0;height:1px;transform-origin:right}
+.frame .fr{top:0;bottom:0;right:0;width:1px;transform-origin:top}.frame .fl{top:0;bottom:0;left:0;width:1px;transform-origin:bottom}
 .zones{display:flex;justify-content:space-between;padding:0 48px;font:11px var(--mono);color:var(--mute);height:0;position:relative;top:-18px}
 .wrap{position:relative;padding:14px clamp(20px,5vw,64px) 40px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 12px;z-index:9}
@@ -227,11 +231,54 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
   .sheet{margin:0;border-left:0;border-right:0}
 }
 @media (max-width:520px){nav.top ul{gap:0 16px}nav.top ul a{font-size:12px;padding:8px 0}.spec{grid-template-columns:1fr;gap:2px}.spec dd{margin-bottom:8px}.sec-h .tag{display:none}}
+
+/* ---- hand-drafting layer ---- */
+.mk{position:relative;white-space:nowrap}
+.mk>.doodle{pointer-events:none}
+.mk-circle{left:-10px;top:-8px;width:calc(100% + 20px);height:calc(100% + 16px)}
+.mk-u{left:-3px;bottom:-6px;width:calc(100% + 6px);height:10px}
+@media (max-width:860px){.mk{white-space:normal}.mk-circle{left:-6px;width:calc(100% + 12px)}}
+
+.hw{font-family:'Caveat',cursive;font-weight:700;color:var(--red);font-size:24px;line-height:1;letter-spacing:.2px;white-space:nowrap}
+.doodle{position:absolute;overflow:visible;pointer-events:none}
+.doodle path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hand-wrap{position:relative;display:inline-block}
+.u-name{left:-2%;bottom:-10px;width:104%;height:18px}
+.hw-say{margin:-6px 0 18px 4px;transform:rotate(-2deg);font-size:26px}
+.circ{position:relative;display:inline-block;white-space:nowrap}
+.circ .doodle{left:-12px;top:-9px;width:calc(100% + 24px);height:calc(100% + 18px)}
+.job li.has-fav{position:relative;max-width:58ch}
+.hw-fav{position:absolute;left:100%;top:50%;margin-left:14px;transform:translateY(-50%) rotate(-4deg);font-size:22px}
+.hw-top{position:absolute;left:calc(4.5 / 7 * 100%);bottom:calc(42% + 46px);transform:translateX(-50%) rotate(-3deg);z-index:2}
+.hw-start{margin-left:4px;transform:rotate(-3deg) translateY(-4px);display:inline-block}
+.hw-copy{color:#F2A93B;transform:rotate(-2deg);display:inline-block;font-size:24px}
+.sec-h .rule{transform-origin:left}
+/* animation states (only when JS is on) */
+.js .frame .ft,.js .frame .fb{transform:scaleX(0);animation:rulex .7s cubic-bezier(.6,.1,.3,1) forwards}
+.js .frame .fr,.js .frame .fl{transform:scaleY(0);animation:ruley 1s cubic-bezier(.6,.1,.3,1) forwards}
+.js .frame .ft{animation-delay:.1s}.js .frame .fr{animation-delay:.6s}.js .frame .fb{animation-delay:1.4s}.js .frame .fl{animation-delay:1.9s}
+@keyframes rulex{to{transform:scaleX(1)}}@keyframes ruley{to{transform:scaleY(1)}}
+.js .zones span{opacity:0;animation:fadein .4s ease-out forwards}
+.js .zones span:nth-child(1){animation-delay:.3s}.js .zones span:nth-child(2){animation-delay:.45s}.js .zones span:nth-child(3){animation-delay:.6s}.js .zones span:nth-child(4){animation-delay:.75s}.js .zones span:nth-child(5){animation-delay:.9s}.js .zones span:nth-child(6){animation-delay:1.05s}.js .zones span:nth-child(7){animation-delay:1.2s}.js .zones span:nth-child(8){animation-delay:1.35s}
+.js .hw{clip-path:inset(-10px 100% -10px -4px)}
+.js .hw.on{animation:write 1.3s steps(18,end) forwards}
+.js .doodle path{stroke-dasharray:1;stroke-dashoffset:1}
+.js .doodle.on path{animation:ink .9s cubic-bezier(.5,.1,.3,1) forwards}
+.js .sec-h .rule{transform:scaleX(0)}
+.js .sec-h.on .rule{transition:transform 1.1s cubic-bezier(.6,.1,.3,1);transform:scaleX(1)}
+.js .sec-h h2{clip-path:inset(-6px 100% -6px 0)}
+.js .sec-h.on h2{animation:write .8s steps(14,end) forwards}
+@keyframes ink{to{stroke-dashoffset:0}}
+@keyframes write{to{clip-path:inset(-10px -4px -10px -4px)}}
+@keyframes fadein{to{opacity:1}}
+@media (max-width:860px){.hw-fav{position:static;display:block;margin:2px 0 0;white-space:normal}.circ{white-space:normal}.hw-top{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.js .hw,.js .sec-h h2{clip-path:none!important;animation:none!important}.js .doodle path{stroke-dashoffset:0!important;animation:none!important}.js .frame i{transform:none!important;animation:none!important}.js .sec-h .rule{transform:none!important}.js .zones span{opacity:1;animation:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="sheet">
+  <div class="frame" aria-hidden="true"><i class="ft"></i><i class="fr"></i><i class="fb"></i><i class="fl"></i></div>
   <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
   <div class="wrap">
     <nav class="top" aria-label="Main">
@@ -248,9 +295,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
       <header class="hero">
         <div>
           <p class="eyebrow">Industrial Engineering · Continuous Improvement · Quality</p>
-          <h1>Nguyen Huy Hoang</h1>
+          <h1 class="hand-wrap">Nguyen Huy Hoang<svg class="doodle u-name" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15 C 70 6, 150 21, 230 11 S 350 7, 396 14"/></svg></h1>
+          <p class="hw hw-say" aria-hidden="true">Hoàng ~ say “hwahng”</p>
           <p class="lede">I find where a process loses time, quality or money, then build the system that stops it coming back.</p>
-          <p class="sub">Final-year Industrial &amp; Systems Engineering student at HCMUT. Manufacturing Excellence intern at <strong>Nestlé Vietnam</strong>, after an NPI internship at <strong>Wahl Clipper Vietnam</strong>. My goal is to lead Operational Excellence in manufacturing.</p>
+          <p class="sub">Final-year Industrial &amp; Systems Engineering student at HCMUT. Manufacturing Excellence intern at <strong data-mark="u">Nestlé Vietnam</strong>, after an NPI internship at <strong>Wahl Clipper Vietnam</strong>. My goal is to lead <span data-mark="u">Operational Excellence</span> in manufacturing.</p>
           <div class="actions">
             <a class="btn primary" href="#contact">Get in touch</a>
             <a class="btn" href="Nguyen_Huy_Hoang_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
@@ -266,6 +314,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <dt>DISCIPLINE</dt><dd>Industrial &amp; Systems Eng.</dd>
             <dt>FOCUS</dt><dd>Lean Six Sigma · Quality</dd>
             <dt>STATUS</dt><dd>Open to IE / CI / Quality roles</dd>
+            <dt>SIZE</dt><dd>A3 · SCALE 1:1</dd>
             <dt>REV</dt><dd>2026-11 · SHEET 1 OF 1</dd>
           </dl>
         </div>
@@ -276,9 +325,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
       <section id="about" aria-labelledby="about-h">
         <div class="sec-h"><span class="n">01</span><h2 id="about-h">Background</h2><span class="rule"></span><span class="tag">SECTION A–A</span></div>
         <div class="grid3">
-          <div><h3>Lean &amp; quality</h3><p>Lean Six Sigma, DMAIC, PFMEA, Control Plan, FAI, SPC, VSM, 5S, line balancing, time study</p></div>
-          <div><h3>Analysis &amp; simulation</h3><p>Excel, Power BI, SQL, Python, Minitab, Monte Carlo, Arena, metaheuristics</p></div>
-          <div><h3>Systems &amp; tools</h3><p>Dynamics 365, SharePoint, ERD / system analysis, PowerShell, JavaScript, AutoCAD 2D</p></div>
+          <div><h3>Lean &amp; quality</h3><p><span data-mark="u">Lean Six Sigma</span>, DMAIC, <span data-mark="circle">PFMEA</span>, <span data-mark="u">Control Plan</span>, FAI, SPC, VSM, 5S, line balancing, time study</p></div>
+          <div><h3>Analysis &amp; simulation</h3><p>Excel, <span data-mark="u">Power BI</span>, SQL, <span data-mark="u">Python</span>, Minitab, Monte Carlo, Arena, metaheuristics</p></div>
+          <div><h3>Systems &amp; tools</h3><p><span data-mark="u">Dynamics 365</span>, SharePoint, ERD / system analysis, PowerShell, JavaScript, AutoCAD 2D</p></div>
         </div>
         <div class="two" style="margin-top:28px">
           <div>
@@ -287,7 +336,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
               <li class="school"><img class="edu-logo" src="assets/logo-hcmut-ise.png" alt="HCMUT (Bach Khoa) and ISE faculty logos" height="34"><div><b>B.Eng. Industrial Systems Engineering</b><small>HCMUT · Bach Khoa</small></div><em>exp. 2027</em></li>
               <li><div><b>GPA</b><small>2025–2026 academic year</small></div><em>3.3 / 4.0</em></li>
               <li><div><a href="https://www.credential.net/18ff9857-c582-4061-b500-c74bb30592dd" target="_blank" rel="noopener">Lean Six Sigma Yellow Belt</a><small>CSSC · LSSI Learn</small></div><em>Jul 2026</em></li>
-              <li><div><a href="assets/toeic-certificate.jpg" target="_blank" rel="noopener">TOEIC Listening &amp; Reading</a><small>L 495 · R 440 · Aug 2025</small></div><em>935 / 990</em></li>
+              <li><div><a href="assets/toeic-certificate.jpg" target="_blank" rel="noopener">TOEIC Listening &amp; Reading</a><small>L 495 · R 440 · Aug 2025</small></div><em><span data-mark="circle">935 / 990</span></em></li>
               <li><div><a href="assets/mos-associate-certificate.jpg" target="_blank" rel="noopener">Microsoft Office Specialist Associate</a><small>Word · Excel · PowerPoint 2019</small></div><em>Mar 2026</em></li>
             </ul>
           </div>
@@ -322,9 +371,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <h3><img class="co-logo" src="assets/logo-wahl.jpg" alt="" height="30">Wahl Clipper Vietnam</h3>
             <p class="role">New Product Introduction (NPI) Intern</p>
             <ul>
-              <li>Ran <strong>FAI, PFMEA, Control Plan, ECN</strong> and D365 BOM/route work across <strong>30+ product platforms</strong> and <strong>100+ SKU variants</strong>, including 9+ localization drawing packages.</li>
-              <li>Built an offline inspection-standard tool over a <strong>52,929-row BOM</strong>: preparation dropped from about <strong>40 to 10 minutes</strong> across 420+ finished-good standards.</li>
-              <li>Built a carton-fit decision tool that avoided <strong>71 operator-hours</strong> of trial-production downtime and saves technicians <strong>14 minutes per audit</strong>.</li>
+              <li>Ran <strong>FAI, PFMEA, Control Plan, ECN</strong> and D365 BOM/route work across <strong data-mark="circle">30+ product platforms</strong> and <strong>100+ SKU variants</strong>, including 9+ localization drawing packages.</li>
+              <li class="has-fav">Built an offline inspection-standard tool over a <strong>52,929-row BOM</strong>: preparation dropped from about <span class="circ"><strong>40 to 10 minutes</strong><svg class="doodle" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 34 C 10 12, 90 2, 160 8 C 205 14, 196 48, 120 54 C 60 59, 6 50, 14 30 C 18 22, 30 16, 44 13"/></svg></span> across 420+ finished-good standards.<span class="hw hw-fav" aria-hidden="true">← favourite number</span></li>
+              <li>Built a carton-fit decision tool that avoided <strong data-mark="circle">71 operator-hours</strong> of trial-production downtime and saves technicians <strong data-mark="u">14 minutes per audit</strong>.</li>
               <li>Automated monthly CAPEX reporting for 18 projects (Python/openpyxl) and built Power BI OPEX and downtime views.</li>
             </ul>
           </div>
@@ -338,6 +387,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
         </div>
         <div class="pchart" role="img" aria-label="Pareto chart of 197 plays in my YouTube watch history, 5 to 28 November 2026. Drain Gang and underground rap 47 plays, 24 percent cumulative; 2000s rock and pop-punk 44, 46 percent; hip-hop and R and B 36, 65 percent; grunge and alt rock 26, 78 percent; Twenty One Pilots 21, 88 percent; electronic and ambient 13, 95 percent; other 10, 100 percent.">
           <div class="pplot">
+            <span class="hw hw-top" aria-hidden="true">no regrets ↓</span>
             <div class="p80"><span>80%</span></div>
             <div class="pcols"><div class="pc vital"><span class="pv">47</span><i style="height:94.0%"></i></div><div class="pc vital"><span class="pv">44</span><i style="height:88.0%"></i></div><div class="pc vital"><span class="pv">36</span><i style="height:72.0%"></i></div><div class="pc vital"><span class="pv">26</span><i style="height:52.0%"></i></div><div class="pc"><span class="pv">21</span><i style="height:42.0%"></i></div><div class="pc"><span class="pv">13</span><i style="height:26.0%"></i></div><div class="pc"><span class="pv">10</span><i style="height:20.0%"></i></div></div>
             <svg class="pline" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="71.4,76.1 214.3,53.8 357.1,35.5 500.0,22.3 642.9,11.7 785.7,5.1 928.6,0.0" fill="none" stroke="#14202B" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
@@ -351,7 +401,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
       </section>
 
       <section id="projects" aria-labelledby="proj-h">
-        <div class="sec-h"><span class="n">03</span><h2 id="proj-h">Selected projects</h2><span class="rule"></span><span class="tag">SECTION C–C</span></div>
+        <div class="sec-h"><span class="n">03</span><h2 id="proj-h">Selected projects</h2><span class="hw hw-start" aria-hidden="true">start here ↓</span><span class="rule"></span><span class="tag">SECTION C–C</span></div>
 
         <article class="proj">
           <div>
@@ -359,7 +409,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <h3>Safety-stock decision tool for the 5640 trimmer family</h3>
             <dl class="spec">
               <dt>PROBLEM</dt><dd>Long, variable supplier lead times make fixed reorder rules either too lean (line stoppages) or too heavy (excess stock).</dd>
-              <dt>APPROACH</dt><dd>A <strong>Power BI</strong> decision-support tool on supply-chain data modelled on <strong>Dynamics 365 F&amp;O</strong>. It recommends safety stock and order quantities from historical demand and lead-time variation, on a normalised data model.</dd>
+              <dt>APPROACH</dt><dd>A <strong data-mark="u">Power BI</strong> decision-support tool on supply-chain data modelled on <strong>Dynamics 365 F&amp;O</strong>. It recommends safety stock and order quantities from historical demand and lead-time variation, on a normalised data model.</dd>
               <dt>OUTCOME</dt><dd>Being benchmarked on the 5640 pen nose trimmer family. No results are claimed until the benefit is measured.</dd>
             </dl>
             <div class="stack">Power BI · SQL · D365 F&amp;O data model · Inventory theory</div>
@@ -374,7 +424,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <dl class="spec">
               <dt>PROBLEM</dt><dd>Running several rental buildings on spreadsheets and chat apps loses track of contracts, meter readings, unpaid invoices and repair requests.</dd>
               <dt>APPROACH</dt><dd>The team analysed and designed the information system: a <strong>17-table data model</strong>, 10 business rules, and role-based access for 6 roles from board to tenant. My part was the <strong>ERD and database design</strong> and the working web demo on a Google Sheets back end.</dd>
-              <dt>OUTCOME</dt><dd>7 end-to-end flows run in the live demo, from signing a contract to blocking a rule violation. <strong>26 automated tests</strong> cover the business rules.</dd>
+              <dt>OUTCOME</dt><dd>7 end-to-end flows run in the live demo, from signing a contract to blocking a rule violation. <strong data-mark="circle">26 automated tests</strong> cover the business rules.</dd>
             </dl>
             <div class="stack">ERD / system analysis · Vanilla JS · Google Apps Script · Google Sheets</div>
             <div class="links"><a href="tronest/?mock=1" target="_blank" rel="noopener">Open live demo →</a></div>
@@ -388,7 +438,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <h3>PFMEA update and linked Control Plan for a shaver assembly line</h3>
             <dl class="spec">
               <dt>PROBLEM</dt><dd>The PFMEA for a dry-battery shaver line needed updating to match the current process, and the Control Plan had to follow from it.</dd>
-              <dt>APPROACH</dt><dd>Observed the running line at gemba, then updated failure modes and severity, occurrence and detection ratings in the company PFMEA template. Built the <strong>Control Plan directly from the PFMEA</strong>: each control method comes from a recommended action, and each owner from the PFMEA's responsibility column.</dd>
+              <dt>APPROACH</dt><dd>Observed the running line at gemba, then updated failure modes and severity, occurrence and detection ratings in the company PFMEA template. Built the <strong data-mark="u">Control Plan directly from the PFMEA</strong>: each control method comes from a recommended action, and each owner from the PFMEA's responsibility column.</dd>
               <dt>OUTCOME</dt><dd>A PFMEA and Control Plan that trace to each other line by line, with unknowns left blank instead of guessed.</dd>
             </dl>
             <div class="stack">PFMEA · Control Plan · Gemba · Risk prioritisation</div>
@@ -403,7 +453,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <dl class="spec">
               <dt>PROBLEM</dt><dd>Carton fit problems were only found at trial production, which is the most expensive point to find them.</dd>
               <dt>APPROACH</dt><dd>An offline browser tool that checks <strong>6 packing orientations</strong> and <strong>125 ratio combinations</strong>, audits current vs. suggested cartons, and finds shared-carton opportunities with batch set-cover analysis.</dd>
-              <dt>OUTCOME</dt><dd>Avoided <strong>71 operator-hours</strong> of trial-production downtime (4.26M VND). Saves <strong>14 minutes per audit</strong>, or 35–42 technician-hours across 150–180 new FG audits.</dd>
+              <dt>OUTCOME</dt><dd>Avoided <strong data-mark="circle">71 operator-hours</strong> of trial-production downtime (4.26M VND). Saves <strong data-mark="u">14 minutes per audit</strong>, or 35–42 technician-hours across 150–180 new FG audits.</dd>
             </dl>
             <div class="stack">JavaScript · PowerShell · Excel/CSV · 3D packing</div>
             <div class="links"><a href="master_carton_fit_tool/">Open demo →</a></div>
@@ -420,7 +470,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <dl class="spec">
               <dt>PROBLEM</dt><dd>Planning resource capacity under uncertain demand, as in the SPGA model of Wang, Wang &amp; Chen (2008): sampling-based stochastic programming solved with a genetic algorithm.</dd>
               <dt>APPROACH</dt><dd>Extended the paper by hybridising the GA with local search. My part was the implementation and experiments, comparing the <strong>original SPGA, GA + Tabu Search and GA + Simulated Annealing</strong>.</dd>
-              <dt>OUTCOME</dt><dd>Over <strong>100 seeds</strong>, both hybrids beat the original SPGA on mean objective (<strong>47.82</strong> and <strong>47.85</strong> vs <strong>47.53</strong> million VND; Friedman p &lt; 0.001), winning 75–76% of runs. They remain about <strong>5.2%</strong> below the MILP optimum of 50.36.</dd>
+              <dt>OUTCOME</dt><dd>Over <strong>100 seeds</strong>, both hybrids beat the original SPGA on mean objective (<strong>47.82</strong> and <strong data-mark="circle">47.85</strong> vs <strong>47.53</strong> million VND; Friedman p &lt; 0.001), winning 75–76% of runs. They remain about <strong>5.2%</strong> below the MILP optimum of 50.36.</dd>
             </dl>
             <div class="stack">Stochastic programming · Genetic algorithm · Tabu Search · Simulated annealing</div>
           </div>
@@ -434,7 +484,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <dl class="spec">
               <dt>PROBLEM</dt><dd>Machine logs show that failures happen, but not which operating conditions drive them.</dd>
               <dt>APPROACH</dt><dd>End-to-end BI pipeline on the AI4I 2020 predictive-maintenance data: cleaning, ETL into a <strong>PostgreSQL star schema</strong>, OLAP summaries, a Streamlit dashboard, and an optional XGBoost model with SHAP explanations.</dd>
-              <dt>OUTCOME</dt><dd>Across <strong>6,390</strong> cleaned records (3.76% failure rate), heat-dissipation is the top failure type, and worn tools (&gt;240 min) fail at <strong>40%</strong>, roughly ten times the average.</dd>
+              <dt>OUTCOME</dt><dd>Across <strong>6,390</strong> cleaned records (3.76% failure rate), heat-dissipation is the top failure type, and worn tools (&gt;240 min) fail at <strong data-mark="circle">40%</strong>, roughly ten times the average.</dd>
             </dl>
             <div class="stack">Python · PostgreSQL · ETL / OLAP · Streamlit · XGBoost</div>
             <div class="links"><a href="manufacturing-failure-analytics-pipeline/">Open project →</a></div>
@@ -448,7 +498,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
             <h3>Manufacturing performance &amp; downtime dashboard</h3>
             <dl class="spec">
               <dt>PROBLEM</dt><dd>Supervisors need to see which few causes create most of the lost minutes, without reading raw logs.</dd>
-              <dt>APPROACH</dt><dd>Power Query cleaning into a <strong>star schema</strong>, DAX measures for efficiency (standard ÷ actual batch time), and a <strong>Pareto</strong> of downtime factors with a stable tie-break.</dd>
+              <dt>APPROACH</dt><dd>Power Query cleaning into a <strong>star schema</strong>, DAX measures for efficiency (standard ÷ actual batch time), and a <strong data-mark="u">Pareto</strong> of downtime factors with a stable tie-break.</dd>
               <dt>OUTCOME</dt><dd>A daily review page that ranks the vital few downtime causes by operator, product and process step. Built on a synthetic dataset; the PBIX can be downloaded.</dd>
             </dl>
             <div class="stack">Power BI · Power Query · DAX · Pareto</div>
@@ -495,7 +545,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
           <p id="contact-h">CONTACT</p>
           <div class="mail">
             <a class="addr" href="mailto:nguyenhoang88502@gmail.com">nguyenhoang88502@gmail.com</a>
-            <button class="btn" type="button" id="copy" data-email="nguyenhoang88502@gmail.com">Copy email</button>
+            <button class="btn" type="button" id="copy" data-email="nguyenhoang88502@gmail.com">Copy email</button><span class="hw hw-copy" aria-hidden="true">← one click, done</span>
           </div>
           <div class="row">
             <a class="btn" href="https://linkedin.com/in/nguyenhoang88502" target="_blank" rel="noopener">LinkedIn</a>
@@ -511,6 +561,41 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
 
 <script>
 (function () {
+  // red-pencil marks on keywords: each one slightly different, like a real hand
+  var mkSeed = 3; function mr() { mkSeed = (mkSeed * 16807) % 2147483647; return mkSeed / 2147483647; }
+  function j(v, a) { return (v + (mr() - .5) * a).toFixed(1); }
+  document.querySelectorAll('[data-mark]').forEach(function (el) {
+    var t = el.getAttribute('data-mark'), NS = 'http://www.w3.org/2000/svg';
+    var sv = document.createElementNS(NS, 'svg'), pa = document.createElementNS(NS, 'path');
+    el.classList.add('mk');
+    if (t === 'circle') {
+      sv.setAttribute('viewBox', '0 0 200 60');
+      pa.setAttribute('d', 'M' + j(20,8) + ' ' + j(36,6) + ' C ' + j(8,6) + ' ' + j(12,6) + ', ' + j(90,10) + ' ' + j(3,4) + ', ' + j(160,10) + ' ' + j(8,4) + ' C ' + j(204,4) + ' ' + j(14,6) + ', ' + j(196,4) + ' ' + j(50,6) + ', ' + j(118,10) + ' ' + j(55,3) + ' C ' + j(58,10) + ' ' + j(59,3) + ', ' + j(4,4) + ' ' + j(50,6) + ', ' + j(12,6) + ' ' + j(28,6) + ' C ' + j(16,4) + ' ' + j(20,4) + ', ' + j(32,6) + ' ' + j(15,4) + ', ' + j(48,8) + ' ' + j(12,4));
+      sv.setAttribute('class', 'doodle mk-circle');
+    } else {
+      sv.setAttribute('viewBox', '0 0 200 10');
+      pa.setAttribute('d', 'M2 ' + j(6,3) + ' C ' + j(50,10) + ' ' + j(3,4) + ', ' + j(120,12) + ' ' + j(8,4) + ', 198 ' + j(5,3));
+      sv.setAttribute('class', 'doodle mk-u');
+    }
+    sv.setAttribute('preserveAspectRatio', 'none'); sv.setAttribute('aria-hidden', 'true');
+    pa.setAttribute('pathLength', '1'); sv.appendChild(pa); el.appendChild(sv);
+    pa.style.animationDelay = (mr() * .35).toFixed(2) + 's';
+  });
+
+  // hand-drafting: write things in as they scroll into view
+  var marks = document.querySelectorAll('.hw, .doodle, .sec-h');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, d = el.classList.contains('doodle') ? 0 : (el.classList.contains('hw') ? 350 : 0);
+        setTimeout(function () { el.classList.add('on'); }, d);
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    marks.forEach(function (m) { io.observe(m); });
+  } else { marks.forEach(function (m) { m.classList.add('on'); }); }
+
   // copy email
   var b = document.getElementById('copy');
   if (b) b.addEventListener('click', function () {
