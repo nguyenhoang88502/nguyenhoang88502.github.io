@@ -98,6 +98,12 @@ h1{font-size:clamp(40px,6.2vw,72px);line-height:1;letter-spacing:-2px;margin:0 0
 @media (max-width:640px){.pplot{height:200px;margin-right:28px}.plabs{margin-right:28px}.pl b{font-size:10px;word-break:break-word}.pl span{display:none}.pv{font-size:10.5px}.pd em{font-size:9.5px}.plegend{columns:1}.p80 span{right:-28px}}
 @media (prefers-reduced-motion:reduce){.pc i{animation:none}}
 #work .pareto{margin-top:36px}
+.otc{display:grid;grid-template-columns:1fr 1fr 2fr;gap:12px;padding:6px 16px 4px}
+.otc figure{margin:0;border:1.5px solid var(--ink);background:var(--sheet)}
+.otc img{display:block;width:100%;height:240px;object-fit:cover}
+.otc figcaption{padding:5px 8px;font:11px var(--mono);color:var(--mute);letter-spacing:.5px;border-top:1px solid var(--line)}
+@media (max-width:640px){.otc{grid-template-columns:1fr 1fr}.otc .wide{grid-column:1/-1}.otc img{height:180px}}
+
 .pareto .phead{margin:0;padding:14px 16px 6px;font-size:16px;color:var(--ink-2)}
 .pareto .phead .mono{font-size:12px;letter-spacing:2px;color:var(--red);margin-right:10px}
 .prows{padding:4px 16px 14px}
@@ -325,6 +331,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
         </article>
         <figure class="spc pareto">
         <p class="phead"><span class="mono">OFF THE CLOCK</span> I run, I play volleyball, and my headphones are always on. So I ran a Pareto on what's in them.</p>
+        <div class="otc">
+          <figure><img src="assets/otc-run.jpg" alt="Hoang at the Vietnam Student Marathon 2025 start area, wearing his race bib" loading="lazy"><figcaption>RUN · VSM 2025, Run for Future</figcaption></figure>
+          <figure><img src="assets/otc-bk.jpg" alt="Hoang laughing behind a metal gate in a blue Bach Khoa shirt" loading="lazy"><figcaption>BACH KHOA · no context given</figcaption></figure>
+          <figure class="wide"><img src="assets/otc-volley.jpg" alt="Hoang's volleyball team lined up in matching jerseys" loading="lazy"><figcaption>VOLLEYBALL · the team</figcaption></figure>
+        </div>
         <div class="pchart" role="img" aria-label="Pareto chart of 197 plays in my YouTube watch history, 5 to 28 November 2026. Drain Gang and underground rap 47 plays, 24 percent cumulative; 2000s rock and pop-punk 44, 46 percent; hip-hop and R and B 36, 65 percent; grunge and alt rock 26, 78 percent; Twenty One Pilots 21, 88 percent; electronic and ambient 13, 95 percent; other 10, 100 percent.">
           <div class="pplot">
             <div class="p80"><span>80%</span></div>
