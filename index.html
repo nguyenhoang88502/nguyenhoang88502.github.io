@@ -194,7 +194,6 @@ section{padding:56px 0 8px}
 .grid3 h3{margin:0 0 10px;font:500 12px var(--mono);letter-spacing:1.5px;color:var(--red);text-transform:uppercase}
 .grid3 p{margin:0;color:var(--ink-2)}
 .grid3 p strong{color:var(--ink);font-weight:600}
-.grid3 p.tpm{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .cred{list-style:none;margin:0;padding:0}
 .cred li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -235,11 +234,59 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
 @media (max-width:520px){nav.top ul{gap:0 16px}nav.top ul a{font-size:12px;padding:8px 0}.spec{grid-template-columns:1fr;gap:2px}.spec dd{margin-bottom:8px}.sec-h .tag{display:none}}
 
 /* ---- hand-drafting layer ---- */
+.swap{cursor:pointer;outline:none}
+.swap-box{position:relative;aspect-ratio:16/9;overflow:hidden;background:#FAF9F5}
+.swap .swap-box img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transition:opacity .45s ease,transform .45s ease}
+.swap .s1{object-fit:contain}
+.swap .s2{object-fit:cover;object-position:top;opacity:0;transform:scale(1.02)}
+.swap-dots{position:absolute;left:10px;bottom:8px;display:flex;gap:5px;opacity:0;transition:opacity .3s}
+.swap-dots i{width:7px;height:7px;border-radius:50%;background:rgba(20,32,43,.25);border:1px solid #14202B}
+.swap-dots i.cur{background:#B5381A;border-color:#B5381A}
+.swap:hover .swap-dots,.swap.on2 .swap-dots{opacity:1}
+.swap.on2 .s2.cur{opacity:1;transform:none}
+.swap.on2 .s1{opacity:0}
+.swap figcaption{display:flex;justify-content:space-between;gap:8px}
+.swap-hint{font-family:'Caveat',cursive;font-weight:700;font-size:17px;color:var(--red);letter-spacing:0}
+.swap:focus-visible{box-shadow:0 0 0 3px rgba(181,56,26,.35)}
+.figcol{align-self:start;min-width:0}
+.figcol .erd-sketch{margin:26px auto 0;max-width:540px}
+.doodle.erd{position:static;width:100%;height:auto;display:block;overflow:visible}
+.doodle.erd path{stroke-width:1.8}
+.erd-txt text{font-family:'Caveat',cursive;fill:#B5381A}
+.erd-txt .t{font-weight:700;font-size:17px}
+.erd-txt .f{font-size:14px;fill:#7A4A3A}
+.js .erd-txt{opacity:0;transition:opacity .8s ease .9s}
+.js .doodle.erd.on .erd-txt{opacity:1}
+.erd-sketch figcaption{margin-top:2px}
+.erd-sketch .hw{font-size:19px}
+
+.links a{text-decoration:none;padding:6px 2px}
+.mk-box{left:-9px;top:-2px;width:calc(100% + 18px);height:100%}
+.archive td.l a{text-decoration:none}
+.mk-wave{left:0;bottom:-7px;width:100%;height:8px}
+.links a:hover .mk-box path,.archive a:hover .mk-wave path,.cred a:hover~.mk-check path{stroke-width:3.4}
+.links a:hover,.archive td.l a:hover{color:var(--red)}
+
+.hw-me{position:absolute;top:-30px;right:6px;transform:rotate(-4deg);z-index:3}
+.photo{position:relative}
+.hw-wip{font-size:21px;transform:rotate(-3deg);display:inline-block}
+.hw-try{font-size:21px;transform:rotate(-2deg);display:inline-block;align-self:center}
+.hw-try::before{content:"← "}
+@media (max-width:520px){.links{flex-direction:column;align-items:flex-start;gap:0}.hw-try::before{content:"↑ "}}
+.hw-b{margin-left:4px;transform:rotate(-3deg) translateY(-4px);display:inline-block}
+.mk-star{right:-30px;top:-14px;width:24px;height:24px}
+.mk-u2{left:-3px;bottom:-9px;width:calc(100% + 6px);height:12px}
+.mk-u2 path{stroke:#F2A93B}
+.mk-check{left:-26px;top:50%;width:18px;height:16px;margin-top:-10px}
+.cred.ticks li>div{position:relative}
+.cred .mk{white-space:normal}
+.contact .mk-u2 path{stroke:#F2A93B}
+
 .mk{position:relative;white-space:nowrap}
 .mk>.doodle{pointer-events:none}
 .mk-circle{left:-10px;top:-8px;width:calc(100% + 20px);height:calc(100% + 16px)}
 .mk-u{left:-3px;bottom:-6px;width:calc(100% + 6px);height:10px}
-@media (max-width:860px){.mk{white-space:normal}.mk-circle{left:-6px;width:calc(100% + 12px)}}
+@media (max-width:860px){.mk-circle{left:-6px;width:calc(100% + 12px)}.mk-check{left:-17px}}
 
 .hw{font-family:'Caveat',cursive;font-weight:700;color:var(--red);font-size:24px;line-height:1;letter-spacing:.2px;white-space:nowrap}
 .doodle{position:absolute;overflow:visible;pointer-events:none}
@@ -308,7 +355,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
           </div>
         </div>
         <div class="side">
-          <figure class="photo">
+          <figure class="photo"><span class="hw hw-me" aria-hidden="true">that's me ↘</span>
             <img src="DSC_4906a (1).jpg" alt="Portrait of Nguyen Huy Hoang" width="360" height="450">
             <figcaption><span>DETAIL A</span><span>SCALE 1:1</span></figcaption>
           </figure>
@@ -327,17 +374,17 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
       <section id="about" aria-labelledby="about-h">
         <div class="sec-h"><span class="n">01</span><h2 id="about-h">Background</h2><span class="rule"></span><span class="tag">SECTION A–A</span></div>
         <div class="grid3">
-          <div><h3>Lean &amp; quality</h3><p><strong data-mark="u">Lean Six Sigma</strong>, <strong>DMAIC (Yellow Belt)</strong>, <strong data-mark="circle">PFMEA</strong>, Control Plan, <strong>VSM</strong>, <strong>PDCA</strong>, <strong>GSTD</strong> (Go See Think Do), FAI, SPC, 5S, line balancing, time study</p><p class="tpm"><strong data-mark="u">Nestlé NCE pillars:</strong> <strong>GA&amp;FI</strong> (Goal Alignment &amp; Focused Improvement, my pillar) · AM · PM · Quality · SHE · E&amp;T · LVS</p></div>
+          <div><h3>Lean &amp; quality</h3><p><strong data-mark="u">Lean Six Sigma</strong>, <strong>DMAIC (Yellow Belt)</strong>, <strong data-mark="circle">PFMEA</strong>, Control Plan, <strong>VSM</strong>, <strong>PDCA</strong>, <strong>GSTD</strong> (Go See Think Do), FAI, SPC, 5S, line balancing, time study</p></div>
           <div><h3>Analysis &amp; data</h3><p><strong data-mark="u">Power BI</strong>, <strong>Minitab</strong>, Excel, SQL, Python, <strong>ETL (Pentaho)</strong>, <strong>machine learning</strong> (XGBoost), Monte Carlo, Arena, metaheuristics</p></div>
           <div><h3>Systems &amp; tools</h3><p><strong data-mark="u">Dynamics 365 F&amp;O</strong>, <strong>Power Apps</strong>, SharePoint, ERD / system analysis, PowerShell, JavaScript, AutoCAD 2D</p></div>
         </div>
         <div class="two" style="margin-top:28px">
           <div>
             <h3 style="margin:0 0 6px;font-size:18px">Education &amp; credentials</h3>
-            <ul class="cred">
+            <ul class="cred ticks">
               <li class="school"><img class="edu-logo" src="assets/logo-hcmut-ise.png" alt="HCMUT (Bach Khoa) and ISE faculty logos" height="34"><div><b>B.Eng. Industrial Systems Engineering</b><small>HCMUT · Bach Khoa</small></div><em>exp. 2027</em></li>
               <li><div><b>GPA</b><small>2025–2026 academic year</small></div><em>3.3 / 4.0</em></li>
-              <li><div><a href="https://www.credential.net/18ff9857-c582-4061-b500-c74bb30592dd" target="_blank" rel="noopener">Lean Six Sigma Yellow Belt</a><small>CSSC · LSSI Learn</small></div><em>Jul 2026</em></li>
+              <li><div><a href="https://www.credential.net/18ff9857-c582-4061-b500-c74bb30592dd" target="_blank" rel="noopener" data-mark="star">Lean Six Sigma Yellow Belt</a><small>CSSC · LSSI Learn</small></div><em>Jul 2026</em></li>
               <li><div><a href="assets/toeic-certificate.jpg" target="_blank" rel="noopener">TOEIC Listening &amp; Reading</a><small>L 495 · R 440 · Aug 2025</small></div><em><span data-mark="circle">935 / 990</span></em></li>
               <li><div><a href="assets/mos-associate-certificate.jpg" target="_blank" rel="noopener">Microsoft Office Specialist Associate</a><small>Word · Excel · PowerPoint 2019</small></div><em>Mar 2026</em></li>
             </ul>
@@ -345,7 +392,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
           <div>
             <h3 style="margin:0 0 6px;font-size:18px">Leadership</h3>
             <ul class="lead">
-              <li><strong>Bach Khoa Ambassador Club</strong>, project lead: 6,347 views, 89.3% of reach from non-followers after moving the campaign to short-form video.</li>
+              <li><strong>Bach Khoa Ambassador Club</strong>, project lead: <span data-mark="circle">6,347 views</span>, 89.3% of reach from non-followers after moving the campaign to short-form video.</li>
               <li><strong>Mechanical Engineering Youth Union</strong>: MC and coordinator for a 90-participant traditional camp.</li>
               <li><strong>Play &amp; Learn English Club</strong>: set up task tracking and ownership for a 15-member team.</li>
             </ul>
@@ -409,16 +456,29 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
 
         <article class="proj">
           <div>
-            <div class="meta"><span class="id">P-01</span><span>Graduation design project · Wahl</span><span class="status wip">IN PROGRESS</span></div>
+            <div class="meta"><span class="id">P-01</span><span>Graduation design project · Wahl</span><span class="status wip">IN PROGRESS</span><span class="hw hw-wip" aria-hidden="true">still cooking</span></div>
             <h3>Safety-stock decision tool for the 5640 trimmer family</h3>
             <dl class="spec">
               <dt>PROBLEM</dt><dd>Long, variable supplier lead times make fixed reorder rules either too lean (line stoppages) or too heavy (excess stock).</dd>
-              <dt>APPROACH</dt><dd>A <strong data-mark="u">Power BI</strong> decision-support tool on supply-chain data modelled on <strong>Dynamics 365 F&amp;O</strong>. It recommends safety stock and order quantities from historical demand and lead-time variation, on a normalised data model.</dd>
+              <dt>APPROACH</dt><dd>Pull item, purchase-line, receipt, demand and on-hand data from <strong>Dynamics 365 F&amp;O</strong> over OData into a <strong>13-table 3NF model</strong> in Power Query. Compute d, σd, L and σL, and recommend <strong>safety stock and order-up-to levels</strong> in a 5-tab <strong data-mark="u">Power BI</strong> report. The planning lead approves, and <strong>Power Automate</strong> writes the approved quantity back to D365 item coverage. The demo runs on a simulated D365 feed from cleaned SQLite data.</dd>
               <dt>OUTCOME</dt><dd>Being benchmarked on the 5640 pen nose trimmer family. No results are claimed until the benefit is measured.</dd>
             </dl>
-            <div class="stack">Power BI · SQL · D365 F&amp;O data model · Inventory theory</div>
+            <div class="stack">D365 F&amp;O (OData) · Power Query · DAX · Power BI · Power Automate · SQLite</div>
+
           </div>
-          <figure class="fig"><img src="assets/project-thumbnails/safety-stock-dashboard.jpg" alt="Inventory overview dashboard: stock value, items below safety stock, items reaching safety stock by week, and an action list of items to order urgently" loading="lazy"><figcaption>FIG. 2 · Inventory overview page of the dashboard (prototype)</figcaption></figure>
+          <div class="figcol">
+          <figure class="fig swap" tabindex="0" aria-label="System flow; hover or tap to play the five dashboard pages">
+            <div class="swap-box"><img class="s1" src="assets/project-thumbnails/safety-stock-flow.png" alt="System flow: D365 F&amp;O OData API to Power Query (13 tables, 3NF) to semantic model with DAX to a 5-tab Power BI report for planners, buyers and managers; the planning lead approves safety stock, and Power Automate writes SafetyStockQty back to D365 item coverage. A demo feed simulates D365 from cleaned SQLite data." loading="lazy"><img class="s2 cur" src="assets/project-thumbnails/ss-p1-overview.jpg" alt="Dashboard page 1 of 5, Overview: Overview page: stock value against target by source, item status by ABC class, top excess items" loading="lazy"><img class="s2" src="assets/project-thumbnails/ss-p2-safety.jpg" alt="Dashboard page 2 of 5, Safety stock: Safety stock page: items by status, current stock vs model safety stock by ABC class, what-if safety stock factor" loading="lazy"><img class="s2" src="assets/project-thumbnails/ss-p3-orders.jpg" alt="Dashboard page 3 of 5, Orders: Orders page: suggested order value by supplier, inventory position vs safety stock and order-up-to level, buyer order list" loading="lazy"><img class="s2" src="assets/project-thumbnails/ss-p4-vendors.jpg" alt="Dashboard page 4 of 5, Suppliers: Supplier page: mean and P90 lead time by supplier, lead-time variability vs safety-stock value" loading="lazy"><img class="s2" src="assets/project-thumbnails/ss-p5-item.jpg" alt="Dashboard page 5 of 5, Item detail: Item detail page: 12-week stock projection, supplier lead times, recent purchase-order lines" loading="lazy"><span class="swap-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+            <figcaption><span class="swap-cap">FIG. 2 · System flow</span> <span class="swap-hint">tap → next dashboard page</span></figcaption>
+          </figure>
+          <figure class="erd-sketch">
+              <svg class="doodle erd" viewBox="0 0 570 232" role="img" aria-label="Hand sketch of the data model: ITEM in the centre, linked to demand by week, safety-stock results, on-hand snapshots, vendors and purchase lines">
+                <path pathLength="1" d="M9.6 9.2 L160.3 9.1 L160.1 87.7 L9.0 88.0 Z M9.0 31.9 L159.1 31.6"/><path pathLength="1" d="M204.8 4.7 L364.2 3.4 L365.3 97.0 L205.2 95.8 Z M206.0 25.0 L365.8 25.8"/><path pathLength="1" d="M409.2 9.2 L559.6 10.7 L559.3 88.2 L410.3 87.7 Z M410.1 31.0 L559.0 31.7"/><path pathLength="1" d="M205.4 139.8 L364.6 140.2 L364.9 217.6 L205.6 218.4 Z M204.4 162.2 L365.1 162.4"/><path pathLength="1" d="M10.5 149.5 L161.1 149.2 L159.8 212.6 L9.2 212.0 Z M9.0 172.4 L160.6 172.1"/><path pathLength="1" d="M410.8 149.6 L560.4 150.2 L560.2 227.9 L410.7 229.0 Z M409.9 172.4 L559.0 172.2"/><path pathLength="1" d="M205 170 Q 184.0 179.9 160 180"/><path pathLength="1" d="M285 140 Q 288.2 115.8 285 96"/><path pathLength="1" d="M365 175 Q 386.4 181.7 410 185"/><path pathLength="1" d="M260 140 Q 205.2 104.6 160 70"/><path pathLength="1" d="M330 140 Q 376.7 110.2 430 88"/><path pathLength="1" d="M160 180 l8 -6 M160 180 l8 6"/><path pathLength="1" d="M410 185 l-8 -6 M410 185 l-8 6"/><path pathLength="1" d="M160 70 l8 2 M160 70 l8 14"/><path pathLength="1" d="M430 88 l-6 8 M430 88 l6 8"/>
+                <g class="erd-txt"><text x="18" y="27" class="t">DEMAND_WEEK</text><text x="18" y="50" class="f">ItemId · WeekStart</text><text x="18" y="67" class="f">IssuedQty</text><text x="213" y="21" class="t">SS_RESULT</text><text x="213" y="44" class="f">RunId · ItemId</text><text x="213" y="61" class="f">σd · L · σL</text><text x="213" y="78" class="f">SafetyStockQty</text><text x="418" y="27" class="t">ONHAND</text><text x="418" y="50" class="f">ItemId · WarehouseId</text><text x="418" y="67" class="f">OnHandQty</text><text x="213" y="157" class="t">ITEM</text><text x="213" y="180" class="f">ItemId (PK)</text><text x="213" y="197" class="f">VendorId (FK)</text><text x="18" y="167" class="t">VENDOR</text><text x="18" y="190" class="f">VendorId</text><text x="418" y="167" class="t">PURCH_LINE</text><text x="418" y="190" class="f">PurchId · LineNum</text><text x="418" y="207" class="f">OrderedQty</text></g>
+              </svg>
+              <figcaption><span class="hw">the data model, roughly ~ 13 tables, 3NF</span></figcaption>
+            </figure>
+          </div>
         </article>
 
         <article class="proj">
@@ -431,7 +491,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
               <dt>OUTCOME</dt><dd>7 end-to-end flows run in the live demo, from signing a contract to blocking a rule violation. <strong data-mark="circle">26 automated tests</strong> cover the business rules.</dd>
             </dl>
             <div class="stack">ERD / system analysis · Vanilla JS · Google Apps Script · Google Sheets</div>
-            <div class="links"><a href="tronest/?mock=1" target="_blank" rel="noopener">Open live demo →</a></div>
+            <div class="links"><a href="tronest/?mock=1" target="_blank" rel="noopener">Open live demo →</a><span class="hw hw-try" aria-hidden="true">try it: bgd / 123456</span></div>
           </div>
           <figure class="fig"><a href="tronest/?mock=1" target="_blank" rel="noopener"><img src="assets/project-thumbnails/tronest-contract.gif" alt="Screen recording of TroNest: logging in, then a sales user signing a new rental contract for a room" loading="lazy"></a><figcaption>FIG. 3 · Flow F1, signing a contract · demo data · log in as <span class="mono">bgd</span> / <span class="mono">123456</span></figcaption></figure>
         </article>
@@ -528,7 +588,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
       </section>
 
       <section id="archive" aria-labelledby="arch-h">
-        <div class="sec-h"><span class="n">04</span><h2 id="arch-h">Archive</h2><span class="rule"></span><span class="tag">SMALLER WORK</span></div>
+        <div class="sec-h"><span class="n">04</span><h2 id="arch-h">Archive</h2><span class="hw hw-b" aria-hidden="true">the B-sides</span><span class="rule"></span><span class="tag">SMALLER WORK</span></div>
         <table class="archive">
           <thead><tr><th scope="col">REF</th><th scope="col">PROJECT</th><th scope="col">KIND</th><th scope="col"><span class="skip">Link</span></th></tr></thead>
           <tbody>
@@ -548,7 +608,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
         <div class="contact">
           <p id="contact-h">CONTACT</p>
           <div class="mail">
-            <a class="addr" href="mailto:nguyenhoang88502@gmail.com">nguyenhoang88502@gmail.com</a>
+            <a class="addr" href="mailto:nguyenhoang88502@gmail.com" data-mark="u2">nguyenhoang88502@gmail.com</a>
             <button class="btn" type="button" id="copy" data-email="nguyenhoang88502@gmail.com">Copy email</button><span class="hw hw-copy" aria-hidden="true">← one click, done</span>
           </div>
           <div class="row">
@@ -568,6 +628,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
   // red-pencil marks on keywords: each one slightly different, like a real hand
   var mkSeed = 3; function mr() { mkSeed = (mkSeed * 16807) % 2147483647; return mkSeed / 2147483647; }
   function j(v, a) { return (v + (mr() - .5) * a).toFixed(1); }
+  document.querySelectorAll('.links a').forEach(function (a) { a.setAttribute('data-mark', 'box'); });
+  document.querySelectorAll('.archive td.l a').forEach(function (a) { a.setAttribute('data-mark', 'wave'); });
+  document.querySelectorAll('.cred.ticks li > div').forEach(function (d) { if (d.querySelector('a')) d.setAttribute('data-mark', 'check'); });
   document.querySelectorAll('[data-mark]').forEach(function (el) {
     var t = el.getAttribute('data-mark'), NS = 'http://www.w3.org/2000/svg';
     var sv = document.createElementNS(NS, 'svg'), pa = document.createElementNS(NS, 'path');
@@ -576,6 +639,26 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
       sv.setAttribute('viewBox', '0 0 200 60');
       pa.setAttribute('d', 'M' + j(20,8) + ' ' + j(36,6) + ' C ' + j(8,6) + ' ' + j(12,6) + ', ' + j(90,10) + ' ' + j(3,4) + ', ' + j(160,10) + ' ' + j(8,4) + ' C ' + j(204,4) + ' ' + j(14,6) + ', ' + j(196,4) + ' ' + j(50,6) + ', ' + j(118,10) + ' ' + j(55,3) + ' C ' + j(58,10) + ' ' + j(59,3) + ', ' + j(4,4) + ' ' + j(50,6) + ', ' + j(12,6) + ' ' + j(28,6) + ' C ' + j(16,4) + ' ' + j(20,4) + ', ' + j(32,6) + ' ' + j(15,4) + ', ' + j(48,8) + ' ' + j(12,4));
       sv.setAttribute('class', 'doodle mk-circle');
+    } else if (t === 'star') {
+      sv.setAttribute('viewBox', '0 0 24 24');
+      pa.setAttribute('d', 'M12 ' + j(1.5,1) + ' L' + j(14.8,1) + ' 9 L' + j(23,1) + ' 9.3 L' + j(16.4,1) + ' 14.4 L' + j(19,1) + ' 22.5 L12 17.6 L' + j(5,1) + ' 22.5 L' + j(7.6,1) + ' 14.4 L' + j(1,1) + ' 9.3 L' + j(9.2,1) + ' 9 Z');
+      sv.setAttribute('class', 'doodle mk-star');
+    } else if (t === 'check') {
+      sv.setAttribute('viewBox', '0 0 18 16');
+      pa.setAttribute('d', 'M' + j(2,1) + ' ' + j(8,1) + ' L' + j(7,1) + ' ' + j(13.5,1) + ' L' + j(16.5,1) + ' ' + j(2,1));
+      sv.setAttribute('class', 'doodle mk-check');
+    } else if (t === 'box') {
+      sv.setAttribute('viewBox', '0 0 200 40');
+      pa.setAttribute('d', 'M' + j(6,4) + ' ' + j(4,3) + ' L' + j(196,3) + ' ' + j(3,3) + ' L' + j(197,3) + ' ' + j(37,3) + ' L' + j(4,3) + ' ' + j(36,3) + ' L' + j(3,3) + ' ' + j(6,3) + ' L' + j(30,10) + ' ' + j(2,2));
+      sv.setAttribute('class', 'doodle mk-box');
+    } else if (t === 'wave') {
+      sv.setAttribute('viewBox', '0 0 100 10');
+      pa.setAttribute('d', 'M1 5 Q 9 ' + j(1,1) + ' 17 5 T 33 5 T 49 5 T 65 5 T 81 5 T 99 5');
+      sv.setAttribute('class', 'doodle mk-wave');
+    } else if (t === 'u2') {
+      sv.setAttribute('viewBox', '0 0 200 12');
+      pa.setAttribute('d', 'M2 ' + j(3,2) + ' C ' + j(60,10) + ' 1, ' + j(130,10) + ' ' + j(5,2) + ', 198 ' + j(3,2) + ' M' + j(8,4) + ' ' + j(10,1.5) + ' C ' + j(70,10) + ' ' + j(8,2) + ', ' + j(140,10) + ' ' + j(11,2) + ', ' + j(192,4) + ' ' + j(9,2));
+      sv.setAttribute('class', 'doodle mk-u2');
     } else {
       sv.setAttribute('viewBox', '0 0 200 10');
       pa.setAttribute('d', 'M2 ' + j(6,3) + ' C ' + j(50,10) + ' ' + j(3,4) + ', ' + j(120,12) + ' ' + j(8,4) + ', 198 ' + j(5,3));
@@ -599,6 +682,29 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11
     }, { rootMargin: '0px 0px -12% 0px' });
     marks.forEach(function (m) { io.observe(m); });
   } else { marks.forEach(function (m) { m.classList.add('on'); }); }
+
+  document.querySelectorAll('.swap').forEach(function (f) {
+    var slides = f.querySelectorAll('.s2'), dots = f.querySelectorAll('.swap-dots i'), cap = f.querySelector('.swap-cap');
+    var names = ['Overview', 'Safety stock', 'Orders', 'Suppliers', 'Item detail'], k = 0, timer = null;
+    function show(n) {
+      k = n % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle('cur', i === k); });
+      dots.forEach(function (d, i) { d.classList.toggle('cur', i === k); });
+      if (cap) cap.textContent = 'FIG. 2 · Dashboard ' + (k + 1) + '/5 · ' + names[k];
+    }
+    function start() { if (timer) return; f.classList.add('on2'); show(0); timer = setInterval(function () { show(k + 1); }, 1800); }
+    function stop() { clearInterval(timer); timer = null; f.classList.remove('on2'); if (cap) cap.textContent = 'FIG. 2 · System flow'; }
+    var touch = window.matchMedia('(hover: none)').matches;
+    if (!touch) { f.addEventListener('mouseenter', start); f.addEventListener('mouseleave', stop); }
+    function step() {
+      clearInterval(timer); timer = null;
+      if (!f.classList.contains('on2')) { f.classList.add('on2'); show(0); }
+      else if (k < slides.length - 1) { show(k + 1); }
+      else { f.classList.remove('on2'); if (cap) cap.textContent = 'FIG. 2 · System flow'; }
+    }
+    f.addEventListener('click', step);
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step(); } });
+  });
 
   // copy email
   var b = document.getElementById('copy');
