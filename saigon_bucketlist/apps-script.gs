@@ -140,6 +140,20 @@ function doPost(e) {
       return json({ ok: true });
     }
 
+    /* Hoan tac mot cho vua them (vd. tro ly AI them nham). Chi xoa duoc hang `custom-...`,
+       de 18 dia diem goc khong bao gio mat vi mot request la. */
+    if (body.action === 'delete') {
+      var delId = String(body.id || '');
+      if (delId.indexOf('custom-') !== 0) return json({ ok: false, error: 'not_deletable' });
+      for (var d = data.length - 1; d >= 1; d--) {
+        if (String(data[d][idCol]) === delId) {
+          sheet.deleteRow(d + 1);
+          return json({ ok: true, deleted: delId });
+        }
+      }
+      return json({ ok: false, error: 'not_found' });
+    }
+
     return json({ ok: false, error: 'unknown_action' });
   } catch (err) {
     return json({ ok: false, error: String(err) });
